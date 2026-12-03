@@ -7,14 +7,14 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=roles1">
+  <link rel="stylesheet" href="./style.css?v=about1">
   <script src="./site.js?v=plates1" defer></script>
 </head>
 <body id="top">
   <a href="#work" class="skip">Skip to project index</a>
   <header class="masthead frame">
     <a href="#top" class="identity"><b class="monogram" aria-hidden="true">X/J</b><span>XIAOLAN JI</span></a>
-    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a class="contact-link" href="mailto:xiaolanj_0309@163.com">Contact</a></nav>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="./about.html">About Me</a><a class="contact-link" href="mailto:xiaolanj_0309@163.com">Contact</a></nav>
   </header>
   <main>
     <section class="cover frame" aria-labelledby="cover-title">
@@ -30,7 +30,10 @@
         <h1 id="cover-title"><span><span class="initial">T</span>echnical</span> <span class="art-word"><span class="initial">A</span>rtist.</span></h1>
         <div class="cover-intro">
           <p>I'm Xiaolan Ji. I explore rendering, procedural environments and real-time effects for games.</p>
-          <a class="index-link" href="#work">View project index</a>
+          <div class="cover-links">
+            <a class="index-link" href="#work">View project index</a>
+            <a class="index-link" href="./about.html">About Me</a>
+          </div>
         </div>
       </div>
       <div class="cover-foot">
@@ -43,28 +46,39 @@
       <div class="entries" role="tablist" aria-label="Projects" aria-orientation="horizontal">
         <button type="button" role="tab" class="entry" id="tab-renderer" aria-controls="project-renderer" aria-selected="true" tabindex="0">
           <img src="./media/surface.png" width="960" height="720" alt="">
-          <span class="entry-title">C++ PBR Renderer</span>
-          <span class="entry-role">Graphics programming</span>
+          <span class="entry-label">
+            <span class="entry-title">C++ PBR Renderer</span>
+            <span class="entry-role"><span>Graphics programming</span></span>
+          </span>
         </button>
         <button type="button" role="tab" class="entry" id="tab-elysium" aria-controls="project-elysium" aria-selected="false" tabindex="-1">
           <img src="./media/elysium.png" width="960" height="720" alt="">
-          <span class="entry-title">Elysium</span>
-          <span class="entry-role">Placeholder</span>
+          <span class="entry-label">
+            <span class="entry-title">Elysium</span>
+            <span class="entry-role"><span>Placeholder</span></span>
+          </span>
         </button>
         <button type="button" role="tab" class="entry" id="tab-beach" aria-controls="project-beach" aria-selected="false" tabindex="-1">
           <img src="./media/terrain.png" width="960" height="720" alt="">
-          <span class="entry-title">Procedural Beach</span>
-          <span class="entry-role">Placeholder</span>
+          <span class="entry-label">
+            <span class="entry-title">Procedural Beach</span>
+            <span class="entry-role"><span>Placeholder</span></span>
+          </span>
         </button>
         <button type="button" role="tab" class="entry" id="tab-port" aria-controls="project-port" aria-selected="false" tabindex="-1">
           <img src="./media/port.png" width="960" height="720" alt="">
-          <span class="entry-title">Cyberpunk Port</span>
-          <span class="entry-role">Placeholder</span>
+          <span class="entry-label">
+            <span class="entry-title">Cyberpunk Port</span>
+            <span class="entry-role"><span>Placeholder</span></span>
+          </span>
         </button>
         <button type="button" role="tab" class="entry" id="tab-horror" aria-controls="project-horror" aria-selected="false" tabindex="-1">
           <img src="./media/particles.png" width="960" height="720" alt="">
-          <span class="entry-title">“Horror Game” <small class="entry-status">(In progress)</small></span>
-          <span class="entry-role">Placeholder</span>
+          <span class="entry-label">
+            <span class="entry-title">“Horror Game”</span>
+            <span class="entry-role"><span>Placeholder</span></span>
+            <small class="entry-status">(In progress)</small>
+          </span>
         </button>
       </div>
       <section class="breakdown" aria-labelledby="breakdown-title">
@@ -143,30 +157,6 @@
           </div>
         </article>
       </section>
-    </section>
-    <section id="about" class="about" aria-labelledby="about-title">
-      <div class="about-layout frame">
-        <h2 id="about-title">About<span>.</span></h2>
-        <div class="about-copy">
-          <p>I'm Xiaolan Ji, a technical artist pursuing a B.S. in Games at the University of Utah. On my capstone horror game, I worked on HLSL shaders for pixelation and affine texture mapping, and built a tool for generating cables in Unreal Engine.</p>
-          <section class="experience" aria-labelledby="experience-title">
-            <h3 id="experience-title">Internships</h3>
-            <article>
-              <p class="dates">Jul–Aug 2026</p>
-              <h4>PCG Technical Artist Intern</h4>
-              <p class="employer">Anke Innovation Technology Co., Ltd.</p>
-              <p>I turned architectural layout data into splines for a villa generator. In Unreal Engine 5, I used PCG to place wall modules and Geometry Script to shape roofs and lay out their tiles.</p>
-            </article>
-            <article>
-              <p class="dates">Jan–Feb 2025</p>
-              <h4>Unreal Engine Environment Design Intern</h4>
-              <p class="employer">Perfect World Education</p>
-              <p>I built environments with procedural materials and vertex-shader fog, then captured cinematics in Sequencer and edited the footage in Premiere Pro.</p>
-            </article>
-          </section>
-          <div class="contact"><a href="mailto:xiaolanj_0309@163.com">Email me</a><a href="https://github.com/FangtangWing">GitHub profile</a></div>
-        </div>
-      </div>
     </section>
   </main>
   <footer class="footer frame"><span>Xiaolan Ji / Technical Artist</span><a href="#top">Back to top</a></footer>
