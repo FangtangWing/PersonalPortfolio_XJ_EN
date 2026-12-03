@@ -7,7 +7,7 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=plates1">
+  <link rel="stylesheet" href="./style.css?v=roles1">
   <script src="./site.js?v=plates1" defer></script>
 </head>
 <body id="top">
@@ -44,22 +44,27 @@
         <button type="button" role="tab" class="entry" id="tab-renderer" aria-controls="project-renderer" aria-selected="true" tabindex="0">
           <img src="./media/surface.png" width="960" height="720" alt="">
           <span class="entry-title">C++ PBR Renderer</span>
+          <span class="entry-role">Graphics programming</span>
         </button>
         <button type="button" role="tab" class="entry" id="tab-elysium" aria-controls="project-elysium" aria-selected="false" tabindex="-1">
           <img src="./media/elysium.png" width="960" height="720" alt="">
           <span class="entry-title">Elysium</span>
+          <span class="entry-role">Placeholder</span>
         </button>
         <button type="button" role="tab" class="entry" id="tab-beach" aria-controls="project-beach" aria-selected="false" tabindex="-1">
           <img src="./media/terrain.png" width="960" height="720" alt="">
           <span class="entry-title">Procedural Beach</span>
+          <span class="entry-role">Placeholder</span>
         </button>
         <button type="button" role="tab" class="entry" id="tab-port" aria-controls="project-port" aria-selected="false" tabindex="-1">
           <img src="./media/port.png" width="960" height="720" alt="">
           <span class="entry-title">Cyberpunk Port</span>
+          <span class="entry-role">Placeholder</span>
         </button>
         <button type="button" role="tab" class="entry" id="tab-horror" aria-controls="project-horror" aria-selected="false" tabindex="-1">
           <img src="./media/particles.png" width="960" height="720" alt="">
           <span class="entry-title">“Horror Game” <small class="entry-status">(In progress)</small></span>
+          <span class="entry-role">Placeholder</span>
         </button>
       </div>
       <section class="breakdown" aria-labelledby="breakdown-title">
@@ -75,7 +80,6 @@
           <p class="project-intro">Three spheres share the same lights in this CPU ray tracer. Changing roughness, metallic response and transmission lets me compare how a matte surface, a polished metal and glass respond to the same scene.</p>
           <div class="project-detail">
             <p>I traced rays from a perspective camera and shaded the intersections using Lambert diffuse and Cook–Torrance specular reflection. For glass, I traced both a reflected ray and a refracted ray, then blended their contributions using the Fresnel reflectance at the surface.</p>
-            <p class="project-contribution"><b>My main contribution:</b> Graphics programming</p>
             <p class="project-tools"><b>Tools</b> C++</p>
           </div>
         </article>
@@ -90,7 +94,6 @@
           <p class="project-intro">Elysium is a harbor environment inspired by the painted surfaces of Disco Elysium. I used world-space projection to carry brush textures across buildings and gave the water a separately adjustable reflection of the painted sky.</p>
           <div class="project-detail">
             <p>On the water, vertex offsets shape the waves while slope-based normals control how they catch the sky reflection. For the surrounding streets, I defined modular building pieces and used closed splines and floor counts to generate different building footprints and heights.</p>
-            <p class="project-contribution"><b>My main contribution:</b> Placeholder</p>
             <p class="project-tools"><b>Tools</b> Unreal Engine 5</p>
           </div>
         </article>
@@ -106,7 +109,6 @@
           <p class="project-intro">I built a Houdini tool for growing crystal clusters across a wetland. The tool separates the shape of each cluster from its distribution, so I can adjust how tightly the crystals gather or how far they spread.</p>
           <div class="project-detail">
             <p>Masks control variations in the terrain. For the crystals, I layered procedural cracks from Substance Designer with parallax mapping in Unreal Engine to give fractures a sense of depth beneath the surface.</p>
-            <p class="project-contribution"><b>My main contribution:</b> Placeholder</p>
             <p class="project-tools"><b>Tools</b> Houdini / VEX / Substance Designer / Unreal Engine</p>
           </div>
         </article>
@@ -121,7 +123,6 @@
           <p class="project-intro">I blocked out an industrial harbor in Unreal Engine, then built and textured its assets in Maya and Substance 3D Painter. Local lights and volumetric fog separate the foreground structures from the streets behind them.</p>
           <div class="project-detail">
             <p>Concrete covers a large part of the port, so I used UV offsets to break up visible repetition while keeping color, normal and packed material maps aligned. Reusable decals add rust, oil stains and scratches where the port equipment sees the most wear.</p>
-            <p class="project-contribution"><b>My main contribution:</b> Placeholder</p>
             <p class="project-tools"><b>Tools</b> Unreal Engine 5 / Maya / Substance 3D</p>
           </div>
         </article>
@@ -138,7 +139,6 @@
           <p class="project-intro">For our capstone horror game, I work on the shaders and tools that shape its low-resolution look. An HLSL shader simulates affine texture mapping, and a separate screen-space post-process controls pixelation.</p>
           <div class="project-detail">
             <p>I built a procedural cable tool with Geometry Script and worked with artists on flickering lights. We adjusted curves in the light functions to control how each light brightens, cuts out and returns.</p>
-            <p class="project-contribution"><b>My main contribution:</b> Placeholder</p>
             <p class="project-tools"><b>Tools</b> Unreal Engine / HLSL / Geometry Script</p>
           </div>
         </article>
