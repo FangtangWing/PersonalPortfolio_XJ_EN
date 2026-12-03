@@ -43,7 +43,7 @@ nav a:hover, .contact a:hover, .footer a:hover { text-decoration: underline; tex
 .cover-composition { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
 .cover-copy { position: relative; pointer-events: none; }
 .cover-copy a { pointer-events: auto; }
-.kicker, .cover-caption, .section-label, .entry-no, .proof-caption, .dialog-head, .open-label, .footer {
+.kicker, .cover-caption, .cover-location, .section-label, .entry-no, .proof-caption, .dialog-head, .open-label, .footer {
   font: 500 .79rem/1.4 var(--mono);
   text-transform: uppercase;
   letter-spacing: .055em;
@@ -58,8 +58,8 @@ nav a:hover, .contact a:hover, .footer a:hover { text-decoration: underline; tex
   text-transform: uppercase;
 }
 .cover h1 > span { display: block; }
-.art-word { margin-left: .82em; color: var(--red); transform: skewX(-8deg); }
-.print-period { color: var(--ink); }
+.art-word { margin-left: .82em; transform: skewX(-8deg); }
+.cover h1 .initial { color: var(--red); }
 .cover-intro { margin-top: clamp(1.8rem, 3.2vw, 3.5rem); padding-left: clamp(1rem, 2.8vw, 3rem); border-left: 3px solid var(--red); }
 .cover-intro p { max-width: 32ch; line-height: 1.45; font-size: clamp(1rem, 1.25vw, 1.32rem); letter-spacing: -.018em; }
 .index-link { display: inline-block; margin-top: 1rem; border-bottom: 2px solid var(--ink); font-weight: 750; font-size: .95rem; }
@@ -71,7 +71,18 @@ nav a:hover, .contact a:hover, .footer a:hover { text-decoration: underline; tex
 .crop { position: absolute; width: 18px; height: 18px; background: linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat, linear-gradient(var(--ink),var(--ink)) center/1px 100% no-repeat; }
 .crop-a { right: 46%; top: 14%; }
 .crop-b { right: 1%; bottom: 12%; }
-.cover-caption { position: absolute; right: .2%; bottom: 3.4%; font-size: .74rem; }
+.cover-foot {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .65rem 1.5rem;
+  margin-top: clamp(1.4rem, 2.6vw, 2.8rem);
+}
+.cover-location { font-weight: 700; }
+.cover-location span { padding-inline: .26em; color: var(--red); }
+.cover-caption { font-size: .74rem; }
 .cover-caption i { width: 1.5rem; height: 1px; background: var(--ink); }
 .work { border-top: 4px solid var(--ink); padding: 2rem 0 clamp(3.5rem, 7vw, 7rem); }
 .section-heading { align-items: end; gap: 1rem; margin-bottom: 1.7rem; }
@@ -99,6 +110,13 @@ h2, .entry-title { font-family: var(--display); font-weight: 900; text-transform
 .about h2 { transform: skewX(-7deg); transform-origin: bottom left; }
 .about h2 span { color: #ef4934; }
 .about-copy p { max-width: 48ch; font-size: clamp(1rem, 1.35vw, 1.35rem); line-height: 1.56; }
+.experience { margin-top: 2rem; }
+.experience h3 { margin: 0; font: 900 2.3rem/1 var(--display); text-transform: uppercase; }
+.experience article { margin-top: 1rem; border-top: 1px solid #645f58; padding-top: 1rem; }
+.experience .dates { font: 500 .8rem/1.5 var(--mono); color: #d2cec3; }
+.experience h4 { margin: .35rem 0 .1rem; font-size: 1.2rem; line-height: 1.25; }
+.experience .employer { margin-bottom: .55rem; color: #e9b4a8; font-size: 1rem; }
+.experience article > p:last-child { font-size: 1rem; line-height: 1.6; }
 .contact { justify-content: flex-start; gap: 2.1rem; margin-top: 1.45rem; }
 .contact a { border-bottom: 2px solid #ef4934; padding-bottom: .16rem; }
 .footer { gap: 1rem; padding-block: 1.25rem; text-transform: none; }
@@ -143,7 +161,8 @@ body:has(dialog[open]) { overflow: hidden; }
   .crop-a { right: 1%; top: 18%; }
   .cover-intro { max-width: 100%; margin-top: .4rem; padding-left: .95rem; }
   .cover-intro p { max-width: 36ch; }
-  .cover-caption { position: relative; justify-content: end; margin-top: 1.1rem; font-size: .7rem; }
+  .cover-foot { align-items: flex-start; flex-direction: column; margin-top: 1.25rem; }
+  .cover-caption { align-self: flex-end; font-size: .7rem; }
   .work { padding-top: 1.35rem; }
   .section-heading { display: block; margin-bottom: 1.25rem; }
   .section-heading h2 { font-size: clamp(3.2rem, 13vw, 5rem); }
