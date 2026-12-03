@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#e9e7df">
+  <meta name="theme-color" content="#f4f0e5">
   <meta name="description" content="About Xiaolan Ji, a technical artist studying Games at the University of Utah.">
   <title>About Me / Xiaolan Ji</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=about1">
+  <link rel="stylesheet" href="./style.css?v=imprint1">
 </head>
 <body id="top">
   <a href="#about" class="skip">Skip to About Me</a>
@@ -15,31 +15,36 @@
     <a href="./" class="identity"><b class="monogram" aria-hidden="true">X/J</b><span>XIAOLAN JI</span></a>
     <nav aria-label="Main navigation"><a href="./#work">Work</a><a href="./about.html" aria-current="page">About Me</a><a class="contact-link" href="mailto:xiaolanj_0309@163.com">Contact</a></nav>
   </header>
-  <main>
-    <section id="about" class="about" aria-labelledby="about-title">
-      <div class="about-layout frame">
-        <h1 id="about-title">About Me<span>.</span></h1>
-        <div class="about-copy">
-          <p>I'm Xiaolan Ji, a technical artist pursuing a B.S. in Games at the University of Utah. On my capstone horror game, I worked on HLSL shaders for pixelation and affine texture mapping, and built a tool for generating cables in Unreal Engine.</p>
-          <section class="experience" aria-labelledby="experience-title">
-            <h3 id="experience-title">Internships</h3>
-            <article>
-              <p class="dates">Jul–Aug 2026</p>
-              <h4>PCG Technical Artist Intern</h4>
-              <p class="employer">Anke Innovation Technology Co., Ltd.</p>
-              <p>I turned architectural layout data into splines for a villa generator. In Unreal Engine 5, I used PCG to place wall modules and Geometry Script to shape roofs and lay out their tiles.</p>
-            </article>
-            <article>
-              <p class="dates">Jan–Feb 2025</p>
-              <h4>Unreal Engine Environment Design Intern</h4>
-              <p class="employer">Perfect World Education</p>
-              <p>I built environments with procedural materials and vertex-shader fog, then captured cinematics in Sequencer and edited the footage in Premiere Pro.</p>
-            </article>
-          </section>
-          <div class="contact"><a href="mailto:xiaolanj_0309@163.com">Email me</a><a href="https://github.com/FangtangWing">GitHub profile</a></div>
-        </div>
+  <main id="about" class="biography frame">
+    <header class="bio-cover">
+      <div class="bio-title">
+        <p class="rubric">About me</p>
+        <h1>Xiaolan <em>Ji.</em></h1>
+        <p class="bio-line">Technical artist <span>/</span> Salt Lake City</p>
       </div>
+      <figure class="bio-figure">
+        <img src="./media/villa-axon.png" width="1300" height="850" alt="Illustrative axonometric drawing of a villa, with its roof, modular walls and L-shaped footprint separated.">
+        <figcaption><a href="#villa">Villa study <span>/</span> PCG internship</a></figcaption>
+      </figure>
+      <div class="bio-text">
+        <p>I’m pursuing a B.S. in Games at the University of Utah. On our capstone horror game, I worked on HLSL shaders for pixelation and affine texture mapping and built a cable-generation tool in Unreal Engine.</p>
+        <a class="text-link" href="./?project=horror#work">See the capstone project</a>
+      </div>
+    </header>
+    <section class="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Internships<span>.</span></h2>
+      <article class="engagement" id="villa">
+        <p class="date"><span>Jul–Aug</span><strong>2026</strong></p>
+        <div class="position"><h3>PCG Technical Artist Intern</h3><p>Anke Innovation Technology Co., Ltd.</p></div>
+        <p class="assignment">I turned architectural layout data into splines for a villa generator. In Unreal Engine 5, I used PCG to place wall modules and Geometry Script to shape roofs and lay out their tiles.</p>
+      </article>
+      <article class="engagement">
+        <p class="date"><span>Jan–Feb</span><strong>2025</strong></p>
+        <div class="position"><h3>Unreal Engine Environment Design Intern</h3><p>Perfect World Education</p></div>
+        <p class="assignment">I built environments with procedural materials and vertex-shader fog, then captured cinematics in Sequencer and edited the footage in Premiere Pro.</p>
+      </article>
     </section>
+    <div class="bio-contact"><a class="text-link" href="mailto:xiaolanj_0309@163.com">Email me</a><a class="text-link" href="https://github.com/FangtangWing">GitHub profile</a></div>
   </main>
   <footer class="footer frame"><span>Xiaolan Ji / Technical Artist</span><a href="#top">Back to top</a></footer>
 </body>
