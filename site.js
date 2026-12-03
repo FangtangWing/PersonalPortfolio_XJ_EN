@@ -1,39 +1,56 @@
-const projects = [
-  { title: 'Rendering', image: 'surface', alt: 'Abstract turquoise wireframe surface on a dark background', copy: 'This placeholder is reserved for a rendering project. Images and a shader breakdown will appear here.' },
-  { title: 'Procedural environments', image: 'terrain', alt: 'Amber contour lines forming a stepped landscape', copy: 'This placeholder is reserved for a procedural environment. Images and a breakdown of the generation process will appear here.' },
-  { title: 'Real-time effects', image: 'particles', alt: 'Lavender particles flowing across a dark background', copy: 'This placeholder is reserved for a real-time effect. An effect preview and a breakdown of its construction will appear here.' }
-];
-
 const dialog = document.querySelector('#detail');
-const featuredButton = document.querySelector('#featured-open');
-const switches = document.querySelectorAll('[data-slide]');
+const previewButton = document.querySelector('#featured-open');
+const previewImage = document.querySelector('#featured-image');
+const previewTitle = document.querySelector('#featured-title');
+const tabs = Array.from(document.querySelectorAll('.entries [role="tab"]'));
 
-function showImage(image, project) {
-  image.src = './media/' + project.image + '.png';
-  image.alt = project.alt;
+function panelFor(tab) {
+  return document.getElementById(tab.getAttribute('aria-controls'));
 }
 
-switches.forEach(button => {
-  button.addEventListener('click', () => {
-    const index = button.dataset.slide;
-    const project = projects[index];
-    showImage(document.querySelector('#featured-image'), project);
-    document.querySelector('#featured-title').textContent = project.title;
-    featuredButton.dataset.project = index;
-    featuredButton.setAttribute('aria-label', 'View ' + project.title + ' placeholder');
-    switches.forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+function selectProject(tab) {
+  for (const item of tabs) {
+    const selected = item === tab;
+    item.setAttribute('aria-selected', String(selected));
+    item.tabIndex = selected ? 0 : -1;
+    panelFor(item).hidden = !selected;
+  }
+
+  const panel = panelFor(tab);
+  const title = panel.querySelector('h3').textContent;
+  previewImage.src = './media/' + panel.dataset.image;
+  previewImage.alt = panel.dataset.alt;
+  previewTitle.textContent = title;
+  previewButton.setAttribute('aria-label', 'Open ' + title + ' placeholder preview');
+}
+
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => selectProject(tab));
+  tab.addEventListener('keydown', event => {
+    let next;
+    switch (event.key) {
+      case 'ArrowDown': next = (index + 1) % tabs.length; break;
+      case 'ArrowUp': next = (index + tabs.length - 1) % tabs.length; break;
+      case 'Home': next = 0; break;
+      case 'End': next = tabs.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    selectProject(tabs[next]);
+    tabs[next].focus();
   });
 });
 
-document.querySelectorAll('[data-project]').forEach(button => {
-  button.addEventListener('click', () => {
-    const project = projects[button.dataset.project];
-    showImage(document.querySelector('#detail-image'), project);
-    document.querySelector('#detail-title').textContent = project.title;
-    document.querySelector('#detail-copy').textContent = project.copy;
-    dialog.showModal();
-  });
+previewButton.addEventListener('click', () => {
+  const panel = document.querySelector('.project-panel:not([hidden])');
+  const image = document.querySelector('#detail-image');
+  image.src = previewImage.src;
+  image.alt = previewImage.alt;
+  document.querySelector('#detail-title').textContent = previewTitle.textContent;
+  document.querySelector('#detail-copy').textContent = panel.querySelector('.project-text p').textContent;
+  dialog.showModal();
 });
+
 document.querySelector('#close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
   if (event.target !== dialog) return;

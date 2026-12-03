@@ -33,7 +33,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #1766a0; outline-offs
 }
 .masthead { min-height: 76px; border-bottom: 2px solid var(--ink); }
 .identity { gap: .85rem; font-weight: 800; letter-spacing: -.035em; }
-.identity small { font: normal .81rem/1.1 var(--sans); padding-left: .5rem; border-left: 1px solid var(--rule); margin-left: .3rem; }
+
 .monogram { font: 900 2.35rem/.9 var(--display); letter-spacing: -.1em; padding-right: .1em; color: var(--red); transform: skew(-7deg); }
 nav { gap: clamp(1.2rem, 3.2vw, 3.8rem); }
 nav a, .contact a { font: bold .9rem var(--sans); }
@@ -103,8 +103,40 @@ h2, .entry-title { font-family: var(--display); font-weight: 900; text-transform
 .entry-title { font-size: clamp(2rem, 3.65vw, 4.15rem); letter-spacing: -.027em; line-height: .91; }
 .entry-no { font-size: .77rem; }
 .selector { align-self: center; justify-self: end; width: .65rem; height: .65rem; border: 1px solid var(--ink); transform: rotate(45deg); }
-.entry[aria-pressed="true"], .entry:hover { color: var(--red); }
-.entry[aria-pressed="true"] .selector { background: var(--red); border-color: var(--red); }
+.entry[aria-selected="true"], .entry:hover { color: var(--red); }
+.entry[aria-selected="true"] .selector { background: var(--red); border-color: var(--red); }
+.entry-status {
+  display: inline-block;
+  vertical-align: middle;
+  font: 500 .78rem/1.4 var(--mono);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.breakdown { margin-top: clamp(2rem, 4vw, 4rem); border-top: 3px solid var(--ink); }
+#breakdown-title {
+  margin: 1rem 0 1.5rem;
+  font: 700 .85rem/1.4 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.project-panel:not([hidden]) {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: clamp(1.5rem, 5vw, 5rem);
+}
+.project-heading h3 {
+  margin: 0;
+  font: 900 clamp(2.7rem, 5vw, 5.4rem)/.97 var(--display);
+  letter-spacing: -.025em;
+}
+.project-role { margin-top: .75rem; font-weight: 700; color: var(--red); }
+.project-text { max-width: 62ch; font-size: clamp(1rem, 1.25vw, 1.2rem); line-height: 1.6; }
+.project-text p + p { margin-top: .85rem; }
+.project-tools { border-top: 1px solid var(--rule); padding-top: .7rem; font: .87rem/1.5 var(--mono); }
+.project-tools b { text-transform: uppercase; margin-right: .5rem; }
+@media (max-width: 700px) {
+  .project-panel:not([hidden]) { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+}
 .about { background: var(--ink); color: var(--paper); }
 .about-layout { display: grid; grid-template-columns: .95fr 1.05fr; gap: 3rem; padding-block: clamp(3rem, 6vw, 6rem); }
 .about h2 { transform: skewX(-7deg); transform-origin: bottom left; }
@@ -140,7 +172,7 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   .masthead { min-height: 60px; }
   .identity { gap: .55rem; font-size: .86rem; }
-  .identity small { display: none; }
+
   .monogram { font-size: 2rem; }
   nav { gap: .95rem; }
   nav a { font-size: .84rem; }
@@ -172,7 +204,6 @@ body:has(dialog[open]) { overflow: hidden; }
   .proof { margin: 0; }
   .entry { grid-template-columns: 1.8rem 1fr 1rem; padding: .85rem .15rem; }
   .entry-title { font-size: clamp(1.9rem, 8.7vw, 3rem); }
-  .entry-title br { display: none; }
   .about-layout { grid-template-columns: 1fr; gap: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {

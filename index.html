@@ -7,13 +7,13 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=artist1">
-  <script src="./site.js?v=print2" defer></script>
+  <link rel="stylesheet" href="./style.css?v=index5">
+  <script src="./site.js?v=index5" defer></script>
 </head>
 <body id="top">
   <a href="#work" class="skip">Skip to project index</a>
   <header class="masthead frame">
-    <a href="#top" class="identity"><b class="monogram" aria-hidden="true">X/J</b><span>XIAOLAN JI <small lang="zh">季小岚</small></span></a>
+    <a href="#top" class="identity"><b class="monogram" aria-hidden="true">X/J</b><span>XIAOLAN JI</span></a>
     <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a class="contact-link" href="mailto:xiaolanj_0309@163.com">Contact</a></nav>
   </header>
   <main>
@@ -39,27 +39,87 @@
       </div>
     </section>
     <section id="work" class="work frame" aria-labelledby="work-title">
-      <div class="section-heading"><h2 id="work-title">Project <span>index</span></h2><p class="section-label">Three project placeholders</p></div>
+      <div class="section-heading"><h2 id="work-title">Project <span>index</span></h2><p class="section-label">Five projects</p></div>
       <div class="catalog">
         <div class="proof">
-          <button type="button" id="featured-open" class="image-button" data-project="0" aria-label="Open rendering placeholder">
-            <img id="featured-image" src="./media/surface.png" width="960" height="720" alt="A teal wireframe knot against a dark field" loading="lazy">
+          <button type="button" id="featured-open" class="image-button" aria-label="Open C++ PBR Renderer placeholder preview">
+            <img id="featured-image" src="./media/surface.png" width="960" height="720" alt="Placeholder image of a teal wireframe knot against a dark field" loading="lazy">
             <span class="open-label">Open preview <i aria-hidden="true">+</i></span>
           </button>
-          <p class="proof-caption" aria-live="polite"><span id="featured-title">Rendering</span><span>Placeholder</span></p>
+          <p class="proof-caption"><span id="featured-title">C++ PBR Renderer</span><span>Placeholder</span></p>
         </div>
-        <div class="entries" role="group" aria-label="Choose a project preview">
-          <button type="button" class="entry" data-slide="0" aria-pressed="true"><span class="entry-no">01</span><span class="entry-title">Rendering</span><span class="selector" aria-hidden="true"></span></button>
-          <button type="button" class="entry" data-slide="1" aria-pressed="false"><span class="entry-no">02</span><span class="entry-title">Procedural <br>environments</span><span class="selector" aria-hidden="true"></span></button>
-          <button type="button" class="entry" data-slide="2" aria-pressed="false"><span class="entry-no">03</span><span class="entry-title">Real-time effects</span><span class="selector" aria-hidden="true"></span></button>
+        <div class="entries" role="tablist" aria-label="Projects" aria-orientation="vertical">
+          <button type="button" role="tab" class="entry" id="tab-renderer" aria-controls="project-renderer" aria-selected="true" tabindex="0"><span class="entry-no" aria-hidden="true">01</span><span class="entry-title">C++ PBR Renderer</span><span class="selector" aria-hidden="true"></span></button>
+          <button type="button" role="tab" class="entry" id="tab-elysium" aria-controls="project-elysium" aria-selected="false" tabindex="-1"><span class="entry-no" aria-hidden="true">02</span><span class="entry-title">Elysium</span><span class="selector" aria-hidden="true"></span></button>
+          <button type="button" role="tab" class="entry" id="tab-beach" aria-controls="project-beach" aria-selected="false" tabindex="-1"><span class="entry-no" aria-hidden="true">03</span><span class="entry-title">Procedural Beach</span><span class="selector" aria-hidden="true"></span></button>
+          <button type="button" role="tab" class="entry" id="tab-port" aria-controls="project-port" aria-selected="false" tabindex="-1"><span class="entry-no" aria-hidden="true">04</span><span class="entry-title">Cyberpunk Port</span><span class="selector" aria-hidden="true"></span></button>
+          <button type="button" role="tab" class="entry" id="tab-horror" aria-controls="project-horror" aria-selected="false" tabindex="-1"><span class="entry-no" aria-hidden="true">05</span><span class="entry-title">“Horror Game” <small class="entry-status">(In progress)</small></span><span class="selector" aria-hidden="true"></span></button>
         </div>
       </div>
+      <section class="breakdown" aria-labelledby="breakdown-title">
+        <h2 id="breakdown-title">Project breakdown</h2>
+        <article role="tabpanel" class="project-panel" id="project-renderer" aria-labelledby="tab-renderer" tabindex="0" data-image="surface.png" data-alt="Placeholder image of a teal wireframe knot against a dark field">
+          <div class="project-heading">
+            <h3>C++ PBR Renderer</h3>
+            <p class="project-role">Graphics programming</p>
+          </div>
+          <div class="project-text">
+            <p>Three spheres share the same lights in this CPU ray tracer. Changing roughness, metallic response and transmission lets me compare how a matte surface, a polished metal and glass respond to the same scene.</p>
+            <p>I traced rays from a perspective camera and shaded the intersections using Lambert diffuse and Cook–Torrance specular reflection. For glass, I traced both a reflected ray and a refracted ray, then blended their contributions using the Fresnel reflectance at the surface.</p>
+            <p class="project-tools"><b>Tools</b> C++</p>
+          </div>
+        </article>
+        <article role="tabpanel" class="project-panel" id="project-elysium" aria-labelledby="tab-elysium" tabindex="0" data-image="elysium.png" data-alt="Abstract placeholder of broken bands of painted light on harbor water" hidden>
+          <div class="project-heading">
+            <h3>Elysium</h3>
+            <p class="project-role">Technical art</p>
+          </div>
+          <div class="project-text">
+            <p>Elysium is a harbor environment inspired by the painted surfaces of Disco Elysium. I used world-space projection to carry brush textures across buildings and gave the water a separately adjustable reflection of the painted sky.</p>
+            <p>On the water, vertex offsets shape the waves while slope-based normals control how they catch the sky reflection. For the surrounding streets, I defined modular building pieces and used closed splines and floor counts to generate different building footprints and heights.</p>
+            <p class="project-tools"><b>Tools</b> Unreal Engine 5</p>
+          </div>
+        </article>
+        <article role="tabpanel" class="project-panel" id="project-beach" aria-labelledby="tab-beach" tabindex="0" data-image="terrain.png" data-alt="Placeholder image of amber contours forming stepped terrain" hidden>
+          <div class="project-heading">
+            <h3>Procedural Beach</h3>
+            <p class="project-role">Technical art</p>
+          </div>
+          <div class="project-text">
+            <p>I built a Houdini tool for growing crystal clusters across a wetland. The tool separates the shape of each cluster from its distribution, so I can adjust how tightly the crystals gather or how far they spread.</p>
+            <p>Masks control variations in the terrain. For the crystals, I layered procedural cracks from Substance Designer with parallax mapping in Unreal Engine to give fractures a sense of depth beneath the surface.</p>
+            <p class="project-tools"><b>Tools</b> Houdini / VEX / Substance Designer / Unreal Engine</p>
+          </div>
+        </article>
+        <article role="tabpanel" class="project-panel" id="project-port" aria-labelledby="tab-port" tabindex="0" data-image="port.png" data-alt="Abstract placeholder of a dock crane drawn in neon lines" hidden>
+          <div class="project-heading">
+            <h3>Cyberpunk Port</h3>
+            <p class="project-role">Environment art</p>
+          </div>
+          <div class="project-text">
+            <p>I blocked out an industrial harbor in Unreal Engine, then built and textured its assets in Maya and Substance 3D Painter. Local lights and volumetric fog separate the foreground structures from the streets behind them.</p>
+            <p>Concrete covers a large part of the port, so I used UV offsets to break up visible repetition while keeping color, normal and packed material maps aligned. Reusable decals add rust, oil stains and scratches where the port equipment sees the most wear.</p>
+            <p class="project-tools"><b>Tools</b> Unreal Engine 5 / Maya / Substance 3D</p>
+          </div>
+        </article>
+        <article role="tabpanel" class="project-panel" id="project-horror" aria-labelledby="tab-horror" tabindex="0" data-image="particles.png" data-alt="Placeholder image of a stream of lavender particles" hidden>
+          <div class="project-heading">
+            <h3>“Horror Game”</h3>
+            <p class="project-role">Technical art · Capstone / In progress</p>
+          </div>
+          <div class="project-text">
+            <p>For our capstone horror game, I work on the shaders and tools that shape its low-resolution look. An HLSL shader simulates affine texture mapping, and a separate screen-space post-process controls pixelation.</p>
+            <p>I built a procedural cable tool with Geometry Script and worked with artists on flickering lights. We adjusted curves in the light functions to control how each light brightens, cuts out and returns.</p>
+            <p class="project-tools"><b>Tools</b> Unreal Engine / HLSL / Geometry Script</p>
+          </div>
+        </article>
+      </section>
     </section>
     <section id="about" class="about" aria-labelledby="about-title">
       <div class="about-layout frame">
         <h2 id="about-title">About<span>.</span></h2>
         <div class="about-copy">
-          <p>I'm Xiaolan Ji <span lang="zh">（季小岚）</span>, a technical artist pursuing a B.S. in Games at the University of Utah. On my capstone horror game, I worked on HLSL shaders for pixelation and affine texture mapping, and built a tool for generating cables in Unreal Engine.</p>
+          <p>I'm Xiaolan Ji, a technical artist pursuing a B.S. in Games at the University of Utah. On my capstone horror game, I worked on HLSL shaders for pixelation and affine texture mapping, and built a tool for generating cables in Unreal Engine.</p>
           <section class="experience" aria-labelledby="experience-title">
             <h3 id="experience-title">Internships</h3>
             <article>
