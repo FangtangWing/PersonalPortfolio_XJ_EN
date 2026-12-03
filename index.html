@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e9e7df">
+  <meta name="description" content="Xiaolan Ji’s technical art portfolio. An index of rendering, procedural environments and real-time effects.">
+  <title>Xiaolan Ji / Technical Art</title>
+  <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css?v=print2">
+  <script src="./site.js?v=print2" defer></script>
+</head>
+<body id="top">
+  <a href="#work" class="skip">Skip to project index</a>
+  <header class="masthead frame">
+    <a href="#top" class="identity"><b class="monogram" aria-hidden="true">X/J</b><span>XIAOLAN JI <small lang="zh">季小岚</small></span></a>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a class="contact-link" href="mailto:xiaolanj_0309@163.com">Contact</a></nav>
+  </header>
+  <main>
+    <section class="cover frame" aria-labelledby="cover-title">
+      <div class="cover-composition" aria-hidden="true">
+        <div class="field-screen"></div>
+        <div class="axis"></div>
+        <div class="ink-plane"></div>
+        <img class="sculpture" src="./media/fracture.webp" width="1240" height="940" alt="" fetchpriority="high">
+        <div class="crop crop-a"></div><div class="crop crop-b"></div>
+      </div>
+      <div class="cover-copy">
+        <p class="kicker"><i aria-hidden="true"></i> Artist portfolio</p>
+        <h1 id="cover-title"><span>Technical</span> <span class="art-word">Art<span class="print-period">.</span></span></h1>
+        <div class="cover-intro">
+          <p>I'm Xiaolan Ji. I explore rendering, procedural environments and real-time effects for games.</p>
+          <a class="index-link" href="#work">View project index</a>
+        </div>
+      </div>
+      <p class="cover-caption"><i aria-hidden="true"></i> Cover study / Placeholder</p>
+    </section>
+    <section id="work" class="work frame" aria-labelledby="work-title">
+      <div class="section-heading"><h2 id="work-title">Project <span>index</span></h2><p class="section-label">Three project placeholders</p></div>
+      <div class="catalog">
+        <div class="proof">
+          <button type="button" id="featured-open" class="image-button" data-project="0" aria-label="Open rendering placeholder">
+            <img id="featured-image" src="./media/surface.png" width="960" height="720" alt="A teal wireframe knot against a dark field" loading="lazy">
+            <span class="open-label">Open preview <i aria-hidden="true">+</i></span>
+          </button>
+          <p class="proof-caption" aria-live="polite"><span id="featured-title">Rendering</span><span>Placeholder</span></p>
+        </div>
+        <div class="entries" role="group" aria-label="Choose a project preview">
+          <button type="button" class="entry" data-slide="0" aria-pressed="true"><span class="entry-no">01</span><span class="entry-title">Rendering</span><span class="selector" aria-hidden="true"></span></button>
+          <button type="button" class="entry" data-slide="1" aria-pressed="false"><span class="entry-no">02</span><span class="entry-title">Procedural <br>environments</span><span class="selector" aria-hidden="true"></span></button>
+          <button type="button" class="entry" data-slide="2" aria-pressed="false"><span class="entry-no">03</span><span class="entry-title">Real-time effects</span><span class="selector" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="about" aria-labelledby="about-title">
+      <div class="about-layout frame">
+        <h2 id="about-title">About<span>.</span></h2>
+        <div class="about-copy"><p>I'm Xiaolan Ji <span lang="zh">（季小岚）</span>, a Games student at the University of Utah. I’m interested in how an image comes together, from the light on a single surface to the rules that shape a whole environment.</p>
+        <div class="contact"><a href="mailto:xiaolanj_0309@163.com">Email me</a><a href="https://github.com/FangtangWing">GitHub profile</a></div></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer frame"><span>Xiaolan Ji / Technical art</span><a href="#top">Back to top</a></footer>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="dialog-head"><span>Project placeholder</span><button id="close" type="button">Close <b aria-hidden="true">×</b></button></div>
+    <img id="detail-image" width="960" height="720" alt="">
+    <div class="dialog-copy"><h2 id="detail-title"></h2><p id="detail-copy"></p></div>
+  </dialog>
+</body>
+</html>
