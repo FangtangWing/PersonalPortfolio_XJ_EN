@@ -262,10 +262,11 @@ a:focus-visible, button:focus-visible {
 /* The optical plate and its vertical imprint occupy a single printed column. */
 .cover {
   display: grid;
-  grid-template-columns: 1.6rem minmax(0, .86fr) minmax(0, 1.04fr);
+  grid-template-columns: 1.6rem minmax(0, 1.04fr) minmax(0, .96fr);
   grid-template-areas: "rail art title" "rail art intro";
   column-gap: clamp(.65rem, 1.75vw, 2rem);
   padding-block: .65rem .9rem;
+  min-height: clamp(22.35rem, 33vw, 39.5rem);
 }
 .cover-copy {
   grid-area: title;
@@ -282,10 +283,12 @@ a:focus-visible, button:focus-visible {
   color: var(--red);
 }
 .cover h1 {
+  position: relative;
+  isolation: isolate;
   width: max-content;
   margin: clamp(1.65rem, 2.25vw, 2.6rem) 0 clamp(1.25rem, 2.1vw, 2.1rem);
-  font: 900 clamp(4.5rem, 11.55vw, 12.7rem)/.76 var(--display);
-  letter-spacing: -.038em;
+  font: 900 clamp(4.5rem, 9.25vw, 10.6rem)/.8 var(--display);
+  letter-spacing: -.011em;
   text-transform: uppercase;
   transform: rotate(-5deg);
   transform-origin: 32% 60%;
@@ -293,6 +296,48 @@ a:focus-visible, button:focus-visible {
 .cover h1 > span, .bio-title h1 em { display: block; }
 .art-word { margin-left: .77em; }
 .initial { color: var(--red); }
+
+.title-letter {
+  display: inline-block;
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.title-letter.is-dragging {
+  cursor: grabbing;
+  z-index: 2;
+  filter: drop-shadow(.012em .018em 0 #a82a182e);
+}
+.title-cursor {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: clamp(.88rem, .2em, 1.5rem);
+  aspect-ratio: 3 / 4;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px #18181859);
+}
+.title-cursor[hidden] { display: none; }
+.title-cursor::before,
+.title-cursor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  clip-path: polygon(0 0, 96% 61%, 58% 65%, 78% 93%, 58% 100%, 38% 71%, 13% 94%);
+}
+.title-cursor::after {
+  background: var(--paper);
+  transform: translate(11%, 12%) scale(.72);
+  transform-origin: top left;
+}
+.title-cursor.is-holding::after { background: var(--red); }
+@media (prefers-reduced-motion: reduce) {
+  .title-cursor { display: none; }
+}
 .cover-location {
   grid-area: rail;
   justify-self: stretch;
@@ -362,22 +407,26 @@ a:focus-visible, button:focus-visible {
   .cover-copy { padding-top: 1rem; }
 }
 @media (min-width: 601px) and (max-width: 850px) {
-  .cover { grid-template-columns: 1.4rem minmax(0, .72fr) minmax(0, 1fr); }
-  .cover h1 { font-size: 10.75vw; }
+  .cover {
+    grid-template-columns: 1.4rem minmax(0, .88fr) minmax(0, 1fr);
+    min-height: clamp(20.75rem, 42vw, 24rem);
+  }
+  .cover h1 { font-size: 9.25vw; }
   .cover-intro { gap: .4rem; }
 }
 @media (max-width: 600px) {
   .cover {
-    grid-template-columns: minmax(0, 1.44fr) minmax(0, 1fr);
+    min-height: 0;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
     grid-template-areas: "title art" "intro intro" "actions actions" "rail rail";
     gap: .42rem .5rem;
     padding-block: .55rem .5rem;
   }
   .cover-copy { align-self: center; }
   .kicker { font-size: .68rem; }
-  .cover h1 { margin: .95rem 0 .65rem; font-size: 12.4vw; }
+  .cover h1 { margin: .95rem 0 .65rem; font-size: 10.65vw; }
   .cover h1 .art-word { margin-left: .49em; }
-  .cover-art { align-self: stretch; min-height: clamp(7.25rem, 33vw, 9rem); }
+  .cover-art { align-self: stretch; min-height: clamp(8.7rem, 42vw, 11rem); }
   .cover-intro { display: contents; }
   .cover-intro p {
     grid-area: intro;
@@ -404,16 +453,16 @@ a:focus-visible, button:focus-visible {
 
 @media (min-width: 441px) and (max-width: 600px) {
   .cover {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
     grid-template-areas: "title art" "intro art" "actions actions" "rail rail";
   }
-  .cover-art { min-height: 10.5rem; }
-  .cover h1 { font-size: 12.3vw; }
+  .cover-art { min-height: clamp(12rem, 40vw, 15rem); }
+  .cover h1 { font-size: 10.5vw; }
 }
 
 @media (max-width: 370px) {
   .cover {
-    grid-template-columns: .85rem minmax(0, 1.33fr) minmax(0, 1fr);
+    grid-template-columns: .85rem minmax(0, 1.2fr) minmax(0, 1fr);
     grid-template-areas: "rail title art" "rail intro intro" "rail actions actions";
     gap: .18rem .48rem;
     padding-block: .3rem .36rem;
@@ -426,9 +475,9 @@ a:focus-visible, button:focus-visible {
     font-size: .59rem;
     letter-spacing: .025em;
   }
-  .cover h1 { font-size: 11.95vw; margin: .8rem 0 .53rem; }
+  .cover h1 { font-size: 10.6vw; margin: .8rem 0 .53rem; }
   .cover h1 .art-word { margin-left: .35em; }
-  .cover-art { min-height: 6.3rem; }
+  .cover-art { min-height: clamp(8rem, 40vw, 9.2rem); }
   .cover-intro p { font-size: .96rem; line-height: 1.3; }
 }
 
