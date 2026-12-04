@@ -264,7 +264,7 @@ a:focus-visible, button:focus-visible {
   --rail-width: 1.6rem;
   --rail-gap: clamp(.65rem, 1.25vw, 1.4rem);
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
   grid-template-areas: "art title" "art intro";
   column-gap: clamp(.65rem, 1.75vw, 2rem);
   padding-block: .65rem .9rem;
