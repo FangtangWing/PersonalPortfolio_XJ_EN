@@ -716,6 +716,122 @@ a.photo-card:focus-visible {
   outline-offset: 2px;
 }
 
+/* Full-size project photos, with controls shown only in the preview. */
+html:has(.image-preview[open]) { overflow: hidden; }
+
+.image-preview {
+  --preview-side: clamp(2.9rem, 6vw, 5.5rem);
+  --preview-top: max(.65rem, env(safe-area-inset-top));
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: white;
+}
+.image-preview::backdrop { background: #11100ff5; }
+
+.preview-stage {
+  position: absolute;
+  inset: calc(var(--preview-top) + 2.8rem) var(--preview-side) 1rem;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  pointer-events: none;
+}
+.preview-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  pointer-events: auto;
+}
+
+
+.preview-frame { display: contents; }
+.preview-renderer .preview-stage img {
+  clip-path: inset(25.25% 0 0);
+  transform: translateY(-12.625%);
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .preview-renderer .preview-frame {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
+  .preview-renderer .preview-stage img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 323%;
+    max-width: none;
+    max-height: none;
+    clip-path: none;
+    transform: translate(-50.7%, -55%);
+  }
+}
+
+.preview-control {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+}
+.preview-control[hidden] { display: none; }
+.preview-control:hover { background: #ffffff24; }
+.preview-control:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.preview-close {
+  top: var(--preview-top);
+  right: max(.65rem, env(safe-area-inset-right));
+}
+.preview-prev, .preview-next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.preview-prev { left: max(.15rem, env(safe-area-inset-left)); }
+.preview-next { right: max(.15rem, env(safe-area-inset-right)); }
+.preview-cross {
+  width: 1.25rem;
+  height: 1.25rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  transform: rotate(45deg);
+}
+.preview-chevron {
+  width: .8rem;
+  height: .8rem;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translateX(-.15rem) rotate(45deg);
+}
+.preview-prev .preview-chevron { transform: translateX(.15rem) rotate(-135deg); }
+.preview-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 .project-panel .project-heading {
   grid-area: heading;
   align-self: start;

@@ -54,3 +54,63 @@ for (const stack of document.querySelectorAll('.photo-stack')) {
     gallery.append(page);
   }
 }
+
+const imagePreview = document.querySelector('.image-preview');
+if (imagePreview && typeof imagePreview.showModal === 'function') {
+  const frame = imagePreview.querySelector('.preview-frame');
+  const close = imagePreview.querySelector('.preview-close');
+  const previous = imagePreview.querySelector('.preview-prev');
+  const next = imagePreview.querySelector('.preview-next');
+  const status = imagePreview.querySelector('.preview-status');
+  const image = new Image();
+  image.decoding = 'async';
+  let galleryPhotos = [];
+  let photoIndex = 0;
+  let opener;
+
+  function showPhoto(index) {
+    photoIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+    const photo = galleryPhotos[photoIndex];
+    image.alt = photo.querySelector('img').alt;
+    image.src = photo.href;
+    status.textContent = `Image ${photoIndex + 1} of ${galleryPhotos.length}`;
+  }
+
+  const galleryPhoto = 'a.photo-card[href]';
+  for (const photo of document.querySelectorAll('.project-gallery ' + galleryPhoto)) {
+    photo.setAttribute('aria-haspopup', 'dialog');
+    photo.setAttribute('aria-controls', 'image-preview');
+    photo.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const gallery = photo.closest('.project-gallery');
+      galleryPhotos = Array.from(gallery.querySelectorAll(galleryPhoto));
+      imagePreview.classList.toggle('preview-renderer', Boolean(gallery.closest('.panel-renderer')));
+      opener = photo;
+      previous.hidden = next.hidden = galleryPhotos.length < 2;
+      frame.replaceChildren(image);
+      showPhoto(galleryPhotos.indexOf(photo));
+      imagePreview.showModal();
+    });
+  }
+
+  close.addEventListener('click', () => imagePreview.close());
+  previous.addEventListener('click', () => showPhoto(photoIndex - 1));
+  next.addEventListener('click', () => showPhoto(photoIndex + 1));
+  imagePreview.addEventListener('keydown', event => {
+    if (previous.hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    showPhoto(photoIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+  imagePreview.addEventListener('click', event => {
+    if (event.target === imagePreview) imagePreview.close();
+  });
+  imagePreview.addEventListener('close', () => {
+    if (imagePreview.open) return;
+    opener?.focus({ preventScroll: true });
+    frame.replaceChildren();
+    image.removeAttribute('src');
+    status.textContent = '';
+  });
+}

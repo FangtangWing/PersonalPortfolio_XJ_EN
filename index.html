@@ -7,8 +7,8 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=spheres2">
-  <script src="./site.js?v=clean-gallery1" defer></script>
+  <link rel="stylesheet" href="./style.css?v=image-preview1">
+  <script src="./site.js?v=image-preview1" defer></script>
 </head>
 <body id="top">
   <a href="#work" class="skip">Skip to project index</a>
@@ -177,5 +177,18 @@
     </div>
     <div class="footer-line"><span>Xiaolan Ji / Technical Artist</span><a href="#top">Back to top</a></div>
   </footer>
+  <dialog class="image-preview" id="image-preview" aria-label="Image preview">
+    <div class="preview-stage"><div class="preview-frame"></div></div>
+    <button class="preview-control preview-close" type="button" aria-label="Close image preview" autofocus>
+      <span class="preview-cross" aria-hidden="true"></span>
+    </button>
+    <button class="preview-control preview-prev" type="button" aria-label="Previous image">
+      <span class="preview-chevron" aria-hidden="true"></span>
+    </button>
+    <button class="preview-control preview-next" type="button" aria-label="Next image">
+      <span class="preview-chevron" aria-hidden="true"></span>
+    </button>
+    <span class="preview-status" role="status"></span>
+  </dialog>
 </body>
 </html>
