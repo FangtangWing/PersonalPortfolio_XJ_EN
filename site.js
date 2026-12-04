@@ -14,6 +14,9 @@ function selectProject(tab, updateAddress = true) {
   if (updateAddress) {
     const url = new URL(window.location.href);
     url.searchParams.set('project', tab.id.slice(4));
+    if (tab.id === 'tab-port' && !portBreakdown.hidden) url.searchParams.set('view', 'details');
+    else url.searchParams.delete('view');
+    if (tab.id !== 'tab-port' && url.hash === '#port-reading') url.hash = '';
     history.replaceState(null, '', url);
   }
 }
@@ -41,8 +44,44 @@ tabs.forEach((tab, index) => {
   });
 });
 
+const portOverview = document.getElementById('port-overview');
+const portBreakdown = document.getElementById('port-breakdown');
+const portOpen = portOverview.querySelector('.port-open');
+const portBack = portBreakdown.querySelector('.port-back');
+
+function setPortDetails(open) {
+  portOverview.hidden = open;
+  portBreakdown.hidden = !open;
+}
+
+for (const link of [portOpen, portBack]) {
+  link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const open = link === portOpen;
+    setPortDetails(open);
+    const url = new URL(window.location.href);
+    url.searchParams.set('project', 'port');
+    if (open) url.searchParams.set('view', 'details');
+    else url.searchParams.delete('view');
+    url.hash = 'port-reading';
+    history.pushState(null, '', url);
+    if (open) {
+      document.getElementById('port-breakdown-heading').focus({ preventScroll: true });
+      const reading = document.getElementById('port-reading');
+      const top = reading.getBoundingClientRect().top;
+      const margin = parseFloat(getComputedStyle(reading).scrollMarginTop);
+      if (top < margin || top > window.innerHeight * .6) window.scrollBy(0, top - margin);
+    } else {
+      portOpen.focus();
+    }
+  });
+}
+
 function selectProjectFromAddress() {
-  const requested = new URLSearchParams(location.search).get('project');
+  const params = new URLSearchParams(location.search);
+  const requested = params.get('project');
+  setPortDetails(requested === 'port' && params.get('view') === 'details');
   selectProject(tabs.find(tab => tab.id === 'tab-' + requested) || tabs[0], false);
 }
 selectProjectFromAddress();

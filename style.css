@@ -77,7 +77,7 @@ a:focus-visible, button:focus-visible {
   top: .5rem;
 }
 
-#work, #villa {
+#work, #villa, #port-reading, #project-port {
   scroll-margin-top: 5rem;
 }
 
@@ -1093,6 +1093,78 @@ html:has(.image-preview[open]) { overflow: hidden; }
 .port-work li + li { margin-top: .65rem; }
 .port-work li::marker { color: var(--accent); }
 
+.port-reading {
+  grid-area: detail;
+  min-width: 0;
+  align-self: start;
+  line-height: 1.55;
+}
+@media (min-width: 701px) {
+  .port-reading {
+    padding-left: clamp(1rem, 2vw, 2rem);
+    border-left: 1px solid var(--rule);
+  }
+}
+.port-actions, .port-reading-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+}
+.port-actions {
+  justify-content: flex-end;
+  border-top: 1px solid var(--rule);
+  margin-top: 1.5rem;
+  padding-top: .85rem;
+}
+.port-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4rem;
+  min-height: 44px;
+  padding: .4rem 1.25rem .4rem 1rem;
+  font-weight: 700;
+  background: var(--accent);
+  color: #152d30;
+  text-decoration: none;
+  clip-path: polygon(0 0, 100% 0, calc(100% - .5rem) 100%, 0 100%);
+}
+.port-open:is(:hover, :focus-visible) { background: white; text-decoration: underline; }
+.port-reading-head { justify-content: space-between; border-bottom: 1px solid var(--rule); }
+.port-reading-head h4 {
+  margin: 0 0 .35rem;
+  color: var(--accent);
+  font: 600 .86rem/1.5 var(--mono);
+}
+.port-back {
+  padding: .45rem 0;
+  color: var(--ink);
+  font-size: .92rem;
+  text-underline-offset: .2em;
+}
+.port-back:hover { color: var(--accent); }
+.port-chapter { max-width: 66ch; padding: 1.15rem 0; }
+.port-chapter + .port-chapter { border-top: 1px solid var(--rule); }
+.port-chapter h5 {
+  margin: 0 0 .65rem;
+  font: 700 clamp(2rem, 3.2vw, 3.35rem)/1.04 var(--display);
+  letter-spacing: -.02em;
+}
+.port-chapter p { margin: .5rem 0 .9rem; text-wrap: pretty; }
+.cable-controls { margin: 1rem 0 .25rem; }
+.cable-controls div {
+  display: grid;
+  grid-template-columns: minmax(6rem, .55fr) 1.45fr;
+  gap: .75rem;
+  padding: .48rem 0;
+  border-top: 1px solid var(--rule);
+}
+.cable-controls dt { color: var(--accent); font: 600 .85rem/1.55 var(--mono); }
+.cable-controls dd { margin: 0; font-size: .94rem; }
+.port-material { margin: 1rem 0 0; }
+.port-material img { display: block; width: 100%; height: auto; }
+.port-material figcaption { margin-top: .5rem; color: var(--accent); font: .77rem/1.5 var(--mono); }
+
 .panel-port .project-heading::before {
   content: "";
   position: absolute;
@@ -1474,7 +1546,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
     padding-inline: .65rem;
     font-size: .84rem;
   }
-  #work, #villa {
+  #work, #villa, #port-reading, #project-port {
     scroll-margin-top: 3.9rem;
   }
 }
@@ -1483,7 +1555,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
   .masthead {
     position: relative;
   }
-  #work, #villa {
+  #work, #villa, #port-reading, #project-port {
     scroll-margin-top: .5rem;
   }
 }

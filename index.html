@@ -7,8 +7,8 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=gallery-corner">
-  <script src="./site.js?v=gallery-corner" defer></script>
+  <link rel="stylesheet" href="./style.css?v=port-reading">
+  <script src="./site.js?v=port-reading" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
   <script src="./sphere-motion.js?v=rotating-sphere" defer></script>
@@ -172,14 +172,45 @@
             <span><time datetime="2026-03">Mar. 2026</time> &ndash; <time datetime="2026-10">Oct. 2026</time></span>
           </p>
         </header>
-        <ul class="project-detail port-work">
-          <li>Collected and organized visual references, designed the cyberpunk harbor, and built a blockout of its layout.</li>
-          <li>Modeled game-ready assets in Maya and textured them in Substance 3D Painter using a PBR workflow.</li>
-          <li>Built procedural concrete in Substance 3D Designer and layered materials to vary surface wear. Used UV offsets and TextureVariation to break up tiling across large concrete surfaces while keeping the sampling coordinates consistent for the Base Color, Normal, and ORM maps.</li>
-          <li>Integrated ComfyUI into selected stages of material creation and used the Chord model to generate material assets in batches.</li>
-          <li>Created reusable decal material instances to add rust, oil stains, dust, and scratches to individual harbor structures.</li>
-          <li>Adjusted local lights and volumetric fog in Unreal Engine 5. Used light and shadow to draw attention to focal points and separate foreground structures from the background.</li>
-        </ul>
+        <div class="port-reading" id="port-reading">
+          <div id="port-overview">
+            <ul class="port-work">
+              <li>Collected and organized visual references, designed the cyberpunk harbor, and built a blockout of its layout.</li>
+              <li>Modeled game-ready assets in Maya and textured them in Substance 3D Painter using a PBR workflow.</li>
+              <li>Built procedural concrete in Substance 3D Designer and layered materials to vary surface wear. Used UV offsets and TextureVariation to break up tiling across large concrete surfaces while keeping the sampling coordinates consistent for the Base Color, Normal, and ORM maps.</li>
+              <li>Integrated ComfyUI into selected stages of material creation and used the Chord model to generate material assets in batches.</li>
+              <li>Created reusable decal material instances to add rust, oil stains, dust, and scratches to individual harbor structures.</li>
+              <li>Adjusted local lights and volumetric fog in Unreal Engine 5. Used light and shadow to draw attention to focal points and separate foreground structures from the background.</li>
+            </ul>
+            <div class="port-actions">
+              <a class="port-open" href="?project=port&amp;view=details#port-reading">Project details <span aria-hidden="true">&nearr;</span></a>
+            </div>
+          </div>
+          <section id="port-breakdown" aria-labelledby="port-breakdown-heading" hidden>
+            <header class="port-reading-head">
+              <h4 id="port-breakdown-heading" tabindex="-1">Project details</h4>
+              <a class="port-back" href="?project=port#port-reading"><span aria-hidden="true">&larr;</span> Back to overview</a>
+            </header>
+            <section class="port-chapter">
+              <h5>Procedural Cables</h5>
+              <p>I use a spline to lay out the path of a cable run. In my Unreal Blueprint, the construction script samples the spline so the cable geometry follows its bends.</p>
+              <dl class="cable-controls">
+                <div><dt>Cable count</dt><dd>Sets the number of cables in the run.</dd></div>
+                <div><dt>Cable radius</dt><dd>Controls the thickness of each cable.</dd></div>
+                <div><dt>Radial segments</dt><dd>Sets the number of sides around the cable cross-section.</dd></div>
+              </dl>
+            </section>
+            <section class="port-chapter">
+              <h5>Procedural Concrete</h5>
+              <p>Across the harbor&rsquo;s long concrete surfaces, a repeating patch of wear can give away the texture tile. I built the base concrete in Substance 3D Designer, then layered materials to vary how worn each surface looked.</p>
+              <p>In Unreal, I used UV offsets and TextureVariation to break up the repeats. Base Color, Normal, and ORM all sample the same coordinates so the color, relief, and roughness of each mark stay aligned.</p>
+              <figure class="port-material">
+                <img src="./media/port-c4.webp" width="1440" height="769" loading="lazy" decoding="async" alt="Weathered concrete preview sphere and material layer graph in Unreal Engine.">
+                <figcaption>Concrete surface and material layers in Unreal Engine</figcaption>
+              </figure>
+            </section>
+          </section>
+        </div>
       </article>
       <article role="tabpanel" class="project-panel panel-horror" id="project-horror" aria-labelledby="tab-horror" tabindex="0" hidden>
         <div class="project-gallery" role="group" aria-label="Project images">
