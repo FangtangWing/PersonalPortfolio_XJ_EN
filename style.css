@@ -360,25 +360,30 @@ a:focus-visible, button:focus-visible {
   min-height: 0;
   margin: 0;
 }
-.cover-aperture { position: relative; overflow: hidden; isolation: isolate; }
-.cover-aperture::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: #d3462e;
-  clip-path: polygon(0 82%, 100% 9%, 100% 15%, 0 100%);
+/* Size the printed disc independently of the adjacent headline. */
+.cover-aperture {
+  position: relative;
+  overflow: hidden;
+  container-type: size;
 }
-.sculpture {
+.sculpture,
+.sphere-canvas {
   position: absolute;
-  /* The PNG has transparent side gutters. Fit its circular print to the frame. */
-  inset: 5% auto auto -12%;
-  width: 124%;
-  height: 90%;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  transform: rotate(-8deg);
+  top: 49.5%;
+  left: 51%;
+  width: min(86.6cqw, 89cqh);
+  height: min(86.6cqw, 89cqh);
+  transform: translate(-50%, -50%);
 }
+.sculpture { object-fit: contain; }
+.sphere-ready .sculpture { visibility: hidden; }
+.sphere-canvas {
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+.sphere-canvas.is-dragging { cursor: grabbing; }
+.sphere-canvas:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 .bio-line span { color: var(--red); }
 .cover-intro {
   grid-area: intro;
