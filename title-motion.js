@@ -24,9 +24,9 @@
       node.textContent = char;
       word.append(node);
       letters.push({
-        node, x: 0, y: 0, baseX: 0, baseY: 0, restUntil: 0,
-        phase: random(0, 2 * Math.PI), speed: random(.65, 1.25),
-        ampX: random(.018, .048), ampY: random(.045, .097)
+        node, word, x: 0, y: 0, baseX: 0, baseY: 0, restUntil: 0,
+        reach: random(.64, .85), speed: random(.27, .44), angleOffset: random(-.08, .08),
+        targetX: 0, targetY: 0
       });
     });
   }
@@ -52,23 +52,76 @@
   let visible = false;
   let drag = null;
   let repair = null;
-  let nextRepair = .9;
+  let nextRepair = 2.4;
   let priority = null;
   let queue = [];
   const tip = { x: 0, y: 0 };
+  const cover = title.closest('.cover');
+  const kickerText = document.createRange();
+  kickerText.selectNodeContents(cover.querySelector('.kicker'));
+  const intro = cover.querySelector('.cover-intro p');
+  const artwork = cover.querySelector('.cover-art');
+  const rail = cover.querySelector('.cover-location');
   function localPoint(clientX, clientY, inverse = plane.getScreenCTM().inverse()) {
     const point = new DOMPoint(clientX, clientY).matrixTransform(inverse);
     return { x: point.x / fontSize, y: point.y / fontSize };
   }
   function measure() {
     fontSize = parseFloat(getComputedStyle(title).fontSize);
-    const inverse = plane.getScreenCTM().inverse();
-    for (const letter of letters) {
-      const box = letter.node.getBoundingClientRect();
-      const center = localPoint(box.x + box.width / 2, box.y + box.height / 2, inverse);
+    const matrix = plane.getScreenCTM();
+    const inverse = matrix.inverse();
+    const box = title.getBoundingClientRect();
+    const art = artwork.getBoundingClientRect();
+    const kicker = kickerText.getBoundingClientRect();
+    const ceiling = cover.getBoundingClientRect().top + 4;
+    const floor = intro.getBoundingClientRect().top - 4;
+    const railEdge = rail.getBoundingClientRect().right;
+    const left = art.right <= box.left ? art.right - .18 * fontSize :
+      (railEdge < box.left ? railEdge + 2 : 4);
+    const right = art.left >= box.right ? art.left : document.documentElement.clientWidth - 6;
+
+    // Give each row a shared horizontal budget. When an edge glyph has little
+    // room, its neighbor should not drift past it into the artwork or imprint.
+    const roomByWord = new Map(words.map(word => [word, {left: Infinity, right: Infinity}]));
+    const homes = letters.map(letter => {
+      const rect = letter.node.getBoundingClientRect();
+      const center = localPoint(rect.x + rect.width / 2, rect.y + rect.height / 2, inverse);
       letter.baseX = center.x - letter.x;
       letter.baseY = center.y - letter.y;
-    }
+      const {x, y} = new DOMPoint(letter.baseX * fontSize, letter.baseY * fontSize).matrixTransform(matrix);
+      const halfWidth = (Math.abs(matrix.a) * letter.node.offsetWidth + Math.abs(matrix.c) * letter.node.offsetHeight) / 2;
+      const halfHeight = (Math.abs(matrix.b) * letter.node.offsetWidth + Math.abs(matrix.d) * letter.node.offsetHeight) / 2;
+      const room = roomByWord.get(letter.word);
+      room.left = Math.min(room.left, Math.max(0, x - halfWidth - left));
+      room.right = Math.min(room.right, Math.max(0, right - x - halfWidth));
+      return {x, y, halfWidth, halfHeight};
+    });
+    const minX = Math.min(...letters.map(letter => letter.baseX));
+    const maxX = Math.max(...letters.map(letter => letter.baseX));
+    const minY = Math.min(...letters.map(letter => letter.baseY));
+    const maxY = Math.max(...letters.map(letter => letter.baseY));
+
+    // A wide two-line heading needs its own horizontal and vertical scales so
+    // letters near the middle can float north and south as well as left and right.
+    letters.forEach((letter, index) => {
+      const rx = (2 * letter.baseX - maxX - minX) / (maxX - minX || 1);
+      const ry = (2 * letter.baseY - maxY - minY) / (maxY - minY || 1);
+      const angle = Math.atan2(.77 * ry, rx) + letter.angleOffset;
+      const dx = Math.cos(angle) * letter.reach * fontSize;
+      const dy = Math.sin(angle) * letter.reach * fontSize * .72;
+      const screenX = matrix.a * dx + matrix.c * dy;
+      const screenY = matrix.b * dx + matrix.d * dy;
+      const {x, y, halfWidth, halfHeight} = homes[index];
+      const room = roomByWord.get(letter.word);
+      const crossesKicker = Math.min(x, x + screenX) - halfWidth < kicker.right + 4 &&
+                            Math.max(x, x + screenX) + halfWidth > kicker.left - 4;
+      const top = crossesKicker ? kicker.bottom + 3 : ceiling;
+      const endX = x + clamp(screenX, -room.left * Math.abs(rx), room.right * Math.abs(rx));
+      const endY = y + clamp(screenY, Math.min(0, top + halfHeight - y), Math.max(0, floor - halfHeight - y));
+      const end = localPoint(endX, endY, inverse);
+      letter.targetX = end.x - letter.baseX;
+      letter.targetY = end.y - letter.baseY;
+    });
     if (drag) moveDrag();
   }
   function paint(letter) {
@@ -78,6 +131,7 @@
   function clearRepair() {
     repair?.letter.node.classList.remove('is-holding');
     cursor.classList.remove('is-holding');
+    cursor.hidden = true;
     repair = null;
   }
   function beginRepair() {
@@ -88,9 +142,15 @@
         [queue[i], queue[j]] = [queue[j], queue[i]];
       }
     }
-    const letter = priority || queue.pop();
-    repair = { letter, pinned: Boolean(priority), stage: 'approach', since: elapsed, fromX: tip.x, fromY: tip.y };
+    // Give a freshly returned letter time to separate before offering it again.
+    const index = queue.findIndex(letter => Math.hypot(letter.x, letter.y) >
+      Math.min(.2, .52 * Math.hypot(letter.targetX, letter.targetY)));
+    if (!priority && index < 0) return;
+    const letter = priority || queue.splice(index, 1)[0];
     priority = null;
+    const distance = Math.hypot(letter.x, letter.y);
+    repair = { letter, stage: 'approach', since: elapsed, fromX: letter.x, fromY: letter.y,
+      leadX: .27 * letter.x / distance, leadY: .27 * letter.y / distance };
     cursor.hidden = false;
   }
   function updateRepair() {
@@ -100,27 +160,30 @@
     const letter = action.letter;
     const age = elapsed - action.since;
     if (action.stage === 'approach') {
-      const p = Math.min(1, age / .68);
-      tip.x = mix(action.fromX, letter.baseX + letter.x, ease(p));
-      tip.y = mix(action.fromY, letter.baseY + letter.y, ease(p)) - .075 * Math.sin(p * Math.PI);
-      if (p === 1) {
+      // Enter beyond the scattered glyph on its own ray, heading inward.
+      const progress = Math.min(1, age / .45);
+      const lead = 1 - ease(progress);
+      tip.x = letter.baseX + letter.x + action.leadX * lead;
+      tip.y = letter.baseY + letter.y + action.leadY * lead;
+      cursor.style.opacity = Math.min(1, age / .11);
+      if (progress === 1) {
         action.stage = 'carry';
         action.since = elapsed;
-        action.fromX = letter.x;
-        action.fromY = letter.y;
         cursor.classList.add('is-holding');
         letter.node.classList.add('is-holding');
       }
     } else {
-      const p = Math.min(1, age / .63);
-      letter.x = mix(action.fromX, 0, ease(p));
-      letter.y = mix(action.fromY, 0, ease(p));
+      // The cursor tip stays attached throughout the pull, including the pause at home.
+      const progress = clamp((age - .12) / .94, 0, 1);
+      letter.x = mix(action.fromX, 0, ease(progress));
+      letter.y = mix(action.fromY, 0, ease(progress));
       tip.x = letter.baseX + letter.x;
       tip.y = letter.baseY + letter.y;
-      if (age > .9) {
-        letter.restUntil = elapsed + 1.25;
+      cursor.style.opacity = clamp((1.34 - age) / .18, 0, 1);
+      if (age >= 1.34) {
+        letter.restUntil = elapsed + 1.3;
         clearRepair();
-        nextRepair = elapsed + .3;
+        nextRepair = elapsed + .32;
       }
     }
     cursor.style.transform = `translate(${tip.x * fontSize}px, ${tip.y * fontSize}px)`;
@@ -129,13 +192,15 @@
     const dt = previous ? Math.min((now - previous) / 1000, .05) : 0;
     previous = now;
     elapsed += dt;
-    const blend = 1 - Math.exp(-dt * 3.3);
     for (const letter of letters) {
-      if (drag?.letter === letter || priority === letter || (repair?.letter === letter && (repair.pinned || repair.stage === 'carry'))) continue;
-      const wave = elapsed * letter.speed + letter.phase;
-      const resting = letter.restUntil > elapsed;
-      letter.x = mix(letter.x, resting ? 0 : letter.ampX * Math.sin(wave), blend);
-      letter.y = mix(letter.y, resting ? 0 : letter.ampY * Math.sin(wave * .81 + letter.phase), blend);
+      if (drag?.letter === letter || priority === letter || repair?.letter === letter ||
+          elapsed < letter.restUntil) continue;
+      // Slow down toward the outside edge. Only a pointer pulls a letter back in.
+      const remaining = Math.hypot(letter.targetX - letter.x, letter.targetY - letter.y);
+      const range = Math.hypot(letter.targetX, letter.targetY);
+      const blend = Math.min(1, dt * letter.speed * Math.min(1, remaining / (range || 1)));
+      letter.x = mix(letter.x, letter.targetX, blend);
+      letter.y = mix(letter.y, letter.targetY, blend);
     }
     if (!drag) updateRepair();
     for (const letter of letters) paint(letter);
@@ -163,8 +228,6 @@
     } else {
       priority = letter;
     }
-    tip.x = letter.baseX + letter.x + .16;
-    tip.y = letter.baseY + letter.y + .13;
     nextRepair = elapsed + .24;
   }
   title.addEventListener('pointerdown', event => {

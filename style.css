@@ -305,6 +305,7 @@ a:focus-visible, button:focus-visible {
   user-select: none;
   -webkit-user-select: none;
 }
+.title-letter.is-holding { z-index: 1; }
 .title-letter.is-dragging {
   cursor: grabbing;
   z-index: 2;
