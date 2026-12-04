@@ -5,7 +5,11 @@ function selectProject(tab, updateAddress = true) {
     const selected = item === tab;
     item.setAttribute('aria-selected', String(selected));
     item.tabIndex = selected ? 0 : -1;
-    document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+    const panel = document.getElementById(item.getAttribute('aria-controls'));
+    if (!selected && !panel.hidden) {
+      for (const video of panel.querySelectorAll('video')) video.pause();
+    }
+    panel.hidden = !selected;
   }
   if (updateAddress) {
     const url = new URL(window.location.href);
@@ -37,8 +41,12 @@ tabs.forEach((tab, index) => {
   });
 });
 
-const requested = new URLSearchParams(location.search).get('project');
-selectProject(tabs.find(tab => tab.id === 'tab-' + requested) || tabs[0], false);
+function selectProjectFromAddress() {
+  const requested = new URLSearchParams(location.search).get('project');
+  selectProject(tabs.find(tab => tab.id === 'tab-' + requested) || tabs[0], false);
+}
+selectProjectFromAddress();
+window.addEventListener('popstate', selectProjectFromAddress);
 
 // Longer galleries scroll in groups of three prints.
 for (const stack of document.querySelectorAll('.photo-stack')) {

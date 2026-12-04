@@ -149,6 +149,18 @@
     cursor.hidden = hideCursor;
     repair = null;
   }
+  // Fraction along a chord plus a signed sideways offset, both relative to its length.
+  function controlPoint(start, end, along, across) {
+    const dx = end.x - start.x;
+    const dy = end.y - start.y;
+    return {x: start.x + dx * along - dy * across, y: start.y + dy * along + dx * across};
+  }
+  function onCurve([start, first, second, end], t) {
+    const u = 1 - t;
+    const a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
+    return {x: a * start.x + b * first.x + c * second.x + d * end.x,
+      y: a * start.y + b * first.y + c * second.y + d * end.y};
+  }
   function beginRepair() {
     if (!queue.length) {
       queue = letters.slice();
@@ -164,15 +176,33 @@
     const letter = priority || queue.splice(index, 1)[0];
     priority = null;
     const distance = Math.hypot(letter.x, letter.y);
-    const lead = random(.25, .36);
-    const entryX = letter.baseX + letter.x + lead * letter.x / distance;
-    const entryY = letter.baseY + letter.y + lead * letter.y / distance;
-    const travel = Math.hypot(entryX - tip.x, entryY - tip.y);
+    const side = Math.random() < .5 ? -1 : 1;
+    const lead = random(.25, .36) / distance;
+    const home = {x: 0, y: 0};
+    const grip = {x: letter.x, y: letter.y};
+    const entry = controlPoint(home, grip, 1 + lead, lead * random(-.33, .33));
+    const start = {x: tip.x - letter.baseX, y: tip.y - letter.baseY};
+    const travel = Math.hypot(entry.x - start.x, entry.y - start.y);
+    const travelTime = cursor.hidden ? 0 : clamp(.085 + travel * random(.035, .05), .10, .26);
+    const approachTime = random(.10, .15);
+    const turn = controlPoint(entry, grip, random(.23, .34), side * random(.32, .62));
+
+    // The transfer and the small aiming correction share a tangent and a clock:
+    // the wrist rounds the outside of the letter without braking at the waypoint.
+    const join = {
+      x: entry.x - (turn.x - entry.x) * travelTime / approachTime,
+      y: entry.y - (turn.y - entry.y) * travelTime / approachTime
+    };
+    const bow = side * Math.min(random(.30, .57), .70 / (travel || 1));
+    const pullBend = (Math.random() < .5 ? -1 : 1) * random(.24, .48);
     repair = {
-      letter, stage: cursor.hidden ? 'approach' : 'travel', since: elapsed,
-      fromX: letter.x, fromY: letter.y, entryX, entryY, lastTipX: tip.x, lastTipY: tip.y,
-      travelTime: clamp(.09 + travel * .04, .1, .25), approachTime: random(.10, .15),
-      pullTime: clamp(.16 + distance * .15, .18, .30)
+      letter, stage: 'seek', since: elapsed, travelTime, approachTime,
+      transfer: [start, controlPoint(start, entry, random(.27, .53), bow), join, entry],
+      approach: [entry, turn, controlPoint(entry, grip, random(.68, .83), side * random(-.20, .07)), grip],
+      pull: [grip, controlPoint(grip, home, random(.29, .47), pullBend),
+        controlPoint(grip, home, random(.72, .85), pullBend * random(-.33, .36)), home],
+      pace: random(.16, .48), clickTime: random(.021, .045), settleTime: random(.034, .064),
+      pullTime: clamp(.16 + distance * random(.11, .19), .18, .30)
     };
     cursor.hidden = false;
   }
@@ -182,37 +212,33 @@
     const action = repair;
     const letter = action.letter;
     const age = elapsed - action.since;
-    if (action.stage === 'travel') {
-      // Released, the cursor darts from the previous home to the next outer approach.
-      const progress = Math.min(1, age / action.travelTime);
-      tip.x = mix(action.lastTipX, action.entryX, ease(progress));
-      tip.y = mix(action.lastTipY, action.entryY, ease(progress));
-      if (progress === 1) {
-        action.stage = 'approach';
-        action.since = elapsed;
-      }
-    } else if (action.stage === 'approach') {
-      const progress = Math.min(1, age / action.approachTime);
-      tip.x = mix(action.entryX, letter.baseX + letter.x, ease(progress));
-      tip.y = mix(action.entryY, letter.baseY + letter.y, ease(progress));
-      if (progress === 1) {
+    let point;
+    if (action.stage === 'seek') {
+      const duration = action.travelTime + action.approachTime;
+      const progress = ease(Math.min(1, age / duration));
+      const clock = duration * (progress + action.pace * progress * (1 - progress));
+      point = clock < action.travelTime
+        ? onCurve(action.transfer, clock / action.travelTime)
+        : onCurve(action.approach, clamp((clock - action.travelTime) / action.approachTime, 0, 1));
+      if (age >= duration) {
         action.stage = 'carry';
         action.since = elapsed;
         cursor.classList.add('is-holding');
         letter.node.classList.add('is-holding');
       }
     } else {
-      const progress = clamp((age - .035) / action.pullTime, 0, 1);
-      letter.x = mix(action.fromX, 0, ease(progress));
-      letter.y = mix(action.fromY, 0, ease(progress));
-      tip.x = letter.baseX + letter.x;
-      tip.y = letter.baseY + letter.y;
-      if (age >= .035 + action.pullTime + .055) {
+      const progress = ease(clamp((age - action.clickTime) / action.pullTime, 0, 1));
+      point = onCurve(action.pull, progress + action.pace * progress * (1 - progress));
+      letter.x = point.x;
+      letter.y = point.y;
+      if (age >= action.clickTime + action.pullTime + action.settleTime) {
         newFlight(letter, random(.18, 1.1));
         clearRepair(false);
         nextRepair = elapsed + random(.045, .12);
       }
     }
+    tip.x = letter.baseX + point.x;
+    tip.y = letter.baseY + point.y;
     cursor.style.transform = `translate(${tip.x * fontSize}px, ${tip.y * fontSize}px)`;
   }
   function tick(now) {

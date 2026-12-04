@@ -371,9 +371,10 @@ a:focus-visible, button:focus-visible {
 }
 .sculpture {
   position: absolute;
-  inset: -12% auto auto -16%;
-  width: 131%;
-  height: 125%;
+  /* The PNG has transparent side gutters. Fit its circular print to the frame. */
+  inset: 5% auto auto -12%;
+  width: 124%;
+  height: 90%;
   object-fit: contain;
   mix-blend-mode: multiply;
   transform: rotate(-8deg);
@@ -993,6 +994,19 @@ html:has(.image-preview[open]) { overflow: hidden; }
    The lower paragraph sits alongside the second print as the stack grows. */
 .panel-renderer .project-copy,
 .panel-renderer .project-summary { display: contents; }
+.project-video {
+  display: block;
+  place-self: end;
+  width: min(100%, 46rem);
+  height: auto;
+  aspect-ratio: 2560 / 1366;
+  border: 1px solid var(--ink);
+  background: #171918;
+}
+.project-video:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
 @media (min-width: 701px) {
   .panel-renderer {
     grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
@@ -1004,14 +1018,14 @@ html:has(.image-preview[open]) { overflow: hidden; }
   .panel-renderer .project-copy {
     grid-area: copy;
     display: grid;
-    grid-template-rows: minmax(min-content, 45.5%) auto;
+    grid-template-rows: minmax(min-content, 45.5%) max-content minmax(min-content, 1fr);
     row-gap: .75rem;
   }
   .panel-renderer:has(.photo-card:nth-child(3)) .project-copy {
-    grid-template-rows: minmax(min-content, 31%) auto;
+    grid-template-rows: minmax(min-content, 31%) max-content minmax(min-content, 1fr);
   }
   .panel-renderer:has(.photo-stack:only-child > .photo-card:only-child) .project-copy {
-    grid-template-rows: min-content auto;
+    grid-template-rows: min-content max-content minmax(min-content, 1fr);
   }
   .panel-renderer .project-summary {
     display: block;
@@ -1366,6 +1380,8 @@ html:has(.image-preview[open]) { overflow: hidden; }
     grid-template-areas: "heading" "art" "intro" "detail";
     row-gap: .9rem;
   }
+  .panel-renderer { grid-template-areas: "heading" "art" "intro" "detail" "video"; }
+  .panel-renderer .project-video { grid-area: video; }
   .project-gallery {
     max-width: 33rem;
     padding: .95rem .46rem clamp(1.2rem, 4.7vw, 2.1rem);
