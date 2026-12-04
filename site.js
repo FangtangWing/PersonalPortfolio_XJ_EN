@@ -48,19 +48,35 @@ function selectProjectFromAddress() {
 selectProjectFromAddress();
 window.addEventListener('popstate', selectProjectFromAddress);
 
-// Longer galleries scroll in groups of three prints.
+// Each sheet holds up to three prints. The dots open the individual originals.
 for (const stack of document.querySelectorAll('.photo-stack')) {
   const cards = Array.from(stack.children);
   if (cards.length <= 3) continue;
   const gallery = stack.parentElement;
-  gallery.classList.add('scrolling-gallery');
-  gallery.tabIndex = 0;
+  const sheets = document.createElement('div');
+  sheets.className = 'scrolling-gallery';
+  sheets.tabIndex = 0;
+  sheets.setAttribute('role', 'group');
+  sheets.setAttribute('aria-label', 'Image sheets');
+  gallery.append(sheets);
+  sheets.append(stack);
   for (let start = 3; start < cards.length; start += 3) {
     const page = document.createElement('div');
     page.className = 'photo-stack';
     page.append(...cards.slice(start, start + 3));
-    gallery.append(page);
+    sheets.append(page);
   }
+  const photos = cards.filter(card => card.matches('a[href]'));
+  if (photos.length <= 3) continue;
+  const shortcuts = document.createElement('div');
+  shortcuts.className = 'gallery-shortcuts';
+  photos.forEach((photo, index) => {
+    const link = document.createElement('a');
+    link.href = photo.href;
+    link.setAttribute('aria-label', `Open image ${index + 1} of ${photos.length}: ${photo.querySelector('img').alt}`);
+    shortcuts.append(link);
+  });
+  gallery.append(shortcuts);
 }
 
 const imagePreview = document.querySelector('.image-preview');
@@ -85,21 +101,24 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
     status.textContent = `Image ${photoIndex + 1} of ${galleryPhotos.length}`;
   }
 
-  const galleryPhoto = 'a.photo-card[href]';
-  for (const photo of document.querySelectorAll('.project-gallery ' + galleryPhoto)) {
-    photo.setAttribute('aria-haspopup', 'dialog');
-    photo.setAttribute('aria-controls', 'image-preview');
-    photo.addEventListener('click', event => {
-      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      const gallery = photo.closest('.project-gallery');
-      galleryPhotos = Array.from(gallery.querySelectorAll(galleryPhoto));
-      opener = photo;
-      previous.hidden = next.hidden = galleryPhotos.length < 2;
-      frame.replaceChildren(image);
-      showPhoto(galleryPhotos.indexOf(photo));
-      imagePreview.showModal();
-    });
+  for (const gallery of document.querySelectorAll('.project-gallery')) {
+    const photos = Array.from(gallery.querySelectorAll('a.photo-card[href]'));
+    const shortcuts = Array.from(gallery.querySelectorAll('.gallery-shortcuts a'));
+    for (const link of [...photos, ...shortcuts]) {
+      const index = link.classList.contains('photo-card') ? photos.indexOf(link) : shortcuts.indexOf(link);
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.setAttribute('aria-controls', 'image-preview');
+      link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        galleryPhotos = photos;
+        opener = link;
+        previous.hidden = next.hidden = photos.length < 2;
+        frame.replaceChildren(image);
+        showPhoto(index);
+        imagePreview.showModal();
+      });
+    }
   }
 
   close.addEventListener('click', () => imagePreview.close());

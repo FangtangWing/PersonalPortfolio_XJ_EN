@@ -719,14 +719,15 @@ a:focus-visible, button:focus-visible {
   width: min(91%, 29.5rem);
 }
 figure.photo-card { --tilt: -3.5deg; }
-.panel-port figure.photo-card, .panel-beach figure.photo-card { --tilt: 4deg; }
+.panel-beach figure.photo-card { --tilt: 4deg; }
 .photo-card img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.panel-port .photo-card img { object-position: 12.5% 50%; }
+.panel-port .photo-card img { object-position: 52% 50%; }
+.panel-port .photo-card:only-child img { object-position: 63% 50%; }
 a.photo-card {
   cursor: zoom-in;
   border: clamp(3px, .35vw, 5px) solid #f8f7ef;
@@ -748,7 +749,8 @@ a.photo-card:focus-visible {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   a.photo-card:hover { transform: rotate(var(--lift-tilt)) scale(1.035); }
 }
-.project-gallery.scrolling-gallery {
+.project-gallery:has(> .scrolling-gallery) { padding: 0; }
+.scrolling-gallery {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 100%;
@@ -757,6 +759,8 @@ a.photo-card:focus-visible {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule) transparent;
 }
 .scrolling-gallery > .photo-stack {
   scroll-snap-align: start;
@@ -766,6 +770,29 @@ a.photo-card:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+/* A compact index also makes the extra sheet reachable without a swipe. */
+.gallery-shortcuts {
+  display: flex;
+  justify-content: flex-end;
+  padding-inline-end: 6.5%;
+}
+.gallery-shortcuts a {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.8rem;
+  color: var(--accent);
+  cursor: zoom-in;
+}
+.gallery-shortcuts a::after {
+  content: "";
+  width: .48rem;
+  aspect-ratio: 1;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.gallery-shortcuts a:is(:hover, :focus-visible)::after { background: currentColor; }
 
 /* Full-size project photos, with controls shown only in the preview. */
 html:has(.image-preview[open]) { overflow: hidden; }
@@ -972,13 +999,13 @@ html:has(.image-preview[open]) { overflow: hidden; }
 }
 
 /* Give each corner overlap the same vertical step. */
-.panel-renderer .photo-stack:has(> .photo-card:nth-child(3)) > .photo-card {
+:is(.panel-renderer, .panel-port) .photo-stack:has(> .photo-card:nth-child(3)) > .photo-card {
   width: 94%;
 }
-.panel-renderer .photo-stack:has(> .photo-card:nth-child(3)) > .photo-card:nth-child(2) {
+:is(.panel-renderer, .panel-port) .photo-stack:has(> .photo-card:nth-child(3)) > .photo-card:nth-child(2) {
   justify-self: end;
 }
-.panel-renderer .photo-stack:has(> .photo-card:nth-child(3)) > .photo-card + .photo-card {
+:is(.panel-renderer, .panel-port) .photo-stack:has(> .photo-card:nth-child(3)) > .photo-card + .photo-card {
   margin-top: -9%;
 }
 
@@ -1014,7 +1041,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
     grid-template-areas: "art copy";
     column-gap: clamp(1.2rem, 2.05vw, 2.4rem);
   }
-  .panel-renderer .photo-stack { grid-template-columns: 31% 38% 31%; }
+  :is(.panel-renderer, .panel-port) .photo-stack { grid-template-columns: 31% 38% 31%; }
   .panel-renderer .project-copy {
     grid-area: copy;
     display: grid;
@@ -1147,7 +1174,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
   .panel-elysium .project-detail { margin-left: clamp(1.6rem, 4vw, 4.3rem); margin-top: .8rem; }
 }
 @media (min-width: 701px) and (max-width: 850px) {
-  .panel-renderer .photo-stack { grid-template-columns: 24% 52% 24%; }
+  :is(.panel-renderer, .panel-port) .photo-stack { grid-template-columns: 24% 52% 24%; }
   .panel-renderer .project-summary { margin-left: -1rem; }
   .panel-renderer .photo-card:nth-child(2),
   .panel-renderer .photo-card:nth-child(3) { margin-top: -5%; }
