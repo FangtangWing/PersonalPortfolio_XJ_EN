@@ -714,36 +714,44 @@ figure.photo-card { --tilt: -3.5deg; }
 }
 .panel-port .photo-card img { object-position: 52% 50%; }
 .panel-port .photo-card:only-child img { object-position: 63% 50%; }
-a.photo-card {
+:is(a.photo-card, .counted-print) {
   cursor: zoom-in;
   border: clamp(3px, .35vw, 5px) solid #f8f7ef;
   background: #f8f7ef;
   box-shadow: 1px 2px 0 #1d232b60, 2px 6px 12px #1d232b26;
 }
-a.photo-card:is(:hover, :focus-visible) {
+:is(a.photo-card, .counted-print):is(:hover, :focus-within) {
   z-index: 5;
   box-shadow: 2px 4px 0 var(--red), 3px 9px 12px #1d232b33;
 }
-a.photo-card:focus-visible {
+a.photo-card:focus-visible, .counted-print:has(.gallery-image:focus-visible) {
   outline: 3px solid var(--red);
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: no-preference) {
-  a.photo-card { transition: transform .2s ease-out, box-shadow .2s ease-out; }
-  a.photo-card:focus-visible { transform: rotate(var(--lift-tilt)) scale(1.035); }
+  :is(a.photo-card, .counted-print) { transition: transform .2s ease-out, box-shadow .2s ease-out; }
+  a.photo-card:focus-visible, .counted-print:has(.gallery-image:focus-visible) { transform: rotate(var(--lift-tilt)) scale(1.035); }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  a.photo-card:hover { transform: rotate(var(--lift-tilt)) scale(1.035); }
+  :is(a.photo-card, .counted-print):hover { transform: rotate(var(--lift-tilt)) scale(1.035); }
+}
+.gallery-image {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .gallery-more {
+  position: absolute;
+  right: .5rem;
+  bottom: .5rem;
   display: grid;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
-  margin: .75rem 0 0 auto;
+  background: rgb(24 24 24 / 88%);
   border: 1px solid currentColor;
   border-radius: 50%;
-  color: var(--ink);
+  color: #fff;
   font: 700 1rem/1 var(--mono);
   text-decoration: none;
 }

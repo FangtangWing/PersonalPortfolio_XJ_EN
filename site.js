@@ -62,7 +62,13 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
   let opener;
 
   function showPhoto(index) {
-    photoIndex = (index + galleryPhotos.length) % galleryPhotos.length;
+    if (index < 0 || index >= galleryPhotos.length) return;
+    photoIndex = index;
+    const focused = document.activeElement;
+    previous.hidden = index === 0;
+    next.hidden = index === galleryPhotos.length - 1;
+    if (focused === previous && previous.hidden) (next.hidden ? close : next).focus();
+    if (focused === next && next.hidden) (previous.hidden ? close : previous).focus();
     const photo = galleryPhotos[photoIndex];
     imagePreview.classList.toggle('preview-renderer', photo.classList.contains('render-photo'));
     image.alt = photo.querySelector('img').alt;
@@ -82,7 +88,12 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
       more.textContent = `+${extraCount}`;
       more.setAttribute('aria-label', `View ${extraCount} more ${extraCount === 1 ? 'image' : 'images'}`);
       for (const extra of photos.slice(visibleCount)) extra.remove();
-      gallery.append(more);
+      const lastPrint = openers[visibleCount - 1];
+      const card = document.createElement('div');
+      card.className = 'photo-card counted-print';
+      lastPrint.replaceWith(card);
+      lastPrint.classList.replace('photo-card', 'gallery-image');
+      card.append(lastPrint, more);
       openers.push(more);
     }
 
@@ -94,7 +105,6 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
         event.preventDefault();
         galleryPhotos = photos;
         opener = link;
-        previous.hidden = next.hidden = photos.length < 2;
         frame.replaceChildren(image);
         showPhoto(index);
         imagePreview.showModal();
@@ -106,7 +116,7 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
   previous.addEventListener('click', () => showPhoto(photoIndex - 1));
   next.addEventListener('click', () => showPhoto(photoIndex + 1));
   imagePreview.addEventListener('keydown', event => {
-    if (previous.hidden || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
     showPhoto(photoIndex + (event.key === 'ArrowLeft' ? -1 : 1));
