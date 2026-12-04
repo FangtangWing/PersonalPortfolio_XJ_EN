@@ -52,8 +52,6 @@
   let repair = null;
   let nextRepair = 1.05;
   let stage;
-  let priority = null;
-  let queue = [];
   const tip = { x: 0, y: 0 };
   const cover = title.closest('.cover');
   const kickerText = document.createRange();
@@ -66,6 +64,7 @@
     return { x: point.x / fontSize, y: point.y / fontSize };
   }
   function newFlight(letter, rest) {
+    letter.waitingForPickup = false;
     letter.restUntil = elapsed + rest;
     letter.reach = random(.44, 1.05);
     letter.speed = random(.27, .78);
@@ -161,20 +160,23 @@
     return {x: a * start.x + b * first.x + c * second.x + d * end.x,
       y: a * start.y + b * first.y + c * second.y + d * end.y};
   }
-  function beginRepair() {
-    if (!queue.length) {
-      queue = letters.slice();
-      for (let i = queue.length - 1; i > 0; i--) {
-        const j = Math.floor(random(0, i + 1));
-        [queue[i], queue[j]] = [queue[j], queue[i]];
-      }
+  function pickDisplacedLetter() {
+    const candidates = [];
+    let totalWeight = 0;
+    for (const letter of letters) {
+      const distanceSquared = letter.x * letter.x + letter.y * letter.y;
+      if (distanceSquared === 0) continue;
+      totalWeight += distanceSquared;
+      candidates.push({letter, cutoff: totalWeight});
     }
-    // Give a freshly returned letter time to separate before offering it again.
-    const index = queue.findIndex(letter => Math.hypot(letter.x, letter.y) >
-      Math.min(.2, .52 * Math.hypot(letter.targetX, letter.targetY)));
-    if (!priority && index < 0) return;
-    const letter = priority || queue.splice(index, 1)[0];
-    priority = null;
+    if (totalWeight === 0) return;
+    // Each letter owns a slice of the draw proportional to its squared distance from home.
+    const draw = Math.random() * totalWeight;
+    return candidates.find(candidate => draw < candidate.cutoff).letter;
+  }
+  function beginRepair() {
+    const letter = pickDisplacedLetter();
+    if (!letter) return;
     const distance = Math.hypot(letter.x, letter.y);
     const side = Math.random() < .5 ? -1 : 1;
     const lead = random(.25, .36) / distance;
@@ -246,7 +248,7 @@
     previous = now;
     elapsed += dt;
     for (const letter of letters) {
-      if (drag?.letter === letter || priority === letter || repair?.letter === letter ||
+      if (drag?.letter === letter || letter.waitingForPickup || repair?.letter === letter ||
           elapsed < letter.restUntil) continue;
       // Slow down toward the outside edge. Only a pointer pulls a letter back in.
       const remaining = Math.hypot(letter.targetX - letter.x, letter.targetY - letter.y);
@@ -279,7 +281,8 @@
       newFlight(letter, random(.5, 1.2));
       paint(letter);
     } else {
-      priority = letter;
+      // Keep a dropped letter in place until it is selected for a return.
+      letter.waitingForPickup = true;
     }
     nextRepair = elapsed + .24;
   }
@@ -289,8 +292,6 @@
     measure();
     const point = localPoint(event.clientX, event.clientY);
     clearRepair();
-    priority = null;
-    cursor.hidden = true;
     drag = { letter, pointerId: event.pointerId, clientX: event.clientX, clientY: event.clientY,
       gripX: point.x - letter.baseX - letter.x, gripY: point.y - letter.baseY - letter.y };
     event.preventDefault();
@@ -323,8 +324,11 @@
       clearRepair();
       cursor.hidden = true;
       if (reduceMotion.matches) {
-        priority = null;
-        for (const letter of letters) { letter.x = letter.y = 0; paint(letter); }
+        for (const letter of letters) {
+          letter.waitingForPickup = false;
+          letter.x = letter.y = 0;
+          paint(letter);
+        }
       }
       return;
     }

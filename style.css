@@ -1078,6 +1078,24 @@ html:has(.image-preview[open]) { overflow: hidden; }
   padding: .15rem .3rem .6rem 0;
 }
 
+.panel-port .port-credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1.2rem;
+  margin: .3rem 0 0;
+  font: 500 .8rem/1.4 var(--mono);
+}
+.panel-port .port-work {
+  margin: 0;
+  padding-inline-start: 1.15rem;
+}
+.port-work li {
+  break-inside: avoid;
+  padding-inline-start: .12rem;
+}
+.port-work li + li { margin-top: .65rem; }
+.port-work li::marker { color: var(--accent); }
+
 .panel-port .project-heading::before {
   content: "";
   position: absolute;
@@ -1123,6 +1141,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
 }
 .panel-horror .project-role { margin: 0; }
 @media (min-width: 701px) {
+  .panel-port { grid-template-areas: "art heading" "art detail"; grid-template-rows: auto 1fr; }
   .panel-beach { grid-template-rows: 1fr auto 1.2fr; }
   .panel-beach .project-heading { align-self: end; }
   .panel-elysium .project-detail { margin-left: clamp(1.6rem, 4vw, 4.3rem); margin-top: .8rem; }
@@ -1135,17 +1154,19 @@ html:has(.image-preview[open]) { overflow: hidden; }
 }
 @media (min-width: 1120px) {
   .panel-port {
-    grid-template-columns: minmax(0, .94fr) minmax(0, .51fr) minmax(0, .55fr);
-    grid-template-rows: auto 1fr;
-    grid-template-areas: "art heading heading" "art intro detail";
-    column-gap: clamp(1rem, 1.7vw, 2.1rem);
-    row-gap: 1.75rem;
+    grid-template-columns: minmax(0, .79fr) minmax(0, 1.21fr);
+    column-gap: clamp(1rem, 2vw, 2.1rem);
   }
-  .panel-port .project-detail {
+  .panel-port .port-work {
+    max-width: none;
     border-top: 0;
-    border-left: 1px solid var(--rule);
-    padding: 0 0 0 clamp(.75rem, 1.3vw, 1.5rem);
+    padding: 0;
+    columns: 2;
+    column-gap: 2.2rem;
+    column-rule: 1px solid var(--rule);
   }
+  .port-work li { margin-inline-start: 1.15rem; }
+  .port-work li:nth-child(4) { break-before: column; margin-top: 0; }
 }
 
 /* A three-part spread gives the name, photograph and biographical copy separate fields. */
@@ -1405,6 +1426,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
     font-size: 1rem;
     line-height: 1.45;
   }
+  .panel-port { grid-template-areas: "heading" "art" "detail"; }
   .panel-port .project-heading { padding: .45rem .6rem; }
 }
 

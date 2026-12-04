@@ -7,9 +7,9 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=renderer-film">
+  <link rel="stylesheet" href="./style.css?v=port-credits">
   <script src="./site.js?v=renderer-film" defer></script>
-  <script src="./title-motion.js?v=cursor-curves" defer></script>
+  <script src="./title-motion.js?v=weighted-picks" defer></script>
 </head>
 <body id="top">
   <a href="#work" class="skip">Skip to project index</a>
@@ -60,7 +60,7 @@
           <span class="entry-image"><img src="./media/port-index.webp" width="576" height="432" alt=""></span>
           <span class="entry-label">
             <span class="entry-title">Cyberpunk Port</span>
-            <span class="entry-role"><span>Placeholder</span></span>
+            <span class="entry-role"><span>Environment Artist</span></span>
           </span>
         </button>
         <button type="button" role="tab" class="entry" id="tab-horror" aria-controls="project-horror" aria-selected="false" tabindex="-1">
@@ -149,12 +149,20 @@
         </div>
         <header class="project-heading">
           <h3>Cyberpunk Port</h3>
+          <p class="project-role">Environment Artist</p>
+          <p class="port-credits">
+            <span>Salt Lake City, USA</span>
+            <span><time datetime="2026-03">Mar. 2026</time> &ndash; <time datetime="2026-10">Oct. 2026</time></span>
+          </p>
         </header>
-        <p class="project-intro">I blocked out an industrial harbor in Unreal Engine, then built and textured its assets in Maya and Substance 3D Painter. Local lights and volumetric fog separate the foreground structures from the streets behind them.</p>
-        <div class="project-detail">
-          <p>Concrete covers a large part of the port, so I used UV offsets to break up visible repetition while keeping color, normal and packed material maps aligned. Reusable decals add rust, oil stains and scratches where the port equipment sees the most wear.</p>
-          <p class="project-tools"><b>Tools</b> Unreal Engine 5 / Maya / Substance 3D</p>
-        </div>
+        <ul class="project-detail port-work">
+          <li>Collected and organized visual references, designed the cyberpunk harbor, and built a blockout of its layout.</li>
+          <li>Modeled game-ready assets in Maya and textured them in Substance 3D Painter using a PBR workflow.</li>
+          <li>Built procedural concrete in Substance 3D Designer and layered materials to vary surface wear. Used UV offsets and TextureVariation to break up tiling across large concrete surfaces while keeping the sampling coordinates consistent for the Base Color, Normal, and ORM maps.</li>
+          <li>Integrated ComfyUI into selected stages of material creation and used the Chord model to generate material assets in batches.</li>
+          <li>Created reusable decal material instances to add rust, oil stains, dust, and scratches to individual harbor structures.</li>
+          <li>Adjusted local lights and volumetric fog in Unreal Engine 5. Used light and shadow to draw attention to focal points and separate foreground structures from the background.</li>
+        </ul>
       </article>
       <article role="tabpanel" class="project-panel panel-horror" id="project-horror" aria-labelledby="tab-horror" tabindex="0" hidden>
         <div class="project-gallery" role="group" aria-label="Project images">
