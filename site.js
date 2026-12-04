@@ -45,14 +45,26 @@ function setupPhotoGallery(gallery) {
   const cards = Array.from(stack.querySelectorAll('.photo-card'));
   if (!cards.length) return;
 
+  const footer = gallery.querySelector('.gallery-footer') || gallery;
+  const original = footer.querySelector('.gallery-original');
+  const currentLabel = original?.querySelector('.gallery-current');
+  function syncOriginal(card) {
+    if (!original) return;
+    original.hidden = !card.matches('a[href]');
+    if (original.hidden) return;
+    original.href = card.href;
+    if (currentLabel) currentLabel.textContent = card.dataset.label ? ' · ' + card.dataset.label : '';
+  }
+
   const pagination = document.createElement('div');
   pagination.className = 'gallery-pagination';
   const track = document.createElement('div');
   track.className = 'gallery-dots';
   pagination.append(track);
-  gallery.append(pagination);
+  footer.append(pagination);
 
   if (cards.length === 1) {
+    syncOriginal(cards[0]);
     cards[0].dataset.depth = '0';
     cards[0].dataset.current = 'true';
     pagination.setAttribute('role', 'img');
@@ -70,7 +82,7 @@ function setupPhotoGallery(gallery) {
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.className = 'gallery-dot';
-    const name = card.querySelector('.photo-label')?.textContent.trim() || card.querySelector('img')?.alt;
+    const name = card.dataset.label || card.querySelector('img')?.alt;
     dot.setAttribute('aria-label', `Photo ${index + 1} of ${cards.length}${name ? ': ' + name : ''}`);
     dot.addEventListener('click', () => select(index));
     track.append(dot);
@@ -97,6 +109,7 @@ function setupPhotoGallery(gallery) {
   function select(index) {
     const previouslyFocused = document.activeElement;
     current = (index + cards.length) % cards.length;
+    syncOriginal(cards[current]);
     if (current < firstVisible) firstVisible = current;
     if (current >= firstVisible + 3) firstVisible = current - 2;
 
