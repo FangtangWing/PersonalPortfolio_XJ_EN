@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f4f0e5">
+  <meta name="theme-color" content="#f8f9fa">
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=project-index2">
-  <script src="./site.js?v=project-index2" defer></script>
+  <link rel="stylesheet" href="./style.css?v=vertical-prints1">
+  <script src="./site.js?v=vertical-prints1" defer></script>
 </head>
 <body id="top">
   <a href="#work" class="skip">Skip to project index</a>
-  <header class="masthead frame">
+  <header class="masthead">
     <a href="#top" class="identity"><b class="monogram" aria-hidden="true">X/J</b><span>XIAOLAN JI</span></a>
     <nav aria-label="Main navigation"><a href="#work" aria-current="page">Work</a><a href="./about.html">About Me</a></nav>
   </header>
@@ -39,7 +39,7 @@
         <p class="cover-caption"><i aria-hidden="true"></i> Surface study / Halftone &amp; wireframe</p>
       </div>
     </section>
-    <section id="work" class="work frame" aria-labelledby="work-title">
+    <section id="work" class="work" aria-labelledby="work-title">
       <div class="section-heading"><h2 id="work-title">Project <span>index</span></h2><p class="heading-guide">Choose a project to explore.</p></div>
       <div class="entries" role="tablist" aria-label="Projects" aria-orientation="horizontal">
         <button type="button" role="tab" class="entry" id="tab-renderer" aria-controls="project-renderer" aria-selected="true" tabindex="0">
@@ -80,15 +80,19 @@
         </button>
       </div>
       <article role="tabpanel" class="project-panel panel-renderer" id="project-renderer" aria-labelledby="tab-renderer" tabindex="0">
-        <div class="renderer-gallery" role="group" aria-label="Lighting comparisons, open either image at full resolution">
-          <a class="render-shot" href="./media/pbr-render-1.png">
-            <img src="./media/pbr-render-1.png" width="2559" height="1369" alt="Metal, glass and matte orange spheres casting shadows on a checkerboard">
-            <span>Lighting A</span>
-          </a>
-          <a class="render-shot" href="./media/pbr-render-2.png">
-            <img src="./media/pbr-render-2.png" width="2559" height="1369" alt="The same spheres with a brighter orange highlight and a second reflection on the metal">
-            <span>Lighting B</span>
-          </a>
+        <div class="project-gallery" role="group" aria-label="Project images">
+          <div class="photo-stack">
+            <a class="photo-card" href="./media/pbr-render-1.png">
+              <img src="./media/pbr-render-1.png" width="2559" height="1369" alt="Metal, glass and matte orange spheres casting shadows on a checkerboard">
+              <span class="photo-label">Lighting A</span>
+              <span class="photo-open">Open image</span>
+            </a>
+            <a class="photo-card" href="./media/pbr-render-2.png">
+              <img src="./media/pbr-render-2.png" width="2559" height="1369" alt="The same spheres with a brighter orange highlight and a second reflection on the metal">
+              <span class="photo-label">Lighting B</span>
+              <span class="photo-open">Open image</span>
+            </a>
+          </div>
         </div>
         <header class="project-heading">
           <h3>C++ PBR Renderer</h3>
@@ -100,10 +104,14 @@
         </div>
       </article>
       <article role="tabpanel" class="project-panel panel-elysium" id="project-elysium" aria-labelledby="tab-elysium" tabindex="0" hidden>
-        <figure class="panel-art">
-          <img class="main-image" src="./media/elysium.png" width="960" height="720" alt="Abstract placeholder of broken bands of painted light on harbor water">
-          <figcaption>Placeholder</figcaption>
-        </figure>
+        <div class="project-gallery" role="group" aria-label="Project images">
+          <div class="photo-stack">
+            <figure class="photo-card">
+              <img src="./media/elysium.png" width="960" height="720" alt="Abstract placeholder of broken bands of painted light on harbor water">
+              <figcaption class="photo-label">Placeholder</figcaption>
+            </figure>
+          </div>
+        </div>
         <header class="project-heading">
           <h3>Elysium</h3>
         </header>
@@ -114,11 +122,14 @@
         </div>
       </article>
       <article role="tabpanel" class="project-panel panel-beach" id="project-beach" aria-labelledby="tab-beach" tabindex="0" hidden>
-        <figure class="panel-art">
-          <img class="main-image" src="./media/terrain.png" width="960" height="720" alt="Placeholder image of amber contours forming stepped terrain">
-          <img class="crop-image" src="./media/terrain.png" width="960" height="720" alt="">
-          <figcaption>Placeholder</figcaption>
-        </figure>
+        <div class="project-gallery" role="group" aria-label="Project images">
+          <div class="photo-stack">
+            <figure class="photo-card">
+              <img src="./media/terrain.png" width="960" height="720" alt="Placeholder image of amber contours forming stepped terrain">
+              <figcaption class="photo-label">Placeholder</figcaption>
+            </figure>
+          </div>
+        </div>
         <header class="project-heading">
           <h3>Procedural Beach</h3>
         </header>
@@ -129,10 +140,14 @@
         </div>
       </article>
       <article role="tabpanel" class="project-panel panel-port" id="project-port" aria-labelledby="tab-port" tabindex="0" hidden>
-        <figure class="panel-art">
-          <img class="main-image" src="./media/port.png" width="960" height="720" alt="Abstract placeholder of a dock crane drawn in neon lines">
-          <figcaption>Placeholder</figcaption>
-        </figure>
+        <div class="project-gallery" role="group" aria-label="Project images">
+          <div class="photo-stack">
+            <figure class="photo-card">
+              <img src="./media/port.png" width="960" height="720" alt="Abstract placeholder of a dock crane drawn in neon lines">
+              <figcaption class="photo-label">Placeholder</figcaption>
+            </figure>
+          </div>
+        </div>
         <header class="project-heading">
           <h3>Cyberpunk Port</h3>
         </header>
@@ -143,11 +158,14 @@
         </div>
       </article>
       <article role="tabpanel" class="project-panel panel-horror" id="project-horror" aria-labelledby="tab-horror" tabindex="0" hidden>
-        <figure class="panel-art">
-          <img class="main-image" src="./media/particles.png" width="960" height="720" alt="Placeholder image of a stream of lavender particles">
-          <img class="crop-image" src="./media/particles.png" width="960" height="720" alt="">
-          <figcaption>Placeholder</figcaption>
-        </figure>
+        <div class="project-gallery" role="group" aria-label="Project images">
+          <div class="photo-stack">
+            <figure class="photo-card">
+              <img src="./media/particles.png" width="960" height="720" alt="Placeholder image of a stream of lavender particles">
+              <figcaption class="photo-label">Placeholder</figcaption>
+            </figure>
+          </div>
+        </div>
         <header class="project-heading">
           <h3>“Horror Game”</h3>
           <p class="project-role">In progress</p>
@@ -160,7 +178,7 @@
       </article>
     </section>
   </main>
-  <footer id="contact" class="footer frame" aria-labelledby="contact-title">
+  <footer id="contact" class="footer" aria-labelledby="contact-title">
     <div class="contact-block">
       <h2 id="contact-title">Contact<span>.</span></h2>
       <address class="contact-methods">
