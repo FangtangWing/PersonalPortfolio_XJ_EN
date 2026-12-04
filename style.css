@@ -909,10 +909,26 @@ html:has(.image-preview[open]) { overflow: hidden; }
   height: 225%;
   transform: translate(-50.7%, -54.5%);
 }
-.panel-renderer .photo-card img {
+.panel-renderer .render-photo img {
   width: 284%;
   height: auto;
   transform: translate(-50.7%, -59.3%);
+}
+.panel-renderer .shader-photo img {
+  width: 230%;
+  height: auto;
+  transform: translate(-33.5%, -52%);
+}
+
+/* Give each corner overlap the same vertical step. */
+.panel-renderer .photo-stack:has(> .photo-card:nth-child(3)) > .photo-card {
+  width: 94%;
+}
+.panel-renderer .photo-stack:has(> .photo-card:nth-child(3)) > .photo-card:nth-child(2) {
+  justify-self: end;
+}
+.panel-renderer .photo-stack:has(> .photo-card:nth-child(3)) > .photo-card + .photo-card {
+  margin-top: -9%;
 }
 
 .panel-renderer .project-heading h3 {

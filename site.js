@@ -71,6 +71,7 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
   function showPhoto(index) {
     photoIndex = (index + galleryPhotos.length) % galleryPhotos.length;
     const photo = galleryPhotos[photoIndex];
+    imagePreview.classList.toggle('preview-renderer', photo.classList.contains('render-photo'));
     image.alt = photo.querySelector('img').alt;
     image.src = photo.href;
     status.textContent = `Image ${photoIndex + 1} of ${galleryPhotos.length}`;
@@ -85,7 +86,6 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
       event.preventDefault();
       const gallery = photo.closest('.project-gallery');
       galleryPhotos = Array.from(gallery.querySelectorAll(galleryPhoto));
-      imagePreview.classList.toggle('preview-renderer', Boolean(gallery.closest('.panel-renderer')));
       opener = photo;
       previous.hidden = next.hidden = galleryPhotos.length < 2;
       frame.replaceChildren(image);
