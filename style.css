@@ -735,50 +735,26 @@ a.photo-card:focus-visible {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   a.photo-card:hover { transform: rotate(var(--lift-tilt)) scale(1.035); }
 }
-.project-gallery:has(> .scrolling-gallery) { padding: 0; }
-.scrolling-gallery {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 100%;
-  align-items: start;
-  padding: 0;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scrollbar-color: var(--rule) transparent;
-}
-.scrolling-gallery > .photo-stack {
-  scroll-snap-align: start;
-  padding: 6% 6.5%;
-}
-.scrolling-gallery:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* A compact index also makes the extra sheet reachable without a swipe. */
-.gallery-shortcuts {
-  display: flex;
-  justify-content: flex-end;
-  padding-inline-end: 6.5%;
-}
-.gallery-shortcuts a {
+.gallery-more {
   display: grid;
   place-items: center;
-  width: 1.65rem;
-  height: 1.8rem;
-  color: var(--accent);
-  cursor: zoom-in;
-}
-.gallery-shortcuts a::after {
-  content: "";
-  width: .48rem;
-  aspect-ratio: 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: .75rem 0 0 auto;
   border: 1px solid currentColor;
   border-radius: 50%;
+  color: var(--ink);
+  font: 700 1rem/1 var(--mono);
+  text-decoration: none;
 }
-.gallery-shortcuts a:is(:hover, :focus-visible)::after { background: currentColor; }
+.gallery-more:is(:hover, :focus-visible) {
+  color: #181818;
+  background: #f8f7ef;
+}
+.gallery-more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
 
 /* Full-size project photos, with controls shown only in the preview. */
 html:has(.image-preview[open]) { overflow: hidden; }

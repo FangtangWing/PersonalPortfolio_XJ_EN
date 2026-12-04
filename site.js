@@ -48,37 +48,6 @@ function selectProjectFromAddress() {
 selectProjectFromAddress();
 window.addEventListener('popstate', selectProjectFromAddress);
 
-// Each sheet holds up to three prints. The dots open the individual originals.
-for (const stack of document.querySelectorAll('.photo-stack')) {
-  const cards = Array.from(stack.children);
-  if (cards.length <= 3) continue;
-  const gallery = stack.parentElement;
-  const sheets = document.createElement('div');
-  sheets.className = 'scrolling-gallery';
-  sheets.tabIndex = 0;
-  sheets.setAttribute('role', 'group');
-  sheets.setAttribute('aria-label', 'Image sheets');
-  gallery.append(sheets);
-  sheets.append(stack);
-  for (let start = 3; start < cards.length; start += 3) {
-    const page = document.createElement('div');
-    page.className = 'photo-stack';
-    page.append(...cards.slice(start, start + 3));
-    sheets.append(page);
-  }
-  const photos = cards.filter(card => card.matches('a[href]'));
-  if (photos.length <= 3) continue;
-  const shortcuts = document.createElement('div');
-  shortcuts.className = 'gallery-shortcuts';
-  photos.forEach((photo, index) => {
-    const link = document.createElement('a');
-    link.href = photo.href;
-    link.setAttribute('aria-label', `Open image ${index + 1} of ${photos.length}: ${photo.querySelector('img').alt}`);
-    shortcuts.append(link);
-  });
-  gallery.append(shortcuts);
-}
-
 const imagePreview = document.querySelector('.image-preview');
 if (imagePreview && typeof imagePreview.showModal === 'function') {
   const frame = imagePreview.querySelector('.preview-frame');
@@ -103,9 +72,21 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
 
   for (const gallery of document.querySelectorAll('.project-gallery')) {
     const photos = Array.from(gallery.querySelectorAll('a.photo-card[href]'));
-    const shortcuts = Array.from(gallery.querySelectorAll('.gallery-shortcuts a'));
-    for (const link of [...photos, ...shortcuts]) {
-      const index = link.classList.contains('photo-card') ? photos.indexOf(link) : shortcuts.indexOf(link);
+    const visibleCount = 3;
+    const openers = photos.slice(0, visibleCount);
+    const extraCount = photos.length - visibleCount;
+    if (extraCount > 0) {
+      const more = document.createElement('a');
+      more.className = 'gallery-more';
+      more.href = photos[visibleCount].href;
+      more.textContent = `+${extraCount}`;
+      more.setAttribute('aria-label', `View ${extraCount} more ${extraCount === 1 ? 'image' : 'images'}`);
+      for (const extra of photos.slice(visibleCount)) extra.remove();
+      gallery.append(more);
+      openers.push(more);
+    }
+
+    for (const [index, link] of openers.entries()) {
       link.setAttribute('aria-haspopup', 'dialog');
       link.setAttribute('aria-controls', 'image-preview');
       link.addEventListener('click', event => {
