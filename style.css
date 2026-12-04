@@ -259,11 +259,13 @@ a:focus-visible, button:focus-visible {
 }
 
 
-/* The optical plate and its vertical imprint occupy a single printed column. */
+/* The imprint shares the left two fifths with the sphere. */
 .cover {
+  --rail-width: 1.6rem;
+  --rail-gap: clamp(.65rem, 1.25vw, 1.4rem);
   display: grid;
-  grid-template-columns: 1.6rem minmax(0, 1.04fr) minmax(0, .96fr);
-  grid-template-areas: "rail art title" "rail art intro";
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-areas: "art title" "art intro";
   column-gap: clamp(.65rem, 1.75vw, 2rem);
   padding-block: .65rem .9rem;
   min-height: clamp(22.35rem, 33vw, 39.5rem);
@@ -279,6 +281,7 @@ a:focus-visible, button:focus-visible {
   text-transform: uppercase;
 }
 .kicker {
+  font-size: clamp(.875rem, 1.15vw, 1.22rem);
   margin-left: .22rem;
   color: var(--red);
 }
@@ -287,7 +290,7 @@ a:focus-visible, button:focus-visible {
   isolation: isolate;
   width: max-content;
   margin: clamp(1.65rem, 2.25vw, 2.6rem) 0 clamp(1.25rem, 2.1vw, 2.1rem);
-  font: 900 clamp(4.5rem, 9.25vw, 10.6rem)/.8 var(--display);
+  font: 900 clamp(4.5rem, 10.95vw, 12.25rem)/.8 var(--display);
   letter-spacing: -.011em;
   text-transform: uppercase;
   transform: rotate(-5deg);
@@ -316,7 +319,7 @@ a:focus-visible, button:focus-visible {
   z-index: 3;
   top: 0;
   left: 0;
-  width: clamp(.88rem, .2em, 1.5rem);
+  width: clamp(1rem, .2em, 1.75rem);
   aspect-ratio: 3 / 4;
   pointer-events: none;
   filter: drop-shadow(0 1px 1px #18181859);
@@ -340,8 +343,9 @@ a:focus-visible, button:focus-visible {
   .title-cursor { display: none; }
 }
 .cover-location {
-  grid-area: rail;
-  justify-self: stretch;
+  grid-area: art;
+  justify-self: start;
+  width: var(--rail-width);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -355,6 +359,7 @@ a:focus-visible, button:focus-visible {
 .cover-art {
   grid-area: art;
   display: grid;
+  padding-inline-start: calc(var(--rail-width) + var(--rail-gap));
   grid-template-rows: minmax(0, 1fr);
   min-width: 0;
   min-height: 0;
@@ -370,7 +375,7 @@ a:focus-visible, button:focus-visible {
 .sphere-canvas {
   position: absolute;
   top: 49.5%;
-  left: 51%;
+  left: 46.5%;
   width: min(86.6cqw, 89cqh);
   height: min(86.6cqw, 89cqh);
   transform: translate(-50%, -50%);
@@ -388,21 +393,24 @@ a:focus-visible, button:focus-visible {
 .cover-intro {
   grid-area: intro;
   align-self: start;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .2rem 1.4rem;
+  display: grid;
+  justify-items: start;
+  gap: .55rem;
 }
 .cover-intro p {
-  flex: 1 1 19rem;
-  max-width: 44ch;
-  font-size: clamp(1rem, 1.12vw, 1.2rem);
+  max-width: 46ch;
+  font-size: clamp(1.1rem, 1.4vw, 1.5rem);
   line-height: 1.43;
 }
 .cover-links, .bio-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem 1rem; }
 .index-link { font-size: .94rem; font-weight: 750; }
+.cover-links { gap: .3rem clamp(1rem, 1.6vw, 1.7rem); }
+.cover-links .index-link {
+  min-height: 3rem;
+  font-size: clamp(1.0625rem, 1.3vw, 1.375rem);
+}
 .cover-links a:first-child {
-  padding: .5rem 1.55rem .5rem .8rem;
+  padding: .48em 1.6em .48em .88em;
   text-decoration: none;
   color: var(--paper);
   background: var(--red);
@@ -415,41 +423,38 @@ a:focus-visible, button:focus-visible {
 }
 @media (min-width: 601px) and (max-width: 850px) {
   .cover {
-    grid-template-columns: 1.4rem minmax(0, .88fr) minmax(0, 1fr);
+    --rail-width: 1.4rem;
     min-height: clamp(20.75rem, 42vw, 24rem);
   }
-  .cover h1 { font-size: 9.25vw; }
-  .cover-intro { gap: .4rem; }
+  .cover h1 { font-size: 10.95vw; }
 }
 @media (max-width: 600px) {
   .cover {
     min-height: 0;
-    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
-    grid-template-areas: "title art" "intro intro" "actions actions" "rail rail";
-    gap: .42rem .5rem;
-    padding-block: .55rem .5rem;
+    grid-template-areas: "art title" "intro intro" "actions actions" "rail rail";
+    gap: .55rem clamp(.6rem, 2vw, .8rem);
+    padding-block: .65rem .5rem;
   }
   .cover-copy { align-self: center; }
-  .kicker { font-size: .68rem; }
-  .cover h1 { margin: .95rem 0 .65rem; font-size: 10.65vw; }
+  .kicker { font-size: clamp(.75rem, 2.6vw, .9rem); }
+  .cover h1 { margin: 1.1rem 0 .8rem; font-size: 11.8vw; }
   .cover h1 .art-word { margin-left: .49em; }
-  .cover-art { align-self: stretch; min-height: clamp(8.7rem, 42vw, 11rem); }
+  .cover-art { min-height: clamp(8.3rem, 36vw, 11.5rem); padding-inline-start: 0; }
   .cover-intro { display: contents; }
   .cover-intro p {
     grid-area: intro;
     align-self: center;
-    max-width: 44ch;
-    font-size: .98rem;
-    line-height: 1.38;
+    font-size: clamp(1.06rem, 3.9vw, 1.21rem);
+    line-height: 1.4;
   }
   .cover-links {
     grid-area: actions;
-    flex-wrap: nowrap;
     align-items: center;
-    gap: 1rem;
   }
   .cover-links a { white-space: nowrap; }
   .cover-location {
+    grid-area: rail;
+    width: 100%;
     writing-mode: horizontal-tb;
     transform: none;
     justify-content: flex-start;
@@ -458,34 +463,10 @@ a:focus-visible, button:focus-visible {
   }
 }
 
-@media (min-width: 441px) and (max-width: 600px) {
-  .cover {
-    grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
-    grid-template-areas: "title art" "intro art" "actions actions" "rail rail";
-  }
-  .cover-art { min-height: clamp(12rem, 40vw, 15rem); }
-  .cover h1 { font-size: 10.5vw; }
-}
-
-@media (max-width: 370px) {
-  .cover {
-    grid-template-columns: .85rem minmax(0, 1.2fr) minmax(0, 1fr);
-    grid-template-areas: "rail title art" "rail intro intro" "rail actions actions";
-    gap: .18rem .48rem;
-    padding-block: .3rem .36rem;
-  }
-  .cover-location {
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    justify-content: center;
-    padding: .3rem 0;
-    font-size: .59rem;
-    letter-spacing: .025em;
-  }
-  .cover h1 { font-size: 10.6vw; margin: .8rem 0 .53rem; }
-  .cover h1 .art-word { margin-left: .35em; }
-  .cover-art { min-height: clamp(8rem, 40vw, 9.2rem); }
-  .cover-intro p { font-size: .96rem; line-height: 1.3; }
+@media (min-width: 481px) and (max-width: 600px) {
+  .cover { grid-template-areas: "art title" "art intro" "art actions" "rail rail"; }
+  .cover-copy { align-self: end; }
+  .cover h1 { margin-bottom: .3rem; }
 }
 
 /* Project index — the title and five image tabs form a single horizontal register. */
