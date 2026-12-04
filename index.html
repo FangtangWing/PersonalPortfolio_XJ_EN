@@ -7,14 +7,14 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=imprint1">
-  <script src="./site.js?v=imprint1" defer></script>
+  <link rel="stylesheet" href="./style.css?v=project-index2">
+  <script src="./site.js?v=project-index2" defer></script>
 </head>
 <body id="top">
   <a href="#work" class="skip">Skip to project index</a>
   <header class="masthead frame">
     <a href="#top" class="identity"><b class="monogram" aria-hidden="true">X/J</b><span>XIAOLAN JI</span></a>
-    <nav aria-label="Main navigation"><a href="#work" aria-current="page">Work</a><a href="./about.html">About Me</a><a class="contact-link" href="mailto:xiaolanj_0309@163.com">Contact</a></nav>
+    <nav aria-label="Main navigation"><a href="#work" aria-current="page">Work</a><a href="./about.html">About Me</a></nav>
   </header>
   <main>
     <section class="cover frame" aria-labelledby="cover-title">
@@ -43,7 +43,7 @@
       <div class="section-heading"><h2 id="work-title">Project <span>index</span></h2><p class="heading-guide">Choose a project to explore.</p></div>
       <div class="entries" role="tablist" aria-label="Projects" aria-orientation="horizontal">
         <button type="button" role="tab" class="entry" id="tab-renderer" aria-controls="project-renderer" aria-selected="true" tabindex="0">
-          <img src="./media/surface.png" width="960" height="720" alt="">
+          <img src="./media/pbr-render-2.png" width="2559" height="1369" alt="">
           <span class="entry-label">
             <span class="entry-title">C++ PBR Renderer</span>
             <span class="entry-role"><span>Graphics programming</span></span>
@@ -79,87 +79,97 @@
           </span>
         </button>
       </div>
-      <section class="breakdown" aria-labelledby="breakdown-title">
-        <div class="breakdown-heading">
-          <h2 id="breakdown-title">Project breakdown <span class="project-progress">01 / 05</span></h2>
-          <a class="next-project" href="?project=elysium#work"><span>Next project</span> <strong>Elysium</strong></a>
+      <article role="tabpanel" class="project-panel panel-renderer" id="project-renderer" aria-labelledby="tab-renderer" tabindex="0">
+        <div class="renderer-gallery" role="group" aria-label="Lighting comparisons, open either image at full resolution">
+          <a class="render-shot" href="./media/pbr-render-1.png">
+            <img src="./media/pbr-render-1.png" width="2559" height="1369" alt="Metal, glass and matte orange spheres casting shadows on a checkerboard">
+            <span>Lighting A</span>
+          </a>
+          <a class="render-shot" href="./media/pbr-render-2.png">
+            <img src="./media/pbr-render-2.png" width="2559" height="1369" alt="The same spheres with a brighter orange highlight and a second reflection on the metal">
+            <span>Lighting B</span>
+          </a>
         </div>
-        <article role="tabpanel" class="project-panel panel-renderer" id="project-renderer" aria-labelledby="tab-renderer" tabindex="0">
-          <figure class="panel-art">
-            <img class="main-image" src="./media/surface.png" width="960" height="720" alt="Placeholder image of a teal wireframe knot against a dark field">
-            <figcaption>Placeholder</figcaption>
-          </figure>
-          <header class="project-heading">
-            <h3>C++ PBR Renderer</h3>
-          </header>
-          <p class="project-intro">Three spheres share the same lights in this CPU ray tracer. Changing roughness, metallic response and transmission lets me compare how a matte surface, a polished metal and glass respond to the same scene.</p>
-          <div class="project-detail">
-            <p>I traced rays from a perspective camera and shaded the intersections using Lambert diffuse and Cook–Torrance specular reflection. For glass, I traced both a reflected ray and a refracted ray, then blended their contributions using the Fresnel reflectance at the surface.</p>
-            <p class="project-tools"><b>Tools</b> C++</p>
-          </div>
-        </article>
-        <article role="tabpanel" class="project-panel panel-elysium" id="project-elysium" aria-labelledby="tab-elysium" tabindex="0" hidden>
-          <figure class="panel-art">
-            <img class="main-image" src="./media/elysium.png" width="960" height="720" alt="Abstract placeholder of broken bands of painted light on harbor water">
-            <figcaption>Placeholder</figcaption>
-          </figure>
-          <header class="project-heading">
-            <h3>Elysium</h3>
-          </header>
-          <p class="project-intro">Elysium is a harbor environment inspired by the painted surfaces of Disco Elysium. I used world-space projection to carry brush textures across buildings and gave the water a separately adjustable reflection of the painted sky.</p>
-          <div class="project-detail">
-            <p>On the water, vertex offsets shape the waves while slope-based normals control how they catch the sky reflection. For the surrounding streets, I defined modular building pieces and used closed splines and floor counts to generate different building footprints and heights.</p>
-            <p class="project-tools"><b>Tools</b> Unreal Engine 5</p>
-          </div>
-        </article>
-        <article role="tabpanel" class="project-panel panel-beach" id="project-beach" aria-labelledby="tab-beach" tabindex="0" hidden>
-          <figure class="panel-art">
-            <img class="main-image" src="./media/terrain.png" width="960" height="720" alt="Placeholder image of amber contours forming stepped terrain">
-            <img class="crop-image" src="./media/terrain.png" width="960" height="720" alt="">
-            <figcaption>Placeholder</figcaption>
-          </figure>
-          <header class="project-heading">
-            <h3>Procedural Beach</h3>
-          </header>
-          <p class="project-intro">I built a Houdini tool for growing crystal clusters across a wetland. The tool separates the shape of each cluster from its distribution, so I can adjust how tightly the crystals gather or how far they spread.</p>
-          <div class="project-detail">
-            <p>Masks control variations in the terrain. For the crystals, I layered procedural cracks from Substance Designer with parallax mapping in Unreal Engine to give fractures a sense of depth beneath the surface.</p>
-            <p class="project-tools"><b>Tools</b> Houdini / VEX / Substance Designer / Unreal Engine</p>
-          </div>
-        </article>
-        <article role="tabpanel" class="project-panel panel-port" id="project-port" aria-labelledby="tab-port" tabindex="0" hidden>
-          <figure class="panel-art">
-            <img class="main-image" src="./media/port.png" width="960" height="720" alt="Abstract placeholder of a dock crane drawn in neon lines">
-            <figcaption>Placeholder</figcaption>
-          </figure>
-          <header class="project-heading">
-            <h3>Cyberpunk Port</h3>
-          </header>
-          <p class="project-intro">I blocked out an industrial harbor in Unreal Engine, then built and textured its assets in Maya and Substance 3D Painter. Local lights and volumetric fog separate the foreground structures from the streets behind them.</p>
-          <div class="project-detail">
-            <p>Concrete covers a large part of the port, so I used UV offsets to break up visible repetition while keeping color, normal and packed material maps aligned. Reusable decals add rust, oil stains and scratches where the port equipment sees the most wear.</p>
-            <p class="project-tools"><b>Tools</b> Unreal Engine 5 / Maya / Substance 3D</p>
-          </div>
-        </article>
-        <article role="tabpanel" class="project-panel panel-horror" id="project-horror" aria-labelledby="tab-horror" tabindex="0" hidden>
-          <figure class="panel-art">
-            <img class="main-image" src="./media/particles.png" width="960" height="720" alt="Placeholder image of a stream of lavender particles">
-            <img class="crop-image" src="./media/particles.png" width="960" height="720" alt="">
-            <figcaption>Placeholder</figcaption>
-          </figure>
-          <header class="project-heading">
-            <h3>“Horror Game”</h3>
-            <p class="project-role">In progress</p>
-          </header>
-          <p class="project-intro">For our capstone horror game, I work on the shaders and tools that shape its low-resolution look. An HLSL shader simulates affine texture mapping, and a separate screen-space post-process controls pixelation.</p>
-          <div class="project-detail">
-            <p>I built a procedural cable tool with Geometry Script and worked with artists on flickering lights. We adjusted curves in the light functions to control how each light brightens, cuts out and returns.</p>
-            <p class="project-tools"><b>Tools</b> Unreal Engine / HLSL / Geometry Script</p>
-          </div>
-        </article>
-      </section>
+        <header class="project-heading">
+          <h3>C++ PBR Renderer</h3>
+        </header>
+        <p class="project-intro">Three spheres share the same lights in this CPU ray tracer. Changing roughness, metallic response and transmission lets me compare how a matte surface, a polished metal and glass respond to the same scene.</p>
+        <div class="project-detail">
+          <p>I traced rays from a perspective camera and shaded the intersections using Lambert diffuse and Cook–Torrance specular reflection. For glass, I traced both a reflected ray and a refracted ray, then blended their contributions using the Fresnel reflectance at the surface.</p>
+          <p class="project-tools"><b>Tools</b> C++</p>
+        </div>
+      </article>
+      <article role="tabpanel" class="project-panel panel-elysium" id="project-elysium" aria-labelledby="tab-elysium" tabindex="0" hidden>
+        <figure class="panel-art">
+          <img class="main-image" src="./media/elysium.png" width="960" height="720" alt="Abstract placeholder of broken bands of painted light on harbor water">
+          <figcaption>Placeholder</figcaption>
+        </figure>
+        <header class="project-heading">
+          <h3>Elysium</h3>
+        </header>
+        <p class="project-intro">Elysium is a harbor environment inspired by the painted surfaces of Disco Elysium. I used world-space projection to carry brush textures across buildings and gave the water a separately adjustable reflection of the painted sky.</p>
+        <div class="project-detail">
+          <p>On the water, vertex offsets shape the waves while slope-based normals control how they catch the sky reflection. For the surrounding streets, I defined modular building pieces and used closed splines and floor counts to generate different building footprints and heights.</p>
+          <p class="project-tools"><b>Tools</b> Unreal Engine 5</p>
+        </div>
+      </article>
+      <article role="tabpanel" class="project-panel panel-beach" id="project-beach" aria-labelledby="tab-beach" tabindex="0" hidden>
+        <figure class="panel-art">
+          <img class="main-image" src="./media/terrain.png" width="960" height="720" alt="Placeholder image of amber contours forming stepped terrain">
+          <img class="crop-image" src="./media/terrain.png" width="960" height="720" alt="">
+          <figcaption>Placeholder</figcaption>
+        </figure>
+        <header class="project-heading">
+          <h3>Procedural Beach</h3>
+        </header>
+        <p class="project-intro">I built a Houdini tool for growing crystal clusters across a wetland. The tool separates the shape of each cluster from its distribution, so I can adjust how tightly the crystals gather or how far they spread.</p>
+        <div class="project-detail">
+          <p>Masks control variations in the terrain. For the crystals, I layered procedural cracks from Substance Designer with parallax mapping in Unreal Engine to give fractures a sense of depth beneath the surface.</p>
+          <p class="project-tools"><b>Tools</b> Houdini / VEX / Substance Designer / Unreal Engine</p>
+        </div>
+      </article>
+      <article role="tabpanel" class="project-panel panel-port" id="project-port" aria-labelledby="tab-port" tabindex="0" hidden>
+        <figure class="panel-art">
+          <img class="main-image" src="./media/port.png" width="960" height="720" alt="Abstract placeholder of a dock crane drawn in neon lines">
+          <figcaption>Placeholder</figcaption>
+        </figure>
+        <header class="project-heading">
+          <h3>Cyberpunk Port</h3>
+        </header>
+        <p class="project-intro">I blocked out an industrial harbor in Unreal Engine, then built and textured its assets in Maya and Substance 3D Painter. Local lights and volumetric fog separate the foreground structures from the streets behind them.</p>
+        <div class="project-detail">
+          <p>Concrete covers a large part of the port, so I used UV offsets to break up visible repetition while keeping color, normal and packed material maps aligned. Reusable decals add rust, oil stains and scratches where the port equipment sees the most wear.</p>
+          <p class="project-tools"><b>Tools</b> Unreal Engine 5 / Maya / Substance 3D</p>
+        </div>
+      </article>
+      <article role="tabpanel" class="project-panel panel-horror" id="project-horror" aria-labelledby="tab-horror" tabindex="0" hidden>
+        <figure class="panel-art">
+          <img class="main-image" src="./media/particles.png" width="960" height="720" alt="Placeholder image of a stream of lavender particles">
+          <img class="crop-image" src="./media/particles.png" width="960" height="720" alt="">
+          <figcaption>Placeholder</figcaption>
+        </figure>
+        <header class="project-heading">
+          <h3>“Horror Game”</h3>
+          <p class="project-role">In progress</p>
+        </header>
+        <p class="project-intro">For our capstone horror game, I work on the shaders and tools that shape its low-resolution look. An HLSL shader simulates affine texture mapping, and a separate screen-space post-process controls pixelation.</p>
+        <div class="project-detail">
+          <p>I built a procedural cable tool with Geometry Script and worked with artists on flickering lights. We adjusted curves in the light functions to control how each light brightens, cuts out and returns.</p>
+          <p class="project-tools"><b>Tools</b> Unreal Engine / HLSL / Geometry Script</p>
+        </div>
+      </article>
     </section>
   </main>
-  <footer class="footer frame"><span>Xiaolan Ji / Technical Artist</span><a href="#top">Back to top</a></footer>
+  <footer id="contact" class="footer frame" aria-labelledby="contact-title">
+    <div class="contact-block">
+      <h2 id="contact-title">Contact<span>.</span></h2>
+      <address class="contact-methods">
+        <div><span>Email</span><a href="mailto:xiaolanj_0309@163.com">xiaolanj_0309@163.com</a></div>
+        <div><span>Phone</span><a href="tel:+18016347425">+1 (801) 634-7425</a></div>
+        <div><span>GitHub</span><a href="https://github.com/FangtangWing">@FangtangWing</a></div>
+      </address>
+    </div>
+    <div class="footer-line"><span>Xiaolan Ji / Technical Artist</span><a href="#top">Back to top</a></div>
+  </footer>
 </body>
 </html>
