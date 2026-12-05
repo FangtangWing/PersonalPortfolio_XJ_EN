@@ -7,7 +7,7 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=port-reading">
+  <link rel="stylesheet" href="./style.css?v=port-overview">
   <script src="./site.js?v=port-reading" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
@@ -174,14 +174,9 @@
         </header>
         <div class="port-reading" id="port-reading">
           <div id="port-overview">
-            <ul class="port-work">
-              <li>Collected and organized visual references, designed the cyberpunk harbor, and built a blockout of its layout.</li>
-              <li>Modeled game-ready assets in Maya and textured them in Substance 3D Painter using a PBR workflow.</li>
-              <li>Built procedural concrete in Substance 3D Designer and layered materials to vary surface wear. Used UV offsets and TextureVariation to break up tiling across large concrete surfaces while keeping the sampling coordinates consistent for the Base Color, Normal, and ORM maps.</li>
-              <li>Integrated ComfyUI into selected stages of material creation and used the Chord model to generate material assets in batches.</li>
-              <li>Created reusable decal material instances to add rust, oil stains, dust, and scratches to individual harbor structures.</li>
-              <li>Adjusted local lights and volumetric fog in Unreal Engine 5. Used light and shadow to draw attention to focal points and separate foreground structures from the background.</li>
-            </ul>
+            <p>Cyberpunk Port is a personal project. I created the environment from start to finish, beginning with visual research and a blockout of the harbor layout. I then modeled game-ready assets in Maya and textured them in Substance 3D Painter using a PBR workflow.</p>
+            <p>I built a procedural concrete material in Substance 3D Designer and set up material layers in Unreal Engine 5 so artists could use vertex painting to control where wear appeared on the mesh. I also used ComfyUI and Ubisoft La Forge&rsquo;s open-weight CHORD model to turn RGB images into normal maps and ORM textures.</p>
+            <p>I lit the scene using Unreal Engine 5&rsquo;s Lumen system. In the final lighting pass, I used light and shadow to draw the viewer&rsquo;s eye to the central building and adjusted volumetric fog to give the scene depth.</p>
             <div class="port-actions">
               <a class="port-open" href="?project=port&amp;view=details#port-reading">Project details <span aria-hidden="true">&nearr;</span></a>
             </div>

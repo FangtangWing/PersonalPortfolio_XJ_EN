@@ -1082,16 +1082,12 @@ html:has(.image-preview[open]) { overflow: hidden; }
   margin: .3rem 0 0;
   font: 500 .8rem/1.4 var(--mono);
 }
-.panel-port .port-work {
+#port-overview > p {
+  max-width: 66ch;
   margin: 0;
-  padding-inline-start: 1.15rem;
+  text-wrap: pretty;
 }
-.port-work li {
-  break-inside: avoid;
-  padding-inline-start: .12rem;
-}
-.port-work li + li { margin-top: .65rem; }
-.port-work li::marker { color: var(--accent); }
+#port-overview > p + p { margin-top: 1em; }
 
 .port-reading {
   grid-area: detail;
@@ -1226,16 +1222,6 @@ html:has(.image-preview[open]) { overflow: hidden; }
     grid-template-columns: minmax(0, .79fr) minmax(0, 1.21fr);
     column-gap: clamp(1rem, 2vw, 2.1rem);
   }
-  .panel-port .port-work {
-    max-width: none;
-    border-top: 0;
-    padding: 0;
-    columns: 2;
-    column-gap: 2.2rem;
-    column-rule: 1px solid var(--rule);
-  }
-  .port-work li { margin-inline-start: 1.15rem; }
-  .port-work li:nth-child(4) { break-before: column; margin-top: 0; }
 }
 
 /* A three-part spread gives the name, photograph and biographical copy separate fields. */
