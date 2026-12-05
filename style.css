@@ -1082,11 +1082,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
   margin: .3rem 0 0;
   font: 500 .8rem/1.4 var(--mono);
 }
-#port-overview > p {
-  max-width: 66ch;
-  margin: 0;
-  text-wrap: pretty;
-}
+#port-overview > p { margin: 0; }
 #port-overview > p + p { margin-top: 1em; }
 
 .port-reading {
