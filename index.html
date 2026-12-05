@@ -7,8 +7,8 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=port-full-width">
-  <script src="./site.js?v=port-reading" defer></script>
+  <link rel="stylesheet" href="./style.css?v=project-studies-2">
+  <script src="./site.js?v=project-studies-2" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
   <script src="./sphere-motion.js?v=rotating-sphere" defer></script>
@@ -51,17 +51,17 @@
           </span>
         </button>
         <button type="button" role="tab" class="entry" id="tab-elysium" aria-controls="project-elysium" aria-selected="false" tabindex="-1">
-          <span class="entry-image"><img src="./media/elysium-index.webp" width="576" height="432" alt=""></span>
+          <span class="entry-image"><img src="./media/elysium-index.webp" width="624" height="260" alt=""></span>
           <span class="entry-label">
             <span class="entry-title">Elysium</span>
-            <span class="entry-role"><span>Placeholder</span></span>
+            <span class="entry-role"><span>Technical Artist</span></span>
           </span>
         </button>
         <button type="button" role="tab" class="entry" id="tab-beach" aria-controls="project-beach" aria-selected="false" tabindex="-1">
-          <span class="entry-image"><img src="./media/terrain-index.webp" width="576" height="432" alt=""></span>
+          <span class="entry-image"><img src="./media/beach-index.webp" width="624" height="260" alt=""></span>
           <span class="entry-label">
             <span class="entry-title">Procedural Beach</span>
-            <span class="entry-role"><span>Placeholder</span></span>
+            <span class="entry-role"><span>Technical Artist</span></span>
           </span>
         </button>
         <button type="button" role="tab" class="entry" id="tab-port" aria-controls="project-port" aria-selected="false" tabindex="-1">
@@ -72,10 +72,10 @@
           </span>
         </button>
         <button type="button" role="tab" class="entry" id="tab-horror" aria-controls="project-horror" aria-selected="false" tabindex="-1">
-          <span class="entry-image"><img src="./media/particles-index.webp" width="576" height="432" alt=""></span>
+          <span class="entry-image"><img src="./media/horror-index.webp" width="624" height="260" alt=""></span>
           <span class="entry-label">
             <span class="entry-title">“Horror Game”</span>
-            <span class="entry-role"><span>Placeholder</span></span>
+            <span class="entry-role"><span>Technical Artist</span></span>
             <small class="entry-status">(In progress)</small>
           </span>
         </button>
@@ -106,62 +106,106 @@
             <p class="project-tools"><b>Tools</b> C++</p>
           </div>
           <video id="renderer-video" class="project-video" controls playsinline preload="none"
-                 width="2560" height="1366" poster="./media/renderer-poster.webp?v=7dab5c8"
+                 width="1920" height="976" poster="./media/renderer-poster.webp?v=clean-frame"
                  aria-label="C++ PBR Renderer demo">
-            <source src="./media/renderer-demo.mp4" type="video/mp4">
-            <a href="./media/renderer-demo.mp4">Download the renderer demo</a>
+            <source src="./media/renderer-demo.mp4?v=clean-frame" type="video/mp4">
+            <a href="./media/renderer-demo.mp4?v=clean-frame">Download the renderer demo</a>
           </video>
         </div>
       </article>
-      <article role="tabpanel" class="project-panel panel-elysium" id="project-elysium" aria-labelledby="tab-elysium" tabindex="0" hidden>
-        <div class="project-gallery" role="group" aria-label="Project images">
+      <article role="tabpanel" class="project-panel panel-elysium case-panel" id="project-elysium" aria-labelledby="tab-elysium" tabindex="0" hidden>
+        <div class="project-gallery" role="group" aria-label="Elysium project images">
           <div class="photo-stack">
-            <figure class="photo-card">
-              <img src="./media/elysium.png" width="960" height="720" loading="lazy" decoding="async" alt="Abstract placeholder of broken bands of painted light on harbor water">
-            </figure>
+            <a class="photo-card" data-photo-id="E1" data-caption="E1 / Two sailboats sit in the painted harbor beneath a streaked sky." href="./media/E1.webp" aria-label="Open E1 at full size"><img src="./media/E1.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Two sailboats sit in the painted harbor beneath a streaked sky."></a>
+            <a class="photo-card" data-photo-id="E2" data-caption="E2 / Three buildings generated from different spline footprints and floor counts." href="./media/E2.webp" aria-label="Open E2 at full size"><img src="./media/E2.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Three buildings generated from different spline footprints and floor counts."></a>
+            <a class="photo-card" data-photo-id="E3" data-caption="E3 / Bands of reflected sky break across the wind-driven waves." href="./media/E3.webp" aria-label="Open E3 at full size"><img src="./media/E3.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Bands of reflected sky break across the wind-driven waves."></a>
           </div>
         </div>
-        <header class="project-heading">
-          <h3>Elysium</h3>
-        </header>
-        <p class="project-intro">Elysium is a harbor environment inspired by the painted surfaces of Disco Elysium. I used world-space projection to carry brush textures across buildings and gave the water a separately adjustable reflection of the painted sky.</p>
-        <div class="project-detail">
-          <p>On the water, vertex offsets shape the waves while slope-based normals control how they catch the sky reflection. For the surrounding streets, I defined modular building pieces and used closed splines and floor counts to generate different building footprints and heights.</p>
-          <p class="project-tools"><b>Tools</b> Unreal Engine 5</p>
+        <header class="project-heading"><h3>Elysium</h3><p class="project-role">Technical Artist</p><p class="case-dates">Aug–Dec 2026</p></header>
+        <div class="port-reading" id="elysium-reading" data-project-reader="elysium">
+          <div data-overview>
+            <p>I built a painterly fishing harbor in Unreal Engine 5, inspired by Disco Elysium. I used world-space projection to carry brush textures across buildings and developed procedural water and sky reflections to bring the same painted quality to the harbor.</p>
+            <p>I used MCP to generate modular architectural assets. The PCG tool assembles them into buildings from closed spline footprints and a floor-count parameter.</p>
+            <figure class="port-plate">
+              <video controls playsinline preload="none" width="1440" height="720" poster="./media/10-elysium-procedural-harbor.webp" aria-label="Procedural fishing harbor in Unreal Engine"><source src="./media/elysium-procedural-harbor.mp4" type="video/mp4"><a href="./media/elysium-procedural-harbor.mp4">Download video</a></video>
+              <figcaption><b>10</b> The painted fishing harbor, procedural buildings and animated water.</figcaption>
+            </figure>
+            <div class="port-actions"><a class="port-open" href="?project=elysium&amp;view=details#elysium-reading">Project details <span aria-hidden="true">&nearr;</span></a></div>
+          </div>
+          <section data-breakdown aria-labelledby="elysium-breakdown-title" hidden>
+            <header class="port-reading-head"><h4 id="elysium-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=elysium#elysium-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
+            <section class="port-chapter">
+              <h5>Architecture</h5>
+              <h6>From a footprint to a building</h6>
+              <p>A closed spline defines the building perimeter. The generator combines that outline with the selected floor count and a set of interchangeable architectural meshes. Changing the footprint or floor count produces another building from the same kit.</p>
+              <figure class="port-plate">
+                <a href="./media/E2.webp" data-gallery-id="E2" aria-label="Enlarge E2"><img src="./media/E2.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Three buildings generated from different spline footprints and floor counts."></a>
+                <figcaption><b>E2</b> Three buildings generated from different spline footprints and floor counts.</figcaption>
+              </figure>
+            </section>
+            <section class="port-chapter">
+              <h5>Rendering</h5>
+              <h6>Painted surfaces and water</h6>
+              <p>I used world-position-based UVs and 3D projection to place brush textures on the architecture under PBR lighting. In the water shader, world-position offset displaces the surface, and slope-based normals change how the waves catch the sky reflection. Highlight direction and width can be adjusted independently.</p>
+              <figure class="port-plate">
+                <a href="./media/E3.webp" data-gallery-id="E3" aria-label="Enlarge E3"><img src="./media/E3.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Bands of reflected sky break across the wind-driven waves."></a>
+                <figcaption><b>E3</b> Bands of reflected sky break across the wind-driven waves.</figcaption>
+              </figure>
+            </section>
+          </section>
         </div>
       </article>
-      <article role="tabpanel" class="project-panel panel-beach" id="project-beach" aria-labelledby="tab-beach" tabindex="0" hidden>
-        <div class="project-gallery" role="group" aria-label="Project images">
+      <article role="tabpanel" class="project-panel panel-beach case-panel" id="project-beach" aria-labelledby="tab-beach" tabindex="0" hidden>
+        <div class="project-gallery" role="group" aria-label="Procedural Beach project images">
           <div class="photo-stack">
-            <figure class="photo-card">
-              <img src="./media/terrain.png" width="960" height="720" loading="lazy" decoding="async" alt="Placeholder image of amber contours forming stepped terrain">
-            </figure>
+            <a class="photo-card" data-photo-id="B1" data-caption="B1 / A shelter frames the misty shoreline, distant mountains and a ring suspended above the coast." href="./media/B1.webp" aria-label="Open B1 at full size"><img src="./media/B1.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="A shelter frames the misty shoreline, distant mountains and a ring suspended above the coast."></a>
+            <a class="photo-card" data-photo-id="B2" data-caption="B2 / Blue crystal clusters of different sizes break through the wet ground around the shelter." href="./media/B2.webp" aria-label="Open B2 at full size"><img src="./media/B2.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Blue crystal clusters of different sizes break through the wet ground around the shelter."></a>
+            <a class="photo-card" data-photo-id="B3" data-caption="B3 / Bright veins and intersecting cracks run through the blue crystal facets." href="./media/B3.webp" aria-label="Open B3 at full size"><img src="./media/B3.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Bright veins and intersecting cracks run through the blue crystal facets."></a>
           </div>
         </div>
-        <header class="project-heading">
-          <h3><span>Procedural</span> Beach</h3>
-        </header>
-        <p class="project-intro">I built a Houdini tool for growing crystal clusters across a wetland. The tool separates the shape of each cluster from its distribution, so I can adjust how tightly the crystals gather or how far they spread.</p>
-        <div class="project-detail">
-          <p>Masks control variations in the terrain. For the crystals, I layered procedural cracks from Substance Designer with parallax mapping in Unreal Engine to give fractures a sense of depth beneath the surface.</p>
-          <p class="project-tools"><b>Tools</b> Houdini / VEX / Substance Designer / Unreal Engine</p>
+        <header class="project-heading"><h3><span>Procedural</span> Beach</h3><p class="project-role">Technical Artist</p><p class="case-dates">Mar–Sep 2026</p></header>
+        <div class="port-reading" id="beach-reading" data-project-reader="beach">
+          <div data-overview>
+            <p>I built a Houdini and VEX tool for forming crystal clusters, then used masks to shape the wetland terrain around them. The cluster controls let an artist vary how tightly crystals gather and how they disperse toward the edges.</p>
+            <p>I created procedural beach and tar materials in Substance 3D Designer. In Unreal, subsurface scattering and layers of procedural cracks give the crystals a sense of depth.</p>
+            <div class="port-actions"><a class="port-open" href="?project=beach&amp;view=details#beach-reading">Project details <span aria-hidden="true">&nearr;</span></a></div>
+          </div>
+          <section data-breakdown aria-labelledby="beach-breakdown-title" hidden>
+            <header class="port-reading-head"><h4 id="beach-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=beach#beach-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
+            <section class="port-chapter">
+              <h5>Procedural modeling</h5>
+              <h6>Cluster growth and terrain</h6>
+              <p>The Houdini network separates the form of an individual crystal cluster from the distribution of clusters across the wetland. I exposed controls for building dense groups and scattering outlying crystals. Terrain masks let me vary the landform independently.</p>
+              <figure class="port-plate">
+                <a href="./media/B2.webp" data-gallery-id="B2" aria-label="Enlarge B2"><img src="./media/B2.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Blue crystal clusters of different sizes break through the wet ground around the shelter."></a>
+                <figcaption><b>B2</b> Blue crystal clusters of different sizes break through the wet ground around the shelter.</figcaption>
+              </figure>
+            </section>
+            <section class="port-chapter">
+              <h5>Crystal surfaces</h5>
+              <h6>Cracks beneath the surface</h6>
+              <p>I built crack patterns in Substance 3D Designer and layered them in the crystal material. In Unreal, parallax mapping shifts the apparent position of the cracks as the viewing angle changes, while subsurface scattering shapes the response to light.</p>
+              <figure class="port-plate">
+                <a href="./media/B3.webp" data-gallery-id="B3" aria-label="Enlarge B3"><img src="./media/B3.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Bright veins and intersecting cracks run through the blue crystal facets."></a>
+                <figcaption><b>B3</b> Bright veins and intersecting cracks run through the blue crystal facets.</figcaption>
+              </figure>
+            </section>
+          </section>
         </div>
       </article>
       <article role="tabpanel" class="project-panel panel-port" id="project-port" aria-labelledby="tab-port" tabindex="0" hidden>
         <div class="project-gallery" role="group" aria-label="Project images">
           <div class="photo-stack">
-            <a class="photo-card" href="./media/port-c1.png" aria-label="View the finished harbor at full size">
-              <img src="./media/port-c1.webp" width="1200" height="775" loading="lazy" decoding="async" alt="Neon-lit harbor courtyard with a warm doorway, a red container and dark water.">
-            </a>
-            <a class="photo-card" href="./media/port-c2.png" aria-label="View the lighting setup at full size">
-              <img src="./media/port-c2.webp" width="1200" height="775" loading="lazy" decoding="async" alt="The same harbor view in Unreal Engine with light actor icons visible.">
-            </a>
-            <a class="photo-card" href="./media/port-c3.png" aria-label="View the harbor blockout at full size">
-              <img src="./media/port-c3.webp" width="1200" height="775" loading="lazy" decoding="async" alt="Untextured blockout showing the dock platforms, stairs and surrounding buildings.">
-            </a>
-            <a class="photo-card" href="./media/port-c4.png" aria-label="View the concrete material graph at full size">
-              <img src="./media/port-c4.webp" width="1440" height="769" loading="lazy" decoding="async" alt="Weathered concrete on a preview sphere beside its material layer graph in Unreal Engine.">
-            </a>
+            <a class="photo-card" data-photo-id="C1" data-caption="C1 / Finished harbor courtyard. Neon signs and the central doorway light the dock courtyard." href="./media/port-c1.png" aria-label="Open C1, Finished harbor courtyard"><img src="./media/port-c1.webp" width="1595" height="1030" loading="lazy" decoding="async" alt="Neon signs and the central doorway light the dock courtyard."></a>
+            <a class="photo-card" data-photo-id="C2" data-caption="C2 / Lighting setup. Local light actors in the Unreal Editor harbor viewport." href="./media/port-c2.png" aria-label="Open C2, Lighting setup"><img src="./media/port-c2.webp" width="1595" height="1030" loading="lazy" decoding="async" alt="Local light actors in the Unreal Editor harbor viewport."></a>
+            <a class="photo-card" data-photo-id="C3" data-caption="C3 / Harbor blockout. Untextured dock platforms, stairs and surrounding buildings." href="./media/port-c3.png" aria-label="Open C3, Harbor blockout"><img src="./media/port-c3.webp" width="1595" height="1030" loading="lazy" decoding="async" alt="Untextured dock platforms, stairs and surrounding buildings."></a>
+            <a class="photo-card" data-photo-id="C4" data-caption="C4 / Visual references. Reference board for the industrial harbor and its lighting." href="./media/port-c4.png" aria-label="Open C4, Visual references"><img src="./media/port-c4.webp" width="1920" height="1024" loading="lazy" decoding="async" alt="Reference board for the industrial harbor and its lighting."></a>
+            <a class="photo-card" data-photo-id="C5" data-caption="C5 / Dry concrete turntable. Base concrete and two damage variations rotating together under the same upper studio lights." data-still="./media/port-c5-still.webp" href="./media/port-c5.gif" aria-label="Open C5, Dry concrete turntable"><img src="./media/port-c5-still.webp" width="1920" height="640" loading="lazy" decoding="async" alt="Base concrete and two damage variations rotating together under the same upper studio lights."></a>
+            <a class="photo-card" data-photo-id="C6" data-caption="C6 / Harbor asset lineup. Two cargo containers, an antenna, a fan and five floor modules arranged on a plain studio floor." href="./media/port-c6.webp" aria-label="Open C6, Harbor asset lineup"><img src="./media/port-c6.webp" width="1728" height="864" loading="lazy" decoding="async" alt="Two cargo containers, an antenna, a fan and five floor modules arranged on a plain studio floor."></a>
+            <a class="photo-card" data-photo-id="C7" data-caption="C7 / Building the surface. Procedural concrete graph and surface previews in Substance 3D Designer." href="./media/port-c7.png" aria-label="Open C7, Building the surface"><img src="./media/port-c7.webp" width="1920" height="1023" loading="lazy" decoding="async" alt="Procedural concrete graph and surface previews in Substance 3D Designer."></a>
+            <a class="photo-card" data-photo-id="C8" data-caption="C8 / Concrete material layer. Concrete preview sphere and its Unreal material layer graph." href="./media/port-c8.png" aria-label="Open C8, Concrete material layer"><img src="./media/port-c8.webp" width="1920" height="1026" loading="lazy" decoding="async" alt="Concrete preview sphere and its Unreal material layer graph."></a>
+            <a class="photo-card" data-photo-id="CG1" data-caption="CG1 / RGB to material maps. ComfyUI processing an RGB reference and displaying the resulting surface maps." data-still="./media/port-cg1-still.webp" href="./media/port-cg1.gif" aria-label="Open CG1, RGB to material maps"><img src="./media/port-cg1-still.webp" width="698" height="484" loading="lazy" decoding="async" alt="ComfyUI processing an RGB reference and displaying the resulting surface maps."></a>
+            <a class="photo-card" data-photo-id="CV1" data-caption="CV1 / Vertex-painted marking. Painting a yellow marking onto the concrete floor in Unreal Engine." data-still="./media/port-cv1-still.webp" href="./media/port-cv1.gif" aria-label="Open CV1, Vertex-painted marking"><img src="./media/port-cv1-still.webp" width="908" height="624" loading="lazy" decoding="async" alt="Painting a yellow marking onto the concrete floor in Unreal Engine."></a>
           </div>
         </div>
         <header class="project-heading">
@@ -172,8 +216,8 @@
             <span><time datetime="2026-03">Mar. 2026</time> &ndash; <time datetime="2026-10">Oct. 2026</time></span>
           </p>
         </header>
-        <div class="port-reading" id="port-reading">
-          <div id="port-overview">
+        <div class="port-reading" id="port-reading" data-project-reader="port">
+          <div id="port-overview" data-overview>
             <p>Cyberpunk Port is a personal project. I created the environment from start to finish, beginning with visual research and a blockout of the harbor layout. I then modeled game-ready assets in Maya and textured them in Substance 3D Painter using a PBR workflow.</p>
             <p>I built a procedural concrete material in Substance 3D Designer and set up material layers in Unreal Engine 5 so artists could use vertex painting to control where wear appeared on the mesh. I also used ComfyUI and Ubisoft La Forge&rsquo;s open-weight CHORD model to turn RGB images into normal maps and ORM textures.</p>
             <p>I lit the scene using Unreal Engine 5&rsquo;s Lumen system. In the final lighting pass, I used light and shadow to draw the viewer&rsquo;s eye to the central building and adjusted volumetric fog to give the scene depth.</p>
@@ -181,48 +225,79 @@
               <a class="port-open" href="?project=port&amp;view=details#port-reading">Project details <span aria-hidden="true">&nearr;</span></a>
             </div>
           </div>
-          <section id="port-breakdown" aria-labelledby="port-breakdown-heading" hidden>
+          <section id="port-breakdown" data-breakdown aria-labelledby="port-breakdown-heading" hidden>
             <header class="port-reading-head">
               <h4 id="port-breakdown-heading" tabindex="-1">Project details</h4>
               <a class="port-back" href="?project=port#port-reading"><span aria-hidden="true">&larr;</span> Back to overview</a>
             </header>
-            <section class="port-chapter">
-              <h5>Procedural Cables</h5>
-              <p>I use a spline to lay out the path of a cable run. In my Unreal Blueprint, the construction script samples the spline so the cable geometry follows its bends.</p>
-              <dl class="cable-controls">
-                <div><dt>Cable count</dt><dd>Sets the number of cables in the run.</dd></div>
-                <div><dt>Cable radius</dt><dd>Controls the thickness of each cable.</dd></div>
-                <div><dt>Radial segments</dt><dd>Sets the number of sides around the cable cross-section.</dd></div>
-              </dl>
+            <nav class="port-contents" aria-label="Project details sections"><a href="#port-assets">Assets</a><a href="#port-materials">Procedural materials</a></nav>
+            <section class="port-chapter" id="port-assets">
+              <h5>Assets</h5>
+              <h6>Hand-built harbor kit</h6>
+              <p>I modeled the harbor kit in Maya and textured the assets in Substance 3D Painter. The lineup brings the shipping containers, antenna, fan and floor pieces out of the night scene so their silhouettes and surface details can be seen together.</p>
+              <figure class="port-plate"><a data-gallery-id="C6" href="./media/port-c6.webp" aria-label="Enlarge the harbor asset lineup"><img src="./media/port-c6.webp" width="1728" height="864" loading="lazy" decoding="async" alt="Two cargo containers, an antenna, a fan and five floor modules arranged on a plain studio floor."></a><figcaption><b>C6</b> Red and blue cargo containers share the rear row with the antenna and fan. Five floor modules sit in front.</figcaption></figure>
+              <h6>AI-assisted texturing</h6>
+              <p>For selected materials, I used an RGB image as the starting point. In ComfyUI, Ubisoft La Forge&rsquo;s CHORD model helped me derive surface maps. I used the maps in Unreal to shade the asset under the harbor lighting.</p>
+              <figure class="port-plate"><a data-gallery-id="CG1" href="./media/port-cg1.gif" aria-label="Enlarge the ComfyUI material workflow"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="./media/port-cg1.gif"><img src="./media/port-cg1-still.webp" width="698" height="484" loading="lazy" alt="ComfyUI processing an RGB reference and displaying the resulting surface maps."></picture></a><figcaption><b>CG1</b> The noodle texture enters the ComfyUI graph as an RGB image. The outputs include a normal map and grayscale surface maps.</figcaption></figure>
+              <figure class="port-plate port-inset"><img src="./media/12-chord-bowl.webp" width="1228" height="649" loading="lazy" decoding="async" alt="Two red bowls of noodles on a metal counter in the harbor scene."><figcaption><b>12</b> The noodle bowls in the Unreal scene.</figcaption></figure>
+              <h6>Procedural cables</h6>
+              <p>I lay out each cable run with a spline. The tool samples that path to build the cable geometry. Cable count controls the bundle, cable radius sets the thickness, and radial segments determine how round each cross-section looks.</p>
+              <figure class="port-plate"><video controls playsinline preload="none" width="1440" height="810" poster="./media/11-port-procedural-cables.webp" aria-label="Procedural cable demonstration in Cyberpunk Port"><source src="./media/port-procedural-cables.mp4" type="video/mp4"><a href="./media/port-procedural-cables.mp4">Download video</a></video><figcaption><b>11</b> The cable tool in the harbor, from the original project reel.</figcaption></figure>
             </section>
-            <section class="port-chapter">
-              <h5>Procedural Concrete</h5>
-              <p>Across the harbor&rsquo;s long concrete surfaces, a repeating patch of wear can give away the texture tile. I built the base concrete in Substance 3D Designer, then layered materials to vary how worn each surface looked.</p>
-              <p>In Unreal, I used UV offsets and TextureVariation to break up the repeats. Base Color, Normal, and ORM all sample the same coordinates so the color, relief, and roughness of each mark stay aligned.</p>
-              <figure class="port-material">
-                <img src="./media/port-c4.webp" width="1440" height="769" loading="lazy" decoding="async" alt="Weathered concrete preview sphere and material layer graph in Unreal Engine.">
-                <figcaption>Concrete surface and material layers in Unreal Engine</figcaption>
-              </figure>
+            <section class="port-chapter" id="port-materials">
+              <h5>Procedural materials</h5>
+              <h6>One surface, three conditions</h6>
+              <p>The turntable isolates three concrete layers from the harbor&rsquo;s rain blend. All three rotate together under the same lighting, making the differences in surface wear and cracking easier to see.</p>
+              <figure class="port-plate"><a data-gallery-id="C5" href="./media/port-c5.gif" aria-label="Enlarge the three concrete turntables"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="./media/port-c5.gif"><img src="./media/port-c5-still.webp" width="1920" height="640" loading="lazy" alt="Base concrete and two damage variations rotating together under the same upper studio lights."></picture></a><figcaption><b>C5</b> The spheres show base concrete, Damage 001 and Damage 002 from left to right. One full turn in five seconds.</figcaption></figure>
+              <h6>From Designer to Unreal</h6>
+              <p>I built the concrete in Substance 3D Designer. In Unreal, UV offsets and TextureVariation break up repeating patches. Base Color, Normal and ORM use the same sample coordinates so their surface details stay aligned.</p>
+              <figure class="port-plate"><a data-gallery-id="C7" href="./media/port-c7.png" aria-label="Enlarge the Designer graph"><img src="./media/port-c7.webp" width="1920" height="1023" loading="lazy" decoding="async" alt="Procedural concrete graph and surface previews in Substance 3D Designer."></a><figcaption><b>C7</b> The Designer graph alongside its concrete surface previews.</figcaption></figure>
+              <figure class="port-plate"><a data-gallery-id="C8" href="./media/port-c8.png" aria-label="Enlarge the Unreal material layer graph"><img src="./media/port-c8.webp" width="1920" height="1026" loading="lazy" decoding="async" alt="Concrete preview sphere and its Unreal material layer graph."></a><figcaption><b>C8</b> The material-layer graph and its shaded result in Unreal. Open the image to inspect the nodes.</figcaption></figure>
+              <h6 id="port-c8-study">Changing the UV scale</h6>
+              <p>I kept the camera and lighting fixed and changed U and V tiling together on the same damaged concrete layer. At 0.5 the wear pattern is broad. At 2 it repeats more often across the same sphere.</p>
+              <figure class="port-plate"><picture><source media="(prefers-reduced-motion: no-preference)" width="512" height="546" srcset="./media/port-c8-variation.gif"><img src="./media/port-c8-variation.webp" width="1552" height="550" loading="lazy" alt="The same damaged concrete surface rendered at three UV tiling settings."></picture><figcaption><b>C8-02</b> U and V tiling at 0.5, 1 and 2. <a href="./media/port-c8-variation.webp">Compare all three settings</a></figcaption></figure>
+              <h6>From the graph to the floor</h6>
+              <p>These views pair the Designer graph and Unreal vertex-paint pass with the three dry surface variants. The floor capture shows where an artist can place a marking directly on the mesh.</p>
+              <figure class="port-plate"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="./media/port-node-variation.gif"><img src="./media/09-port-node-variation.webp" width="960" height="540" loading="lazy" alt="Designer nodes and Unreal vertex painting alongside three rotating concrete surfaces."></picture><figcaption><b>09</b> The Designer graph, vertex painting in Unreal and three dry surface variants. <a href="./media/port-node-variation.gif">Open GIF</a></figcaption></figure>
+              <figure class="port-plate"><video controls playsinline preload="none" width="908" height="624" poster="./media/port-cv1-still.webp" aria-label="Painting the concrete floor marking in Unreal"><source src="./media/port-cv1.mp4" type="video/mp4"><a href="./media/port-cv1.mp4">Download video</a></video><figcaption><b>CV1</b> A yellow marking is painted onto the floor with the Unreal mesh-paint tool.</figcaption></figure>
             </section>
           </section>
         </div>
       </article>
-      <article role="tabpanel" class="project-panel panel-horror" id="project-horror" aria-labelledby="tab-horror" tabindex="0" hidden>
-        <div class="project-gallery" role="group" aria-label="Project images">
+      <article role="tabpanel" class="project-panel panel-horror case-panel" id="project-horror" aria-labelledby="tab-horror" tabindex="0" hidden>
+        <div class="project-gallery" role="group" aria-label="“Horror Game” project images">
           <div class="photo-stack">
-            <figure class="photo-card">
-              <img src="./media/particles.png" width="960" height="720" loading="lazy" decoding="async" alt="Placeholder image of a stream of lavender particles">
-            </figure>
+            <a class="photo-card" data-photo-id="H1" data-caption="H1 / Dim light picks out a narrow passage between rows of server racks in the office level." href="./media/H1.webp" aria-label="Open H1 at full size"><img src="./media/H1.webp" width="1440" height="810" loading="lazy" decoding="async" alt="Dim light picks out a narrow passage between rows of server racks in the office level."></a>
+            <a class="photo-card" data-photo-id="H2" data-caption="H2 / Two blue cable runs bend around corners in the Geometry Script test level." href="./media/H2.webp" aria-label="Open H2 at full size"><img src="./media/H2.webp" width="1440" height="810" loading="lazy" decoding="async" alt="Two blue cable runs bend around corners in the Geometry Script test level."></a>
+            <a class="photo-card" data-photo-id="H3" data-caption="H3 / A single frame from the flicker test shows a pool of light on a curved wall." href="./media/H3.webp" aria-label="Open H3 at full size"><img src="./media/H3.webp" width="1440" height="810" loading="lazy" decoding="async" alt="A single frame from the flicker test shows a pool of light on a curved wall."></a>
           </div>
         </div>
-        <header class="project-heading">
-          <h3>“Horror Game”</h3>
-          <p class="project-role">In progress</p>
-        </header>
-        <p class="project-intro">For our capstone horror game, I work on the shaders and tools that shape its low-resolution look. An HLSL shader simulates affine texture mapping, and a separate screen-space post-process controls pixelation.</p>
-        <div class="project-detail">
-          <p>I built a procedural cable tool with Geometry Script and worked with artists on flickering lights. We adjusted curves in the light functions to control how each light brightens, cuts out and returns.</p>
-          <p class="project-tools"><b>Tools</b> Unreal Engine / HLSL / Geometry Script</p>
+        <header class="project-heading"><h3>“Horror Game”</h3><p class="project-role">Technical Artist</p><p class="case-dates">Sep 2026–present</p></header>
+        <div class="port-reading" id="horror-reading" data-project-reader="horror">
+          <div data-overview>
+            <p>For our capstone horror game, I developed an HLSL shader that imitates affine texture mapping and a screen-space post-process shader for pixelation. Together they give the team a way to tune the game’s low-resolution look.</p>
+            <p>My other contributions include a procedural cable tool built with Unreal Geometry Script, environment materials, and work with artists on flickering lights. I also assisted with particle effects and visual polish.</p>
+            <div class="port-actions"><a class="port-open" href="?project=horror&amp;view=details#horror-reading">Project details <span aria-hidden="true">&nearr;</span></a></div>
+          </div>
+          <section data-breakdown aria-labelledby="horror-breakdown-title" hidden>
+            <header class="port-reading-head"><h4 id="horror-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=horror#horror-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
+            <section class="port-chapter">
+              <h5>Procedural cables</h5>
+              <p>I built a cable tool with Unreal Geometry Script. These two instances follow different bends in the test level.</p>
+              <figure class="port-plate">
+                <a href="./media/H2.webp" data-gallery-id="H2" aria-label="Enlarge H2"><img src="./media/H2.webp" width="1440" height="810" loading="lazy" decoding="async" alt="Two blue cable runs bend around corners in the Geometry Script test level."></a>
+                <figcaption><b>H2</b> Two blue cable runs bend around corners in the Geometry Script test level.</figcaption>
+              </figure>
+            </section>
+            <section class="port-chapter">
+              <h5>Lighting</h5>
+              <p>I worked with the artists to shape the flicker using a light function and a curve. The light is isolated against a curved wall here so its falloff is visible.</p>
+              <figure class="port-plate">
+                <a href="./media/H3.webp" data-gallery-id="H3" aria-label="Enlarge H3"><img src="./media/H3.webp" width="1440" height="810" loading="lazy" decoding="async" alt="A single frame from the flicker test shows a pool of light on a curved wall."></a>
+                <figcaption><b>H3</b> A single frame from the flicker test shows a pool of light on a curved wall.</figcaption>
+              </figure>
+            </section>
+          </section>
         </div>
       </article>
     </section>
@@ -239,7 +314,7 @@
     <div class="footer-line"><span>Xiaolan Ji / Technical Artist</span><a href="#top">Back to top</a></div>
   </footer>
   <dialog class="image-preview" id="image-preview" aria-label="Image preview">
-    <div class="preview-stage"><div class="preview-frame"></div></div>
+    <div class="preview-stage"><div class="preview-frame"></div><p class="preview-caption" hidden></p></div>
     <button class="preview-control preview-close" type="button" aria-label="Close image preview" autofocus>
       <span class="preview-cross" aria-hidden="true"></span>
     </button>

@@ -794,6 +794,19 @@ html:has(.image-preview[open]) { overflow: hidden; }
   place-items: center;
   pointer-events: none;
 }
+.preview-stage:has(> .preview-caption:not([hidden])) {
+  grid-template-rows: minmax(0, max-content) auto;
+  align-content: center;
+  row-gap: .65rem;
+}
+.preview-caption {
+  margin: 0;
+  max-width: min(100%, 64ch);
+  color: #f4f0e5;
+  font: 500 clamp(.8rem, 1.3vw, 1rem)/1.45 var(--mono);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
 .preview-stage img {
   display: block;
   max-width: 100%;
@@ -1135,27 +1148,67 @@ html:has(.image-preview[open]) { overflow: hidden; }
   text-underline-offset: .2em;
 }
 .port-back:hover { color: var(--accent); }
-.port-chapter { max-width: 66ch; padding: 1.15rem 0; }
-.port-chapter + .port-chapter { border-top: 1px solid var(--rule); }
+.port-contents {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: .5rem 1.4rem;
+  padding: .8rem 0;
+}
+.port-contents a, .port-plate figcaption a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.port-chapter {
+  padding: 1.4rem 0;
+  scroll-margin-top: 5rem;
+}
+@media (min-width: 1000px) {
+  /* Keep the reference photos in view while reading a long breakdown. */
+  .panel-port:has(#port-breakdown:not([hidden])) { overflow: clip; }
+  .panel-port:has(#port-breakdown:not([hidden])) .project-gallery {
+    position: sticky;
+    top: min(4.5rem, calc(100svh - min(60vw, 54rem)));
+  }
+}
+.port-chapter + .port-chapter { border-top: 2px solid var(--accent); }
 .port-chapter h5 {
-  margin: 0 0 .65rem;
-  font: 700 clamp(2rem, 3.2vw, 3.35rem)/1.04 var(--display);
-  letter-spacing: -.02em;
+  margin: 0 0 1.15rem;
+  font: 700 clamp(2.6rem, 4.6vw, 4.8rem)/.98 var(--display);
+  letter-spacing: -.025em;
 }
-.port-chapter p { margin: .5rem 0 .9rem; text-wrap: pretty; }
-.cable-controls { margin: 1rem 0 .25rem; }
-.cable-controls div {
-  display: grid;
-  grid-template-columns: minmax(6rem, .55fr) 1.45fr;
-  gap: .75rem;
+.port-chapter h6 {
+  margin: 1.8rem 0 .45rem;
+  font: 650 clamp(1.17rem, 2vw, 1.55rem)/1.12 "Instrument Sans", Arial, sans-serif;
+}
+.port-chapter h5 + h6 { margin-top: 0; }
+.port-chapter p { margin: .5rem 0 .9rem; }
+#port-c8-study { scroll-margin-top: 5rem; }
+.port-plate:has(source[srcset$="port-c8-variation.gif"]) picture {
+  background: #101719;
+}
+.port-plate:has(source[srcset$="port-c8-variation.gif"]) img {
+  max-height: 32rem;
+  object-fit: contain;
+}
+.port-plate { margin: 1rem 0 1.55rem; }
+.port-plate img, .port-plate video { display: block; width: 100%; height: auto; }
+.port-plate video { background: #101719; }
+.port-plate picture, .port-plate > a { display: block; }
+.port-plate > a { cursor: zoom-in; }
+.port-plate > a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.port-plate figcaption {
+  display: block;
   padding: .48rem 0;
-  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font: 500 .8rem/1.45 var(--mono);
+  color: var(--ink);
 }
-.cable-controls dt { color: var(--accent); font: 600 .85rem/1.55 var(--mono); }
-.cable-controls dd { margin: 0; font-size: .94rem; }
-.port-material { margin: 1rem 0 0; }
-.port-material img { display: block; width: 100%; height: auto; }
-.port-material figcaption { margin-top: .5rem; color: var(--accent); font: .77rem/1.5 var(--mono); }
+.port-plate figcaption b { color: var(--accent); margin-right: .55em; }
+@media (min-width: 900px) {
+  .port-inset { width: 77%; margin-inline-start: auto; }
+}
 
 .panel-port .project-heading::before {
   content: "";
@@ -1553,4 +1606,22 @@ html:has(.image-preview[open]) { overflow: hidden; }
   .entry:focus-visible {
     transform: none;
   }
+}
+
+.case-panel .case-dates { margin: .35rem 0 0; font: .8rem/1.5 var(--mono); }
+.case-panel [data-overview] > p { margin: 0 0 .85rem; line-height: 1.55; }
+.case-panel .port-open { background: var(--ink); color: var(--case-paper); }
+.case-panel .port-open:is(:hover, :focus-visible) { text-decoration: underline; }
+.panel-elysium { --case-paper: #e7dfcd; }
+.panel-beach { --case-paper: #d8dfcd; }
+.panel-horror { --case-paper: #2b212d; }
+.case-panel .port-reading { scroll-margin-top: 5rem; }
+.case-panel .photo-card img { object-position: center; }
+@media (min-width: 701px) {
+  .project-panel.case-panel { grid-template-areas: "art heading" "art detail"; grid-template-rows: auto 1fr; align-content: start; }
+  .case-panel .project-heading { align-self: start; }
+}
+@media (max-width: 700px) {
+  .project-panel.case-panel { grid-template-areas: "heading" "art" "detail"; grid-template-rows: auto; }
+  .case-panel .port-reading { scroll-margin-top: 4rem; }
 }

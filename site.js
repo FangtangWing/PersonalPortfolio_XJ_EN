@@ -14,9 +14,11 @@ function selectProject(tab, updateAddress = true) {
   if (updateAddress) {
     const url = new URL(window.location.href);
     url.searchParams.set('project', tab.id.slice(4));
-    if (tab.id === 'tab-port' && !portBreakdown.hidden) url.searchParams.set('view', 'details');
+    const breakdown = document.getElementById(tab.getAttribute('aria-controls')).querySelector('[data-breakdown]');
+    if (breakdown && !breakdown.hidden) url.searchParams.set('view', 'details');
     else url.searchParams.delete('view');
-    if (tab.id !== 'tab-port' && url.hash === '#port-reading') url.hash = '';
+    const anchor = url.hash && document.getElementById(url.hash.slice(1));
+    if (anchor?.closest('.project-panel')?.id !== tab.getAttribute('aria-controls') && anchor?.closest('.project-panel')) url.hash = '';
     history.replaceState(null, '', url);
   }
 }
@@ -44,44 +46,47 @@ tabs.forEach((tab, index) => {
   });
 });
 
-const portOverview = document.getElementById('port-overview');
-const portBreakdown = document.getElementById('port-breakdown');
-const portOpen = portOverview.querySelector('.port-open');
-const portBack = portBreakdown.querySelector('.port-back');
+const readers = document.querySelectorAll('[data-project-reader]');
 
-function setPortDetails(open) {
-  portOverview.hidden = open;
-  portBreakdown.hidden = !open;
+function setReaderView(reader, open) {
+  const overview = reader.querySelector('[data-overview]');
+  const breakdown = reader.querySelector('[data-breakdown]');
+  const outgoing = open ? overview : breakdown;
+  if (!outgoing.hidden) {
+    for (const video of outgoing.querySelectorAll('video')) video.pause();
+  }
+  overview.hidden = open;
+  breakdown.hidden = !open;
 }
 
-for (const link of [portOpen, portBack]) {
-  link.addEventListener('click', event => {
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const open = link === portOpen;
-    setPortDetails(open);
-    const url = new URL(window.location.href);
-    url.searchParams.set('project', 'port');
-    if (open) url.searchParams.set('view', 'details');
-    else url.searchParams.delete('view');
-    url.hash = 'port-reading';
-    history.pushState(null, '', url);
-    if (open) {
-      document.getElementById('port-breakdown-heading').focus({ preventScroll: true });
-      const reading = document.getElementById('port-reading');
-      const top = reading.getBoundingClientRect().top;
-      const margin = parseFloat(getComputedStyle(reading).scrollMarginTop);
-      if (top < margin || top > window.innerHeight * .6) window.scrollBy(0, top - margin);
-    } else {
-      portOpen.focus();
-    }
-  });
+for (const reader of readers) {
+  const openLink = reader.querySelector('.port-open');
+  const backLink = reader.querySelector('.port-back');
+  for (const link of [openLink, backLink]) {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const open = link === openLink;
+      setReaderView(reader, open);
+      history.pushState(null, '', link.href);
+      if (open) {
+        reader.querySelector('[data-breakdown] h4').focus({ preventScroll: true });
+        const top = reader.getBoundingClientRect().top;
+        const margin = parseFloat(getComputedStyle(reader).scrollMarginTop);
+        if (top < margin || top > innerHeight * .6) window.scrollBy(0, top - margin);
+      } else {
+        openLink.focus();
+      }
+    });
+  }
 }
 
 function selectProjectFromAddress() {
   const params = new URLSearchParams(location.search);
   const requested = params.get('project');
-  setPortDetails(requested === 'port' && params.get('view') === 'details');
+  for (const reader of readers) {
+    setReaderView(reader, requested === reader.dataset.projectReader && params.get('view') === 'details');
+  }
   selectProject(tabs.find(tab => tab.id === 'tab-' + requested) || tabs[0], false);
 }
 selectProjectFromAddress();
@@ -94,6 +99,8 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
   const previous = imagePreview.querySelector('.preview-prev');
   const next = imagePreview.querySelector('.preview-next');
   const status = imagePreview.querySelector('.preview-status');
+  const caption = imagePreview.querySelector('.preview-caption');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const image = new Image();
   image.decoding = 'async';
   let galleryPhotos = [];
@@ -111,8 +118,13 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
     const photo = galleryPhotos[photoIndex];
     imagePreview.classList.toggle('preview-renderer', photo.classList.contains('render-photo'));
     image.alt = photo.querySelector('img').alt;
-    image.src = photo.href;
-    status.textContent = `Image ${photoIndex + 1} of ${galleryPhotos.length}`;
+    image.src = reducedMotion.matches && photo.dataset.still ? photo.dataset.still : photo.href;
+    const title = photo.dataset.caption || '';
+    if (caption) {
+      caption.textContent = title;
+      caption.hidden = !title;
+    }
+    status.textContent = [`Image ${photoIndex + 1} of ${galleryPhotos.length}`, title].filter(Boolean).join('. ');
   }
 
   for (const gallery of document.querySelectorAll('.project-gallery')) {
@@ -136,7 +148,7 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
       openers.push(more);
     }
 
-    for (const [index, link] of openers.entries()) {
+    function bindOpener(link, index) {
       link.setAttribute('aria-haspopup', 'dialog');
       link.setAttribute('aria-controls', 'image-preview');
       link.addEventListener('click', event => {
@@ -149,7 +161,18 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
         imagePreview.showModal();
       });
     }
+
+    openers.forEach(bindOpener);
+    const panel = gallery.closest('.project-panel');
+    for (const link of panel.querySelectorAll('a[data-gallery-id]')) {
+      const index = photos.findIndex(photo => photo.dataset.photoId === link.dataset.galleryId);
+      if (index >= 0) bindOpener(link, index);
+    }
   }
+
+  reducedMotion.addEventListener('change', () => {
+    if (imagePreview.open && galleryPhotos[photoIndex]?.dataset.still) showPhoto(photoIndex);
+  });
 
   close.addEventListener('click', () => imagePreview.close());
   previous.addEventListener('click', () => showPhoto(photoIndex - 1));
@@ -169,5 +192,9 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
     frame.replaceChildren();
     image.removeAttribute('src');
     status.textContent = '';
+    if (caption) {
+      caption.textContent = '';
+      caption.hidden = true;
+    }
   });
 }
