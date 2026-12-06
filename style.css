@@ -77,7 +77,7 @@ a:focus-visible, button:focus-visible {
   top: .5rem;
 }
 
-#work, #villa, #port-reading, #project-port {
+.work, #villa, #port-reading, #project-port {
   scroll-margin-top: 5rem;
 }
 
@@ -469,11 +469,11 @@ a:focus-visible, button:focus-visible {
   .cover h1 { margin-bottom: .3rem; }
 }
 
-/* Project index — the title and five image tabs form a single horizontal register. */
+/* Numbered portfolio sections */
 .work {
   position: relative;
   display: grid;
-  grid-template-columns: clamp(8rem, 13.5vw, 15rem) minmax(0, 1fr);
+  grid-template-columns: clamp(10rem, 16vw, 17rem) minmax(0, 1fr);
   column-gap: clamp(1rem, 2vw, 2rem);
   align-items: center;
   width: min(94%, 1640px);
@@ -492,8 +492,13 @@ a:focus-visible, button:focus-visible {
   padding-left: .25rem;
   align-self: center;
 }
+.section-number {
+  display: block;
+  margin-bottom: .45rem;
+  font: 600 .82rem/1 var(--mono);
+}
 .section-heading h2 {
-  font: 900 clamp(2.8rem, 4.45vw, 5rem)/.82 var(--display);
+  font: 900 clamp(2.5rem, 3.85vw, 4.1rem)/.86 var(--display);
   letter-spacing: -.022em;
   text-transform: uppercase;
 }
@@ -512,6 +517,16 @@ a:focus-visible, button:focus-visible {
   gap: clamp(.32rem, .82vw, .95rem);
   isolation: isolate;
   margin: .45rem 0 1rem;
+}
+.team-entries { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.reserved {
+  background: repeating-linear-gradient(-55deg, #ded9ce 0 1px, transparent 1px 7px);
+}
+.entry:disabled { cursor: default; color: #69645e; }
+.practice-status {
+  justify-self: end;
+  color: #69645e;
+  font: italic clamp(1.3rem, 2.25vw, 2.4rem)/1.1 Georgia, serif;
 }
 .entry {
   display: grid;
@@ -583,23 +598,26 @@ a:focus-visible, button:focus-visible {
   opacity: 1;
 }
 @media (hover: hover) {
-  .entry:hover {
+  .entry:enabled:hover {
     z-index: 2;
     transform: translateY(-2px) scale(1.045);
   }
-  .entry:hover .entry-label {
+  .entry:enabled:hover .entry-label {
     color: white;
     background: var(--ink);
     border-color: var(--ink);
   }
-  .entry:hover .entry-role {
+  .entry:enabled:hover .entry-role {
     grid-template-rows: 1fr;
     opacity: 1;
   }
 }
 @media (max-width: 950px) {
   .work { grid-template-columns: minmax(0, 1fr); }
-  .section-heading h2 { font-size: clamp(2rem, 4.7vw, 2.7rem); }
+  .section-heading { display: flex; align-items: baseline; gap: .55rem; }
+  .section-number { margin-bottom: 0; }
+  .section-heading h2 { font-size: clamp(1.8rem, 4.7vw, 2.7rem); }
+  .practice-status { justify-self: start; margin: 1rem 0 0 .25rem; }
   .section-heading h2 span { display: inline; margin-left: 0; }
   .entry-label { padding-left: .1rem; }
 }
@@ -610,8 +628,9 @@ a:focus-visible, button:focus-visible {
     gap: .48rem .45rem;
     margin-block: .6rem .85rem;
   }
-  .entry { grid-column: span 2; }
-  .entry:nth-last-child(-n + 2) { grid-column: span 3; }
+  #work .entry { grid-column: span 2; }
+  #work .entry:nth-last-child(-n + 2) { grid-column: span 3; }
+  .team-entries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .entry-image { height: clamp(2.4rem, 10.6vw, 3.6rem); }
   .entry-label { margin-top: .16rem; padding: .18rem .12rem .16rem; }
   .entry-title { display: block; font-size: clamp(.95rem, 3.75vw, 1.2rem); }
@@ -1583,7 +1602,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
     padding-inline: .65rem;
     font-size: .84rem;
   }
-  #work, #villa, #port-reading, #project-port {
+  .work, #villa, #port-reading, #project-port {
     scroll-margin-top: 3.9rem;
   }
 }
@@ -1592,7 +1611,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
   .masthead {
     position: relative;
   }
-  #work, #villa, #port-reading, #project-port {
+  .work, #villa, #port-reading, #project-port {
     scroll-margin-top: .5rem;
   }
 }
@@ -1604,7 +1623,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
   .entry, .entry-role {
     transition: none;
   }
-  .entry:hover,
+  .entry:enabled:hover,
   .entry:focus-visible {
     transform: none;
   }

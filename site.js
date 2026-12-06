@@ -1,6 +1,8 @@
-const tabs = Array.from(document.querySelectorAll('.entries [role="tab"]'));
+const projectGroups = Array.from(document.querySelectorAll('.entries[role="tablist"]'), list =>
+  Array.from(list.querySelectorAll('[role="tab"]:enabled'))
+);
 
-function selectProject(tab, updateAddress = true) {
+function selectProject(tabs, tab, updateAddress = true) {
   for (const item of tabs) {
     const selected = item === tab;
     item.setAttribute('aria-selected', String(selected));
@@ -17,34 +19,40 @@ function selectProject(tab, updateAddress = true) {
     const breakdown = document.getElementById(tab.getAttribute('aria-controls')).querySelector('[data-breakdown]');
     if (breakdown && !breakdown.hidden) url.searchParams.set('view', 'details');
     else url.searchParams.delete('view');
-    const anchor = url.hash && document.getElementById(url.hash.slice(1));
-    if (anchor?.closest('.project-panel')?.id !== tab.getAttribute('aria-controls') && anchor?.closest('.project-panel')) url.hash = '';
+    const anchor = document.getElementById(url.hash.slice(1));
+    const section = tab.closest('.work');
+    const linkedPanel = anchor?.closest('.project-panel');
+    if (anchor?.closest('.work') && !section.contains(anchor)) url.hash = section.id;
+    else if (linkedPanel && linkedPanel.id !== tab.getAttribute('aria-controls')) url.hash = '';
     history.replaceState(null, '', url);
   }
 }
 
-tabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => selectProject(tab));
-  tab.addEventListener('keydown', event => {
-    let next;
-    switch (event.key) {
-      case 'ArrowRight':
-      case 'ArrowDown':
-        next = (index + 1) % tabs.length;
-        break;
-      case 'ArrowLeft':
-      case 'ArrowUp':
-        next = (index + tabs.length - 1) % tabs.length;
-        break;
-      case 'Home': next = 0; break;
-      case 'End': next = tabs.length - 1; break;
-      default: return;
-    }
-    event.preventDefault();
-    selectProject(tabs[next]);
-    tabs[next].focus();
+for (const tabs of projectGroups) {
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectProject(tabs, tab));
+    if (tabs.length === 1) return;
+    tab.addEventListener('keydown', event => {
+      let next;
+      switch (event.key) {
+        case 'ArrowRight':
+        case 'ArrowDown':
+          next = (index + 1) % tabs.length;
+          break;
+        case 'ArrowLeft':
+        case 'ArrowUp':
+          next = (index + tabs.length - 1) % tabs.length;
+          break;
+        case 'Home': next = 0; break;
+        case 'End': next = tabs.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      selectProject(tabs, tabs[next]);
+      tabs[next].focus();
+    });
   });
-});
+}
 
 const readers = document.querySelectorAll('[data-project-reader]');
 
@@ -87,7 +95,16 @@ function selectProjectFromAddress() {
   for (const reader of readers) {
     setReaderView(reader, requested === reader.dataset.projectReader && params.get('view') === 'details');
   }
-  selectProject(tabs.find(tab => tab.id === 'tab-' + requested) || tabs[0], false);
+  for (const tabs of projectGroups) {
+    const requestedTab = tabs.find(tab => tab.id === 'tab-' + requested);
+    if (requestedTab) selectProject(tabs, requestedTab, false);
+    else if (!requested && tabs.length) selectProject(tabs, tabs[0], false);
+  }
+}
+
+// Older capstone links point to the first project section.
+if (location.hash === '#work' && new URLSearchParams(location.search).get('project') === 'horror') {
+  history.replaceState(null, '', location.search + '#team');
 }
 selectProjectFromAddress();
 window.addEventListener('popstate', selectProjectFromAddress);
