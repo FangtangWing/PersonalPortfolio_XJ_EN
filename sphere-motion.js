@@ -28,6 +28,11 @@
   let needsSize = true;
   let failed = false;
   canvas.hidden = false;
+  canvas.addEventListener('webglcontextlost', () => {
+    failed = true;
+    canvas.hidden = true;
+    stage.classList.remove('sphere-ready');
+  });
 
   function schedule() {
     if (!frame && !failed && visible && !document.hidden) frame = requestAnimationFrame(draw);
@@ -45,7 +50,7 @@
     const dt = lastDraw ? Math.min((time - lastDraw) / 1000, .06) : 0;
     lastDraw = time;
     if (auto) {
-      yaw += (.13 + yawVelocity) * dt;
+      yaw += (.095 + yawVelocity) * dt;
       pitch = limit(pitch + pitchVelocity * dt, -pitchLimit, pitchLimit);
       const damping = Math.exp(-6.5 * dt);
       yawVelocity *= damping;

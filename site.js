@@ -13,6 +13,15 @@ function selectProject(tabs, tab, updateAddress = true) {
     }
     panel.hidden = !selected;
   }
+  // Reveal a deep-linked project inside the horizontal filmstrip without moving the page.
+  const strip = tab.parentElement;
+  if (strip.scrollWidth > strip.clientWidth) {
+    const bounds = strip.getBoundingClientRect();
+    const thumb = tab.getBoundingClientRect();
+    if (thumb.left < bounds.left || thumb.right > bounds.right) {
+      strip.scrollLeft += thumb.left - bounds.left - (bounds.width - thumb.width) / 2;
+    }
+  }
   if (updateAddress) {
     const url = new URL(window.location.href);
     url.searchParams.set('project', tab.id.slice(4));
