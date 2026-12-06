@@ -1,131 +1,170 @@
-// A twisted, fluted loop. Keep the drag, inertia and keyboard controls in sphere-motion.js.
 (() => {
   'use strict';
-  const vertex = `#version 300 es
-    uniform vec2 angle;
-    in vec2 uv;
-    out vec2 coords;
-    out vec3 position;
-    out vec3 normal;
-    const float tau = 6.2831853;
-    mat2 rot(float a) {
-      float c = cos(a), s = sin(a);
-      return mat2(c, s, -s, c);
-    }
-    vec3 surface(vec2 t) {
-      float u = t.x, v = t.y;
-      float twist = u + 0.38*sin(2.0*u + .4);
-      float major = .575 + .062*cos(3.0*u + .7) - .035*sin(2.0*u);
-      float tube = .276 + .049*sin(3.0*u - 1.1) + .038*cos(2.0*u);
-      float bevel = 1.0 + .070*cos(3.0*v + 2.0*u) + .018*sin(6.0*v - u);
-      vec2 section = rot(twist) * (vec2(1.19, .77) * vec2(cos(v),sin(v))) * tube * bevel;
-      vec3 p = vec3((major + section.x)*vec2(cos(u),sin(u)), section.y + .255*sin(2.0*u+.2));
-      p.xy = rot(-.46) * p.xy;
-      p.yz = rot(.52 + angle.y) * p.yz;
-      p.xz = rot(-.4 + angle.x) * p.xz;
-      p.xy = rot(.38) * p.xy;
-      return p;
-    }
-    void main() {
-      coords = uv*tau;
-      position = surface(coords);
-      vec3 du = surface(coords+vec2(.0015,0.0))-surface(coords-vec2(.0015,0.0));
-      vec3 dv = surface(coords+vec2(0.0,.0015))-surface(coords-vec2(0.0,.0015));
-      normal = normalize(cross(du,dv));
-      gl_Position = vec4(position.xy*.977, -position.z*.7, 1.);
-    }`;
-  const fragment = `#version 300 es
-    precision highp float;
-    in vec2 coords;
-    in vec3 position;
-    in vec3 normal;
-    out vec4 pixel;
 
-    // Analytic filtering keeps the individual threads visible down to phone size.
-    float thread(float t, float halfWidth) {
-      float footprint = max(.001, fwidth(t));
-      float wave = abs(fract(t+.5)-.5);
-      float mask = 1.-smoothstep(halfWidth-.48*footprint, halfWidth+.48*footprint, wave);
-      return mix(mask, halfWidth*2., smoothstep(.42,.88,footprint));
+  const tau = 2 * Math.PI;
+  // The two unprinted windows expose the wire construction as the globe turns.
+  function printed(x, y, z) {
+    const side = .93 * x + .16 * y + .33 * z;
+    return side < .63 && side > -.80;
+  }
+
+  function makeGrid() {
+    const paths = [];
+    function line(steps, pointAt) {
+      const vertices = [];
+      for (let i = 0; i <= steps; i++) vertices.push(...pointAt(i / steps));
+      paths.push(new Float32Array(vertices));
     }
-    float softbox(float x, float w) { return exp(-x*x/(w*w)); }
-    void main() {
-      vec3 n = normalize(normal);
-      vec3 r = reflect(vec3(0,0,-1),n);
-      float u = coords.x, v = coords.y;
-      float fold = v + u + .42*sin(2.*u+.4);
-      float band = cos(fold - .96 + .49*sin(3.*u-.2));
-      float red = smoothstep(.695,.714,band);
-      float rim = pow(1.-abs(n.z),2.3);
-      float occlusion = smoothstep(.04,.56,length(position.xy) + position.z*.2);
-      float key = max(0.,dot(n,normalize(vec3(-.54,.84,.27))));
-      float sky = dot(r,normalize(vec3(-.66,.48,.58))) + .18*sin(r.x*3.3);
-      float soft = softbox(sky-.72,.23) + .65*softbox(r.y+.52,.23);
-      float strip = softbox(sky-.72,.053) + .85*softbox(r.y+.66,.055);
-      float shine = soft + strip*.6 + .45*softbox(r.x-.90,.08);
-      float lines = thread(fold*14.323945, .29);
-      float fine = thread(u*35.01409, .055);
-      float brushed = .15+.85*lines;
-      float light = .24 + key*.84 + shine*.91 + rim*.82;
-      vec3 metal = vec3(.86,.911,.96) * (light*brushed + .041*fine + .07*shine);
-      metal += vec3(.24,.105,.042)*softbox(band-.72,.145);
-      vec3 lacquer = vec3(1.,.225,.065)*(.65+.55*key+.32*soft+.2*rim);
-      lacquer *= .78 + .22*lines;
-      lacquer += vec3(1.,.52,.19)*(.20*strip+.11*rim);
-      vec3 color = mix(metal,lacquer,red)*(.52+.48*occlusion);
-      color += .024*(fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))-.5);
-      pixel = vec4(color,1.);
-    }`;
+    const point = (lat, lon) => [Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)];
+    for (let i = 0; i < 28; i++)
+      line(72, t => point((t - .5) * Math.PI, i * tau / 28));
+    for (let i = 1; i < 16; i++)
+      line(144, t => point((i / 16 - .5) * Math.PI, t * tau));
+    return paths;
+  }
+
+  function makeDots(rings) {
+    const points = [];
+    for (let row = 0; row < rings; row++) {
+      const lat = ((row + .5) / rings - .5) * Math.PI;
+      const y = Math.sin(lat), radius = Math.cos(lat);
+      const count = Math.max(3, Math.round(2 * rings * radius));
+      for (let i = 0; i < count; i++) {
+        const lon = (i + .5 * (row % 2)) * tau / count;
+        const x = radius * Math.sin(lon), z = radius * Math.cos(lon);
+        if (printed(x, y, z)) points.push(x, y, z);
+      }
+    }
+    return new Float32Array(points);
+  }
+
+  // The borders are two small circles on either side of one great circle.
+  // Both edges rotate with the cage. Clip at the equator of the view so the
+  // rear half of the ribbon never paints over front-facing detail.
+  function drawRibbon(ctx, nx, ny, nz) {
+    const seam = .105;
+    const radial = Math.sqrt(1 - seam * seam);
+    const length = Math.hypot(nx, ny);
+    const ux = length > .00001 ? -ny / length : 1;
+    const uy = length > .00001 ? nx / length : 0;
+    const vx = -nz * uy, vy = nz * ux, vz = nx * uy - ny * ux;
+    const steps = 144;
+    function edge(angle, direction) {
+      const c = radial * Math.cos(angle), s = radial * Math.sin(angle), d = direction * seam;
+      return [c * ux + s * vx + d * nx, c * uy + s * vy + d * ny, s * vz + d * nz];
+    }
+    let a = edge(0, 1), b = edge(0, -1);
+    const fill = ctx.createLinearGradient(-.75, -.8, .72, .85);
+    fill.addColorStop(0, '#ed5a3d');
+    fill.addColorStop(.58, '#d7452b');
+    fill.addColorStop(1, '#b92d1a');
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    for (let i = 1; i <= steps; i++) {
+      const angle = i * tau / steps;
+      const c = edge(angle, -1), d = edge(angle, 1);
+      const face = [a, b, c, d];
+      let previous = d, first = true;
+      function vertex(x, y) {
+        if (first) ctx.moveTo(x, -y);
+        else ctx.lineTo(x, -y);
+        first = false;
+      }
+      for (const current of face) {
+        if ((previous[2] >= 0) !== (current[2] >= 0)) {
+          const t = previous[2] / (previous[2] - current[2]);
+          vertex(previous[0] + (current[0] - previous[0]) * t, previous[1] + (current[1] - previous[1]) * t);
+        }
+        if (current[2] >= 0) vertex(current[0], current[1]);
+        previous = current;
+      }
+      if (!first) ctx.closePath();
+      a = d;
+      b = c;
+    }
+    ctx.fill();
+  }
 
   window.createSphereRenderer = function createSphereRenderer(canvas) {
-    const gl = canvas.getContext('webgl2', {alpha: true, antialias: true, powerPreference: 'low-power'});
-    if (!gl) return null;
-    const program = gl.createProgram();
-    for (const [kind, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
-      const shader = gl.createShader(kind);
-      gl.shaderSource(shader, source);
-      gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader));
-      gl.attachShader(program, shader);
-      gl.deleteShader(shader);
-    }
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
-    gl.useProgram(program);
-    const angle = gl.getUniformLocation(program, 'angle');
-    const columns = 256, rows = 128;
-    const vertices = new Float32Array((columns + 1) * (rows + 1) * 2);
-    const indices = new Uint16Array(columns * rows * 6);
-    let v = 0, i = 0;
-    for (let y = 0; y <= rows; y++) {
-      for (let x = 0; x <= columns; x++) {
-        vertices[v++] = x / columns;
-        vertices[v++] = y / rows;
-        if (x === columns || y === rows) continue;
-        const a = y * (columns + 1) + x, b = a + columns + 1;
-        indices[i++] = a; indices[i++] = a+1; indices[i++] = b;
-        indices[i++] = b; indices[i++] = a+1; indices[i++] = b+1;
+    const ctx = canvas.getContext('2d', {alpha: true});
+    if (!ctx) return null;
+    const grid = makeGrid();
+    let dots, dotStep = 0, cssRadius = 0, pixelRadius = 0;
+    let rings = 0;
+    function resize(diameter, pixelRatio = 1) {
+      const size = Math.max(1, Math.round(diameter * pixelRatio));
+      if (canvas.width !== size || canvas.height !== size) canvas.width = canvas.height = size;
+      cssRadius = Math.max(.5, diameter / 2 - 1.5);
+      pixelRadius = cssRadius * size / Math.max(1, diameter);
+      const next = Math.min(98, Math.max(30, Math.round(diameter * .235)));
+      if (next !== rings) {
+        rings = next;
+        dotStep = Math.PI / rings;
+        dots = makeDots(rings);
       }
     }
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
-    const uv = gl.getAttribLocation(program, 'uv');
-    gl.enableVertexAttribArray(uv);
-    gl.vertexAttribPointer(uv, 2, gl.FLOAT, false, 0, 0);
-    gl.enable(gl.DEPTH_TEST);
-    return {
-      resize(diameter, ratio) {
-        const size = Math.min(1600, Math.round(diameter * ratio));
-        canvas.width = canvas.height = size;
-        gl.viewport(0, 0, size, size);
-      },
-      draw(yaw, pitch) {
-        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-        gl.uniform2f(angle, yaw, pitch);
-        gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
+    function draw(yaw, pitch) {
+      if (!dots) return;
+      const cy = Math.cos(yaw + .16), sy = Math.sin(yaw + .16);
+      const cp = Math.cos(pitch + .23), sp = Math.sin(pitch + .23);
+      const cr = .982004235, sr = .188858895;
+      const xx = cr * cy + sr * sp * sy, xy = -sr * cp, xz = cr * sy - sr * sp * cy;
+      const yx = sr * cy - cr * sp * sy, yy = cr * cp, yz = sr * sy + cr * sp * cy;
+      const zx = -cp * sy, zy = -sp, zz = cp * cy;
+      const center = canvas.width / 2;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.setTransform(pixelRadius, 0, 0, pixelRadius, center, center);
+      const back = new Path2D(), near = new Path2D(), underPrint = new Path2D();
+      for (const line of grid) {
+        let px, py, pz, lastPath;
+        for (let i = 0; i < line.length; i += 3) {
+          const x = line[i], y = line[i + 1], z = line[i + 2];
+          const sx = xx * x + xy * y + xz * z, sy = -(yx * x + yy * y + yz * z);
+          const depth = zx * x + zy * y + zz * z;
+          if (i) {
+            const path = depth + pz < 0 ? back : printed(x, y, z) ? underPrint : near;
+            if (lastPath !== path) path.moveTo(px, py);
+            path.lineTo(sx, sy);
+            lastPath = path;
+          }
+          px = sx; py = sy; pz = depth;
+        }
       }
-    };
+
+      ctx.lineWidth = Math.max(.0035, .62 / cssRadius);
+      ctx.strokeStyle = 'rgba(49,51,44,.23)';
+      ctx.stroke(back);
+      ctx.strokeStyle = 'rgba(29,31,26,.09)';
+      ctx.stroke(underPrint);
+      ctx.fillStyle = '#23241e';
+      ctx.beginPath();
+      for (let i = 0; i < dots.length; i += 3) {
+        const x = dots[i], y = dots[i + 1], z = dots[i + 2];
+        const depth = zx * x + zy * y + zz * z;
+        if (depth <= 0) continue;
+        const sx = xx * x + xy * y + xz * z, up = yx * x + yy * y + yz * z;
+        const light = -.58 * sx + .59 * up + .56 * depth;
+        const shade = Math.max(.035, Math.min(1, .64 - .59 * light));
+        const radius = dotStep * (.045 + .565 * shade) * Math.sqrt(.03 + .97 * depth);
+        ctx.moveTo(sx + radius, -up);
+        ctx.arc(sx, -up, radius, 0, tau);
+      }
+      ctx.fill();
+      const bx = -.42, by = .90, bz = -.115;
+      const invLength = 1 / Math.hypot(bx, by, bz);
+      drawRibbon(ctx, (xx * bx + xy * by + xz * bz) * invLength,
+        (yx * bx + yy * by + yz * bz) * invLength,
+        (zx * bx + zy * by + zz * bz) * invLength);
+      ctx.lineWidth = Math.max(.0048, .76 / cssRadius);
+      ctx.strokeStyle = 'rgba(31,33,27,.82)';
+      ctx.stroke(near);
+      ctx.lineWidth = Math.max(.0034, .60 / cssRadius);
+      ctx.strokeStyle = 'rgba(34,35,28,.63)';
+      ctx.beginPath();
+      ctx.arc(0, 0, 1, 0, tau);
+      ctx.stroke();
+    }
+    return {resize, draw};
   };
 })();

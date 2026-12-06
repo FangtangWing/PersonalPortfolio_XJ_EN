@@ -58,6 +58,7 @@
   kickerText.selectNodeContents(cover.querySelector('.kicker'));
   const intro = cover.querySelector('.cover-intro p');
   const artwork = cover.querySelector('.cover-art');
+  const rail = cover.querySelector('.cover-location');
   function localPoint(clientX, clientY, inverse = plane.getScreenCTM().inverse()) {
     const point = new DOMPoint(clientX, clientY).matrixTransform(inverse);
     return { x: point.x / fontSize, y: point.y / fontSize };
@@ -65,8 +66,8 @@
   function newFlight(letter, rest) {
     letter.waitingForPickup = false;
     letter.restUntil = elapsed + rest;
-    letter.reach = random(.13, .36);
-    letter.speed = random(.21, .52);
+    letter.reach = random(.44, 1.05);
+    letter.speed = random(.27, .78);
     letter.horizontalPace = random(.72, 1.28);
     letter.angleOffset = random(-.61, .61);
     if (letter.room) aim(letter);
@@ -96,11 +97,16 @@
     const art = artwork.getBoundingClientRect();
     const kicker = kickerText.getBoundingClientRect();
     const ceiling = cover.getBoundingClientRect().top + 4;
-    const stacked = art.top >= box.bottom;
-    const floor = (stacked ? art.top : intro.getBoundingClientRect().top) - 5;
+    const floor = intro.getBoundingClientRect().top - 4;
     stage = {matrix, inverse, kicker, ceiling, floor};
-    const right = stacked ? document.documentElement.clientWidth - 6 : art.left - 8;
+    const railEdge = rail.getBoundingClientRect().right;
+    const left = art.right <= box.left ? art.right - .18 * fontSize :
+      (railEdge < box.left ? railEdge + 2 : 4);
+    const right = art.left >= box.right ? art.left : document.documentElement.clientWidth - 6;
 
+    // Give each row a shared horizontal budget. When an edge glyph has little
+    // room, its neighbor should not drift past it into the artwork or imprint.
+    const roomByWord = new Map(words.map(word => [word, {left: Infinity, right: Infinity}]));
     const homes = letters.map(letter => {
       const rect = letter.node.getBoundingClientRect();
       const center = localPoint(rect.x + rect.width / 2, rect.y + rect.height / 2, inverse);
@@ -109,6 +115,9 @@
       const {x, y} = new DOMPoint(letter.baseX * fontSize, letter.baseY * fontSize).matrixTransform(matrix);
       const halfWidth = (Math.abs(matrix.a) * letter.node.offsetWidth + Math.abs(matrix.c) * letter.node.offsetHeight) / 2;
       const halfHeight = (Math.abs(matrix.b) * letter.node.offsetWidth + Math.abs(matrix.d) * letter.node.offsetHeight) / 2;
+      const room = roomByWord.get(letter.word);
+      room.left = Math.min(room.left, Math.max(0, x - halfWidth - left));
+      room.right = Math.min(room.right, Math.max(0, right - x - halfWidth));
       return {x, y, halfWidth, halfHeight};
     });
     const minX = Math.min(...letters.map(letter => letter.baseX));
@@ -121,16 +130,9 @@
     letters.forEach((letter, index) => {
       const rx = (2 * letter.baseX - maxX - minX) / (maxX - minX || 1);
       const ry = (2 * letter.baseY - maxY - minY) / (maxY - minY || 1);
-      // Keep the inner counters clear. Outer letters may drift farther into the margins.
-      const home = homes[index];
-      const first = letter.node === letter.word.firstElementChild;
-      const last = letter.node === letter.word.lastElementChild;
-      const margin = last && letter.word.classList.contains('art-word') ? .05 : .17;
-      const roomLeft = Math.max(0, home.x - home.halfWidth - 6);
-      const roomRight = Math.max(0, right - home.x - home.halfWidth);
-      letter.room = {...home,
-        left: Math.min(roomLeft, fontSize * (first ? .17 : .024)),
-        right: Math.min(roomRight, fontSize * (last ? margin : .024)),
+      const row = roomByWord.get(letter.word);
+      const share = .25 + .75 * Math.abs(rx);
+      letter.room = {...homes[index], left: row.left * share, right: row.right * share,
         radialAngle: Math.atan2(.77 * ry, rx)};
       aim(letter);
     });
@@ -338,8 +340,7 @@
     visible = entry.isIntersecting;
     refresh();
   }).observe(title);
-  const layout = new ResizeObserver(measure);
-  for (const element of [title, cover, artwork]) layout.observe(element);
+  new ResizeObserver(measure).observe(title);
   document.fonts.ready.then(measure);
   reduceMotion.addEventListener('change', refresh);
   document.addEventListener('visibilitychange', refresh);
