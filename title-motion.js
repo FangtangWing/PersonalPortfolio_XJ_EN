@@ -66,8 +66,8 @@
   function newFlight(letter, rest) {
     letter.waitingForPickup = false;
     letter.restUntil = elapsed + rest;
-    letter.reach = random(.44, 1.05);
-    letter.speed = random(.27, .78);
+    letter.reach = random(.11, .30);
+    letter.speed = random(.24, .56);
     letter.horizontalPace = random(.72, 1.28);
     letter.angleOffset = random(-.61, .61);
     if (letter.room) aim(letter);
@@ -86,11 +86,14 @@
     const top = crossesKicker ? kicker.bottom + 3 : ceiling;
     const endY = y + clamp(screenY, Math.min(0, top + halfHeight - y), Math.max(0, floor - halfHeight - y));
     const end = localPoint(endX, endY, inverse);
-    letter.targetX = end.x - letter.baseX;
-    letter.targetY = end.y - letter.baseY;
+    // Leave room for the next glyph while the two lines drift apart.
+    letter.targetX = clamp(end.x - letter.baseX, -.024, .024);
+    letter.targetY = clamp(end.y - letter.baseY, -.12, .12);
   }
   function measure() {
+    // Both typefaces move in the same coordinate system, even at different sizes.
     fontSize = parseFloat(getComputedStyle(title).fontSize);
+    for (const letter of letters) paint(letter);
     const matrix = plane.getScreenCTM();
     const inverse = matrix.inverse();
     const box = title.getBoundingClientRect();
@@ -139,8 +142,8 @@
     if (drag) moveDrag();
   }
   function paint(letter) {
-    const tilt = clamp(letter.x * 22 + letter.y * 13, -6, 6);
-    letter.node.style.transform = `translate(${letter.x}em, ${letter.y}em) rotate(${tilt}deg)`;
+    const tilt = clamp(letter.x * 20 + letter.y * 14, -5, 5);
+    letter.node.style.transform = `translate(${letter.x * fontSize}px, ${letter.y * fontSize}px) rotate(${tilt}deg)`;
   }
   function clearRepair(hideCursor = true) {
     repair?.letter.node.classList.remove('is-holding');
