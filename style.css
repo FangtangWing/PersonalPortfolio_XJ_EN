@@ -1206,8 +1206,10 @@ html:has(.image-preview[open]) { overflow: hidden; }
   color: var(--ink);
 }
 .port-plate figcaption b { color: var(--accent); margin-right: .55em; }
-@media (min-width: 900px) {
-  .port-inset { width: 77%; margin-inline-start: auto; }
+.port-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.5rem, 1vw, 1rem);
 }
 
 .panel-port .project-heading::before {

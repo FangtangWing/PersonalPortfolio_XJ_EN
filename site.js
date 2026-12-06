@@ -119,7 +119,7 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
     imagePreview.classList.toggle('preview-renderer', photo.classList.contains('render-photo'));
     image.alt = photo.querySelector('img').alt;
     image.src = reducedMotion.matches && photo.dataset.still ? photo.dataset.still : photo.href;
-    const title = photo.dataset.caption || '';
+    const title = opener.closest('#port-breakdown') ? '' : photo.dataset.caption || '';
     if (caption) {
       caption.textContent = title;
       caption.hidden = !title;
@@ -127,8 +127,8 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
     status.textContent = [`Image ${photoIndex + 1} of ${galleryPhotos.length}`, title].filter(Boolean).join('. ');
   }
 
-  for (const gallery of document.querySelectorAll('.project-gallery')) {
-    const photos = Array.from(gallery.querySelectorAll('a.photo-card[href]'));
+  for (const gallery of document.querySelectorAll('.project-gallery, [data-preview-group]')) {
+    const photos = Array.from(gallery.querySelectorAll('a.photo-card[href], :scope > a[href]'));
     const visibleCount = 3;
     const openers = photos.slice(0, visibleCount);
     const extraCount = photos.length - visibleCount;
@@ -163,6 +163,7 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
     }
 
     openers.forEach(bindOpener);
+    if (gallery.hasAttribute('data-preview-group')) continue;
     const panel = gallery.closest('.project-panel');
     for (const link of panel.querySelectorAll('a[data-gallery-id]')) {
       const index = photos.findIndex(photo => photo.dataset.photoId === link.dataset.galleryId);

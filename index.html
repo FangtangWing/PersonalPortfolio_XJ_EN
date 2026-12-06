@@ -7,8 +7,8 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=project-studies-2">
-  <script src="./site.js?v=project-studies-2" defer></script>
+  <link rel="stylesheet" href="./style.css?v=harbor-workflow-3">
+  <script src="./site.js?v=harbor-workflow-3" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
   <script src="./sphere-motion.js?v=rotating-sphere" defer></script>
@@ -204,7 +204,7 @@
             <a class="photo-card" data-photo-id="C6" data-caption="C6 / Harbor asset lineup. Two cargo containers, an antenna, a fan and five floor modules arranged on a plain studio floor." href="./media/port-c6.webp" aria-label="Open C6, Harbor asset lineup"><img src="./media/port-c6.webp" width="1728" height="864" loading="lazy" decoding="async" alt="Two cargo containers, an antenna, a fan and five floor modules arranged on a plain studio floor."></a>
             <a class="photo-card" data-photo-id="C7" data-caption="C7 / Building the surface. Procedural concrete graph and surface previews in Substance 3D Designer." href="./media/port-c7.png" aria-label="Open C7, Building the surface"><img src="./media/port-c7.webp" width="1920" height="1023" loading="lazy" decoding="async" alt="Procedural concrete graph and surface previews in Substance 3D Designer."></a>
             <a class="photo-card" data-photo-id="C8" data-caption="C8 / Concrete material layer. Concrete preview sphere and its Unreal material layer graph." href="./media/port-c8.png" aria-label="Open C8, Concrete material layer"><img src="./media/port-c8.webp" width="1920" height="1026" loading="lazy" decoding="async" alt="Concrete preview sphere and its Unreal material layer graph."></a>
-            <a class="photo-card" data-photo-id="CG1" data-caption="CG1 / RGB to material maps. ComfyUI processing an RGB reference and displaying the resulting surface maps." data-still="./media/port-cg1-still.webp" href="./media/port-cg1.gif" aria-label="Open CG1, RGB to material maps"><img src="./media/port-cg1-still.webp" width="698" height="484" loading="lazy" decoding="async" alt="ComfyUI processing an RGB reference and displaying the resulting surface maps."></a>
+            <a class="photo-card" data-photo-id="CG1" data-caption="CG1 / RGB to material maps. The input texture alongside its base color, normal, roughness and height maps." href="./media/port-cg1-still.webp" aria-label="Open CG1, RGB to material maps"><img src="./media/port-cg1-still.webp" width="698" height="484" loading="lazy" decoding="async" alt="The noodle texture and its base color, normal, roughness and height maps."></a>
             <a class="photo-card" data-photo-id="CV1" data-caption="CV1 / Vertex-painted marking. Painting a yellow marking onto the concrete floor in Unreal Engine." data-still="./media/port-cv1-still.webp" href="./media/port-cv1.gif" aria-label="Open CV1, Vertex-painted marking"><img src="./media/port-cv1-still.webp" width="908" height="624" loading="lazy" decoding="async" alt="Painting a yellow marking onto the concrete floor in Unreal Engine."></a>
           </div>
         </div>
@@ -230,36 +230,58 @@
               <h4 id="port-breakdown-heading" tabindex="-1">Project details</h4>
               <a class="port-back" href="?project=port#port-reading"><span aria-hidden="true">&larr;</span> Back to overview</a>
             </header>
+            <figure class="port-plate">
+              <video controls playsinline preload="none" width="1920" height="1080" poster="./media/cyberpunk-harbor-poster.webp" aria-label="Cyberpunk Port environment and production breakdown in English">
+                <source src="./media/cyberpunk-harbor-en.mp4" type="video/mp4">
+                <a href="./media/cyberpunk-harbor-en.mp4">Download the Cyberpunk Port video</a>
+              </video>
+            </figure>
             <nav class="port-contents" aria-label="Project details sections"><a href="#port-assets">Assets</a><a href="#port-materials">Procedural materials</a></nav>
             <section class="port-chapter" id="port-assets">
               <h5>Assets</h5>
               <h6>Hand-built harbor kit</h6>
               <p>I modeled the harbor kit in Maya and textured the assets in Substance 3D Painter. The lineup brings the shipping containers, antenna, fan and floor pieces out of the night scene so their silhouettes and surface details can be seen together.</p>
-              <figure class="port-plate"><a data-gallery-id="C6" href="./media/port-c6.webp" aria-label="Enlarge the harbor asset lineup"><img src="./media/port-c6.webp" width="1728" height="864" loading="lazy" decoding="async" alt="Two cargo containers, an antenna, a fan and five floor modules arranged on a plain studio floor."></a><figcaption><b>C6</b> Red and blue cargo containers share the rear row with the antenna and fan. Five floor modules sit in front.</figcaption></figure>
+              <figure class="port-plate"><a data-gallery-id="C6" href="./media/port-c6.webp" aria-label="Enlarge the harbor asset lineup"><img src="./media/port-c6.webp" width="1728" height="864" loading="lazy" decoding="async" alt="Two cargo containers, an antenna, a fan and five floor modules arranged on a plain studio floor."></a></figure>
               <h6>AI-assisted texturing</h6>
               <p>For selected materials, I used an RGB image as the starting point. In ComfyUI, Ubisoft La Forge&rsquo;s CHORD model helped me derive surface maps. I used the maps in Unreal to shade the asset under the harbor lighting.</p>
-              <figure class="port-plate"><a data-gallery-id="CG1" href="./media/port-cg1.gif" aria-label="Enlarge the ComfyUI material workflow"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="./media/port-cg1.gif"><img src="./media/port-cg1-still.webp" width="698" height="484" loading="lazy" alt="ComfyUI processing an RGB reference and displaying the resulting surface maps."></picture></a><figcaption><b>CG1</b> The noodle texture enters the ComfyUI graph as an RGB image. The outputs include a normal map and grayscale surface maps.</figcaption></figure>
-              <figure class="port-plate port-inset"><img src="./media/12-chord-bowl.webp" width="1228" height="649" loading="lazy" decoding="async" alt="Two red bowls of noodles on a metal counter in the harbor scene."><figcaption><b>12</b> The noodle bowls in the Unreal scene.</figcaption></figure>
+              <figure class="port-plate port-pair" data-preview-group>
+                <a href="./media/port-cg1.gif?v=workflow" data-still="./media/port-cg1-workflow.webp" aria-label="Enlarge the ComfyUI workflow">
+                  <picture>
+                    <source media="(prefers-reduced-motion: no-preference)" srcset="./media/port-cg1.gif?v=workflow">
+                    <img src="./media/port-cg1-workflow.webp" width="2560" height="1366" loading="lazy" decoding="async" alt="ComfyUI nodes generating material maps from a noodle texture with CHORD.">
+                  </picture>
+                </a>
+                <a href="./media/12-chord-bowl.webp" aria-label="Enlarge the noodle bowls in Unreal">
+                  <img src="./media/12-chord-bowl.webp" width="1228" height="649" loading="lazy" decoding="async" alt="Two red bowls of noodles on a metal counter in the harbor scene.">
+                </a>
+              </figure>
               <h6>Procedural cables</h6>
               <p>I lay out each cable run with a spline. The tool samples that path to build the cable geometry. Cable count controls the bundle, cable radius sets the thickness, and radial segments determine how round each cross-section looks.</p>
-              <figure class="port-plate"><video controls playsinline preload="none" width="1440" height="810" poster="./media/11-port-procedural-cables.webp" aria-label="Procedural cable demonstration in Cyberpunk Port"><source src="./media/port-procedural-cables.mp4" type="video/mp4"><a href="./media/port-procedural-cables.mp4">Download video</a></video><figcaption><b>11</b> The cable tool in the harbor, from the original project reel.</figcaption></figure>
+              <figure class="port-plate"><video controls playsinline preload="none" width="1440" height="810" poster="./media/11-port-procedural-cables.webp" aria-label="Procedural cable demonstration in Cyberpunk Port"><source src="./media/port-procedural-cables.mp4" type="video/mp4"><a href="./media/port-procedural-cables.mp4">Download video</a></video></figure>
             </section>
             <section class="port-chapter" id="port-materials">
               <h5>Procedural materials</h5>
               <h6>One surface, three conditions</h6>
               <p>The turntable isolates three concrete layers from the harbor&rsquo;s rain blend. All three rotate together under the same lighting, making the differences in surface wear and cracking easier to see.</p>
-              <figure class="port-plate"><a data-gallery-id="C5" href="./media/port-c5.gif" aria-label="Enlarge the three concrete turntables"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="./media/port-c5.gif"><img src="./media/port-c5-still.webp" width="1920" height="640" loading="lazy" alt="Base concrete and two damage variations rotating together under the same upper studio lights."></picture></a><figcaption><b>C5</b> The spheres show base concrete, Damage 001 and Damage 002 from left to right. One full turn in five seconds.</figcaption></figure>
+              <figure class="port-plate"><a data-gallery-id="C5" href="./media/port-c5.gif" aria-label="Enlarge the three concrete turntables"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="./media/port-c5.gif"><img src="./media/port-c5-still.webp" width="1920" height="640" loading="lazy" alt="Base concrete and two damage variations rotating together under the same upper studio lights."></picture></a></figure>
               <h6>From Designer to Unreal</h6>
               <p>I built the concrete in Substance 3D Designer. In Unreal, UV offsets and TextureVariation break up repeating patches. Base Color, Normal and ORM use the same sample coordinates so their surface details stay aligned.</p>
-              <figure class="port-plate"><a data-gallery-id="C7" href="./media/port-c7.png" aria-label="Enlarge the Designer graph"><img src="./media/port-c7.webp" width="1920" height="1023" loading="lazy" decoding="async" alt="Procedural concrete graph and surface previews in Substance 3D Designer."></a><figcaption><b>C7</b> The Designer graph alongside its concrete surface previews.</figcaption></figure>
-              <figure class="port-plate"><a data-gallery-id="C8" href="./media/port-c8.png" aria-label="Enlarge the Unreal material layer graph"><img src="./media/port-c8.webp" width="1920" height="1026" loading="lazy" decoding="async" alt="Concrete preview sphere and its Unreal material layer graph."></a><figcaption><b>C8</b> The material-layer graph and its shaded result in Unreal. Open the image to inspect the nodes.</figcaption></figure>
+              <figure class="port-plate"><a data-gallery-id="C7" href="./media/port-c7.png" aria-label="Enlarge the Designer graph"><img src="./media/port-c7.webp" width="1920" height="1023" loading="lazy" decoding="async" alt="Procedural concrete graph and surface previews in Substance 3D Designer."></a></figure>
+              <figure class="port-plate"><a data-gallery-id="C8" href="./media/port-c8.png" aria-label="Enlarge the Unreal material layer graph"><img src="./media/port-c8.webp" width="1920" height="1026" loading="lazy" decoding="async" alt="Concrete preview sphere and its Unreal material layer graph."></a></figure>
               <h6 id="port-c8-study">Changing the UV scale</h6>
               <p>I kept the camera and lighting fixed and changed U and V tiling together on the same damaged concrete layer. At 0.5 the wear pattern is broad. At 2 it repeats more often across the same sphere.</p>
-              <figure class="port-plate"><picture><source media="(prefers-reduced-motion: no-preference)" width="512" height="546" srcset="./media/port-c8-variation.gif"><img src="./media/port-c8-variation.webp" width="1552" height="550" loading="lazy" alt="The same damaged concrete surface rendered at three UV tiling settings."></picture><figcaption><b>C8-02</b> U and V tiling at 0.5, 1 and 2. <a href="./media/port-c8-variation.webp">Compare all three settings</a></figcaption></figure>
+              <figure class="port-plate" data-preview-group>
+                <a href="./media/port-c8-variation.webp" aria-label="Compare all three UV tiling settings"><picture><source media="(prefers-reduced-motion: no-preference)" width="512" height="546" srcset="./media/port-c8-variation.gif"><img src="./media/port-c8-variation.webp" width="1552" height="550" loading="lazy" alt="The same damaged concrete surface rendered at three UV tiling settings."></picture></a>
+              </figure>
               <h6>From the graph to the floor</h6>
-              <p>These views pair the Designer graph and Unreal vertex-paint pass with the three dry surface variants. The floor capture shows where an artist can place a marking directly on the mesh.</p>
-              <figure class="port-plate"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="./media/port-node-variation.gif"><img src="./media/09-port-node-variation.webp" width="960" height="540" loading="lazy" alt="Designer nodes and Unreal vertex painting alongside three rotating concrete surfaces."></picture><figcaption><b>09</b> The Designer graph, vertex painting in Unreal and three dry surface variants. <a href="./media/port-node-variation.gif">Open GIF</a></figcaption></figure>
-              <figure class="port-plate"><video controls playsinline preload="none" width="908" height="624" poster="./media/port-cv1-still.webp" aria-label="Painting the concrete floor marking in Unreal"><source src="./media/port-cv1.mp4" type="video/mp4"><a href="./media/port-cv1.mp4">Download video</a></video><figcaption><b>CV1</b> A yellow marking is painted onto the floor with the Unreal mesh-paint tool.</figcaption></figure>
+              <p>I used vertex painting in Unreal to place a yellow marking directly on the concrete floor.</p>
+              <figure class="port-plate">
+                <video controls playsinline loop muted preload="none" width="960" height="1080" poster="./media/09-port-node-variation.webp?v=cropped" aria-label="Substance 3D Designer graph and vertex painting in Unreal">
+                  <source src="./media/port-node-variation.mp4" type="video/mp4">
+                  <a href="./media/port-node-variation.mp4">Download the material workflow video</a>
+                </video>
+              </figure>
+              <figure class="port-plate"><video controls playsinline preload="none" width="908" height="624" poster="./media/port-cv1-still.webp" aria-label="Painting the concrete floor marking in Unreal"><source src="./media/port-cv1.mp4" type="video/mp4"><a href="./media/port-cv1.mp4">Download video</a></video></figure>
             </section>
           </section>
         </div>
