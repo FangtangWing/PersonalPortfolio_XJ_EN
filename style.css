@@ -1128,6 +1128,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
 #elysium-ai .port-pair { grid-template-columns: 1fr 2fr; }
 #elysium-breakdown h5,
 #beach-breakdown h5 { text-wrap: balance; }
+#beach-materials .crystal-demo { width: 50%; }
 #beach-breakdown .port-chapter > :last-child { margin-bottom: 0; }
 .port-chapter + .port-chapter { border-top: 2px solid var(--accent); }
 .port-chapter h5 {
