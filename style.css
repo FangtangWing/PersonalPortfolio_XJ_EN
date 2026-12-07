@@ -1563,6 +1563,8 @@ html:has(.image-preview[open]) { overflow: hidden; }
 .panel-horror { --case-paper: #2b212d; }
 .case-panel .port-reading { scroll-margin-top: 5rem; }
 .case-panel .photo-card img { object-position: center; }
+/* Keep all four materials in the landscape preview. */
+.panel-beach [data-photo-id="B3"] { aspect-ratio: 2559 / 1369; }
 @media (min-width: 701px) {
   .project-panel.case-panel { grid-template-areas: "art heading" "art detail"; grid-template-rows: auto 1fr; align-content: start; }
   .case-panel .project-heading { align-self: start; }
