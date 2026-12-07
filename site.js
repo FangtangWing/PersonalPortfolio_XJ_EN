@@ -22,7 +22,7 @@ function selectProject(tabs, tab, updateAddress = true) {
     const anchor = document.getElementById(url.hash.slice(1));
     const section = tab.closest('.work');
     const linkedPanel = anchor?.closest('.project-panel');
-    if (anchor?.closest('.work') && !section.contains(anchor)) url.hash = section.id;
+    if (section.id === 'practice' || (anchor?.closest('.work') && !section.contains(anchor))) url.hash = section.id;
     else if (linkedPanel && linkedPanel.id !== tab.getAttribute('aria-controls')) url.hash = '';
     history.replaceState(null, '', url);
   }

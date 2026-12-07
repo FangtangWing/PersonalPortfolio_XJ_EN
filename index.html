@@ -7,8 +7,8 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=crystal-pair-2">
-  <script src="./site.js?v=work-sections-1" defer></script>
+  <link rel="stylesheet" href="./style.css?v=practice-index-1">
+  <script src="./site.js?v=practice-index-1" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
   <script src="./sphere-motion.js?v=rotating-sphere" defer></script>
@@ -464,9 +464,96 @@
     <section id="practice" class="work" aria-labelledby="practice-title">
       <div class="section-heading">
         <span class="section-number">03</span>
-        <h2 id="practice-title">Daily <span>practice</span></h2>
+        <h2 id="practice-title">Personal <span>practice</span></h2>
       </div>
-      <p class="practice-status">Coming soon</p>
+      <div class="entries practice-entries" role="tablist" aria-labelledby="practice-title" aria-orientation="vertical">
+        <button type="button" role="tab" class="practice-tab" id="tab-shaders" aria-controls="project-shaders" aria-selected="true" tabindex="0" title="Shader Development">
+          <span class="practice-number" aria-hidden="true">01</span>
+          <span class="practice-tab-name">Shader Development</span>
+        </button>
+        <button type="button" role="tab" class="practice-tab" id="tab-procedural" aria-controls="project-procedural" aria-selected="false" tabindex="-1" title="Procedural Studies">
+          <span class="practice-number" aria-hidden="true">02</span>
+          <span class="practice-tab-name">Procedural Studies</span>
+        </button>
+        <button type="button" role="tab" class="practice-tab" id="tab-materials" aria-controls="project-materials" aria-selected="false" tabindex="-1" title="Substance 3D Designer Materials">
+          <span class="practice-number" aria-hidden="true">03</span>
+          <span class="practice-tab-name">Substance 3D Designer Materials</span>
+        </button>
+        <button type="button" role="tab" class="practice-tab" id="tab-modeling" aria-controls="project-modeling" aria-selected="false" tabindex="-1" title="Hard-Surface Modeling &amp; Level Design">
+          <span class="practice-number" aria-hidden="true">04</span>
+          <span class="practice-tab-name">Hard-Surface Modeling &amp; Level Design</span>
+        </button>
+      </div>
+      <div class="practice-display">
+        <div role="tabpanel" class="practice-panel" id="project-shaders" aria-labelledby="tab-shaders" tabindex="0" data-preview-group>
+          <p class="practice-category" aria-hidden="true">Shader Development</p>
+          <a class="practice-study" href="./media/practice-lighting.webp" aria-labelledby="study-lighting-title" data-caption="Diffuse and specular lighting">
+            <span class="study-frame study-lighting"><img src="./media/practice-lighting.webp" width="1670" height="1105" loading="lazy" decoding="async" alt="Two red fire hydrants under the same light on a checkerboard floor in Unreal Engine."></span>
+            <div class="study-copy">
+              <h3 id="study-lighting-title">Diffuse and specular lighting</h3>
+              <p>I compared Unreal’s default shading on the left with a custom shader on the right that pairs Lambert diffuse lighting with Blinn–Phong highlights.</p>
+            </div>
+          </a>
+          <a class="practice-study" href="./media/practice-toon.webp" aria-labelledby="study-toon-title" data-caption="Toon shading">
+            <span class="study-frame study-toon"><img src="./media/practice-toon.webp" width="1676" height="1113" loading="lazy" decoding="async" alt="Three red hydrants in a dark Unreal Engine test scene, with progressively less detail visible in shadow."></span>
+            <div class="study-copy">
+              <h3 id="study-toon-title">Toon shading</h3>
+              <p>I tested toon shading by reducing Half-Lambert lighting to a few tones. In the darkest version, the bolts and chain nearly disappear into the silhouette.</p>
+            </div>
+          </a>
+        </div>
+        <div role="tabpanel" class="practice-panel" id="project-procedural" aria-labelledby="tab-procedural" tabindex="0" data-preview-group hidden>
+          <p class="practice-category" aria-hidden="true">Procedural Studies</p>
+          <a class="practice-study" href="./media/practice-stairs.webp" aria-labelledby="study-stairs-title" data-caption="Stair generator">
+            <span class="study-frame study-stairs"><img src="./media/practice-stairs.webp" width="2559" height="1363" loading="lazy" decoding="async" alt="Blue and red stair variants with different landings and railings in the Unreal Editor."></span>
+            <div class="study-copy">
+              <h3 id="study-stairs-title">Stair generator</h3>
+              <p>I brought a Houdini stair generator into Unreal Engine to compare different combinations of steps, landings and railings.</p>
+            </div>
+          </a>
+          <a class="practice-study" href="./media/practice-terrain.webp" aria-labelledby="study-terrain-title" data-caption="Forested terrain">
+            <span class="study-frame study-terrain"><img src="./media/practice-terrain.webp" width="2559" height="1354" loading="lazy" decoding="async" alt="A Houdini viewport showing a branching blue river, wooded slopes and low clouds beside the node network."></span>
+            <div class="study-copy">
+              <h3 id="study-terrain-title">Forested terrain</h3>
+              <p>In this Houdini landscape, gaps in the low clouds reveal how the river branches between the trees.</p>
+            </div>
+          </a>
+        </div>
+        <div role="tabpanel" class="practice-panel" id="project-materials" aria-labelledby="tab-materials" tabindex="0" data-preview-group hidden>
+          <p class="practice-category" aria-hidden="true">Substance 3D Designer Materials</p>
+          <a class="practice-study" href="./media/practice-wood.webp" aria-labelledby="study-wood-title" data-caption="Wood planks">
+            <span class="study-frame study-wood"><img src="./media/practice-wood.webp" width="2559" height="1355" loading="lazy" decoding="async" alt="A Substance 3D Designer graph above a wood plank preview and its ambient occlusion map."></span>
+            <div class="study-copy">
+              <h3 id="study-wood-title">Wood planks</h3>
+              <p>Long grain lines bend around the knots in the wood. Dark seams separate the individual planks.</p>
+            </div>
+          </a>
+          <a class="practice-study" href="./media/practice-crystal.webp" aria-labelledby="study-crystal-title" data-caption="Fractured crystal">
+            <span class="study-frame study-crystal"><img src="./media/practice-crystal.webp" width="2559" height="1316" loading="lazy" decoding="async" alt="A square blue crystal surface with angular fractures in the Substance 3D Designer viewport."></span>
+            <div class="study-copy">
+              <h3 id="study-crystal-title">Fractured crystal</h3>
+              <p>For Procedural Beach, I layered fine cracks over wider fractures to break the blue crystal into facets.</p>
+            </div>
+          </a>
+        </div>
+        <div role="tabpanel" class="practice-panel" id="project-modeling" aria-labelledby="tab-modeling" tabindex="0" data-preview-group hidden>
+          <p class="practice-category" aria-hidden="true">Hard-Surface Modeling &amp; Level Design</p>
+          <a class="practice-study" href="./media/practice-dishes.webp" aria-labelledby="study-dishes-title" data-caption="Satellite dishes">
+            <span class="study-frame study-dishes"><img src="./media/practice-dishes.webp" width="2559" height="1356" loading="lazy" decoding="async" alt="Two wireframe satellite dishes on circular mounts next to a human figure in Maya."></span>
+            <div class="study-copy">
+              <h3 id="study-dishes-title">Satellite dishes</h3>
+              <p>A human figure sets the scale for the two dishes in Maya. The wireframe shows how the supports connect each dish to its circular stand.</p>
+            </div>
+          </a>
+          <a class="practice-study" href="./media/practice-valley.webp" aria-labelledby="study-valley-title" data-caption="Valley blockout">
+            <span class="study-frame study-valley"><img src="./media/practice-valley.webp" width="2551" height="1353" loading="lazy" decoding="async" alt="An overhead Unreal Engine blockout with a red gate, a stairway between cliffs and a bright blue river."></span>
+            <div class="study-copy">
+              <h3 id="study-valley-title">Valley blockout</h3>
+              <p>I blocked out a route through the valley in Unreal Engine. Stairs lead from the red gate through a narrow pass to the building above.</p>
+            </div>
+          </a>
+        </div>
+      </div>
     </section>
   </main>
   <footer id="contact" class="footer" aria-labelledby="contact-title">
