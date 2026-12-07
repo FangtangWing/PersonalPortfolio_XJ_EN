@@ -1133,27 +1133,16 @@ html:has(.image-preview[open]) { overflow: hidden; }
 #beach-breakdown h5 { text-wrap: balance; }
 .crystal-steps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Both recordings are 320:171. Give the square node graph the same height. */
+  grid-template-columns: repeat(2, minmax(0, 320fr)) minmax(0, 171fr);
   gap: clamp(.35rem, .85vw, .85rem);
   scroll-margin-top: 5rem;
 }
-.crystal-steps > a {
+.crystal-steps > a:last-child {
+  display: grid;
+  align-items: center;
   aspect-ratio: 1;
-  overflow: hidden;
   background: #252525;
-}
-.crystal-steps picture, .port-plate.crystal-steps img { height: 100%; }
-.crystal-steps img { object-fit: contain; }
-/* Frame the Houdini viewport in the two thumbnails. The preview opens the full recording. */
-.crystal-steps picture img {
-  object-fit: cover;
-  object-position: 18.5% center;
-  transform: scale(1.34);
-  transform-origin: 50% 62%;
-}
-.crystal-steps > a:first-child img {
-  transform: scale(1.78);
-  transform-origin: 50% 37%;
 }
 #beach-materials .crystal-demo {
   /* Match the heights of the 512 x 546 GIF and the 1479 x 1172 graph. */
