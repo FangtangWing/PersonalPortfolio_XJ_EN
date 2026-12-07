@@ -7,7 +7,7 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=crystal-focus-1">
+  <link rel="stylesheet" href="./style.css?v=crystal-pair-1">
   <script src="./site.js?v=work-sections-1" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
@@ -227,16 +227,19 @@
               <h5>Materials</h5>
               <h6>Crystal material</h6>
               <p>I made the crack patterns in Substance 3D Designer. In Unreal Engine, I used Bump Offset to shift the cracks as the viewing angle changes. That makes them appear to sit beneath the surface. Subsurface scattering softens the light inside the crystal.</p>
-              <figure class="port-plate" data-preview-group>
-                <a href="./media/beach-crystal-shader.webp" aria-label="Enlarge the crystal material graph"><img src="./media/beach-crystal-shader.webp" width="2559" height="1365" loading="lazy" decoding="async" alt="A blue crystal sphere beside its material graph in Unreal Engine."></a>
-              </figure>
-              <figure class="port-plate crystal-demo" data-preview-group>
+              <figure class="port-plate port-pair crystal-demo" data-preview-group>
                 <a href="./media/beach-crystal.gif?v=efe9096298" data-still="./media/beach-crystal-poster.webp?v=6809281171" aria-label="Enlarge the crystal material demonstration">
                   <picture>
                     <source media="(prefers-reduced-motion: no-preference)" srcset="./media/beach-crystal.gif?v=efe9096298" width="512" height="546">
                     <img src="./media/beach-crystal-poster.webp?v=6809281171" width="512" height="546" loading="lazy" decoding="async" alt="A blue crystal sphere rotating in Unreal Engine.">
                   </picture>
                 </a>
+                <a href="./media/B8.webp" aria-label="Enlarge the crystal texture graph in Substance 3D Designer">
+                  <img src="./media/B8.webp" width="1479" height="1172" loading="lazy" decoding="async" alt="The crystal graph in Substance 3D Designer above a preview of its packed RGBA texture.">
+                </a>
+              </figure>
+              <figure class="port-plate" data-preview-group>
+                <a href="./media/beach-crystal-shader.webp" aria-label="Enlarge the crystal material graph"><img src="./media/beach-crystal-shader.webp" width="2559" height="1365" loading="lazy" decoding="async" alt="A blue crystal sphere beside its material graph in Unreal Engine."></a>
               </figure>
               <h6>Other procedural materials</h6>
               <p>I built the sand and tar in Substance 3D Designer. Both sand colors share a normal map, so the same fine ridges catch the light on each surface. The tar has its own tiling controls in Unreal, which let me adjust the scale of the oily streaks independently.</p>
