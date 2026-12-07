@@ -7,7 +7,7 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=valley-beach-team-1">
+  <link rel="stylesheet" href="./style.css?v=crystal-steps-1">
   <script src="./site.js?v=practice-index-1" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
@@ -218,23 +218,23 @@
             <section class="port-chapter" id="beach-generator">
               <h5>Houdini crystal generator</h5>
               <p>I built a Houdini Digital Asset that grows crystal clusters along a spline. I can reshape the path, change the spacing between clusters and vary the number of crystals in each one.</p>
-              <figure class="port-plate">
-                <video controls muted playsinline loop preload="none" width="2560" height="1368" poster="./media/BV3.webp" aria-label="Adjusting the shape of a single crystal in Houdini">
-                  <source src="./media/BV3.mp4" type="video/mp4">
-                  <a href="./media/BV3.mp4">Download video</a>
-                </video>
-              </figure>
-              <figure class="port-plate">
-                <video controls muted playsinline loop preload="none" width="2560" height="1368" poster="./media/BV4.webp" aria-label="Varying the height and spread of a crystal cluster in Houdini">
-                  <source src="./media/BV4.mp4" type="video/mp4">
-                  <a href="./media/BV4.mp4">Download video</a>
-                </video>
-              </figure>
               <figure class="port-plate" data-preview-group>
                 <a href="./media/beach-generator.webp" aria-label="Enlarge the Houdini generator controls"><img src="./media/beach-generator.webp" width="2559" height="1368" loading="lazy" decoding="async" alt="Crystal clusters spaced along a spline beside the generator controls in Houdini."></a>
               </figure>
               <p>In VEX, I divided each cluster into four zones. Tall crystals stand upright at the center, while shorter ones lean outward at the edges. I cast a ray down from each crystal to find the rock surface, then sank its base slightly into the mesh.</p>
-              <figure class="port-plate" data-preview-group>
+              <figure class="port-plate crystal-steps" id="beach-crystal-steps" data-preview-group>
+                <a href="./media/BV3.gif" data-still="./media/BV3.webp" aria-label="Enlarge the single crystal demonstration">
+                  <picture>
+                    <source media="(prefers-reduced-motion: no-preference)" srcset="./media/BV3.gif" width="1280" height="684">
+                    <img src="./media/BV3.webp" width="1600" height="855" loading="lazy" decoding="async" alt="Adjusting the shape of a single crystal in Houdini.">
+                  </picture>
+                </a>
+                <a href="./media/BV4.gif" data-still="./media/BV4.webp" aria-label="Enlarge the crystal cluster demonstration">
+                  <picture>
+                    <source media="(prefers-reduced-motion: no-preference)" srcset="./media/BV4.gif" width="1280" height="684">
+                    <img src="./media/BV4.webp" width="1600" height="855" loading="lazy" decoding="async" alt="Varying the height and spread of a crystal cluster in Houdini.">
+                  </picture>
+                </a>
                 <a href="./media/beach-generator-nodes.webp" aria-label="Enlarge the Houdini node network"><img src="./media/beach-generator-nodes.webp" width="1015" height="841" loading="lazy" decoding="async" alt="The Houdini node network for building a crystal cluster and distributing clusters along the input spline."></a>
               </figure>
             </section>
