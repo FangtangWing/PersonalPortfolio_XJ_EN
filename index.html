@@ -7,7 +7,7 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=practice-index-1">
+  <link rel="stylesheet" href="./style.css?v=valley-beach-team-1">
   <script src="./site.js?v=practice-index-1" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
@@ -74,9 +74,12 @@
             <span class="entry-role"><span>Environment Artist</span></span>
           </span>
         </button>
-        <button type="button" role="tab" class="entry" id="tab-valley" aria-selected="false" disabled>
-          <span class="entry-image reserved" aria-hidden="true"></span>
-          <span class="entry-label"><span class="entry-title">PCGS Valley</span></span>
+        <button type="button" role="tab" class="entry" id="tab-valley" aria-controls="project-valley" aria-selected="false" tabindex="-1">
+          <span class="entry-image"><img src="./media/V1.webp" width="2559" height="1367" loading="lazy" decoding="async" alt=""></span>
+          <span class="entry-label">
+            <span class="entry-title">PCGS Valley</span>
+            <span class="entry-role"><span>Procedural Terrain</span></span>
+          </span>
         </button>
       </div>
       <article role="tabpanel" class="project-panel panel-renderer case-panel" id="project-renderer" aria-labelledby="tab-renderer" tabindex="0">
@@ -241,8 +244,16 @@
               <figure class="port-plate" data-preview-group>
                 <a href="./media/beach-crystal-shader.webp" aria-label="Enlarge the crystal material graph"><img src="./media/beach-crystal-shader.webp" width="2559" height="1365" loading="lazy" decoding="async" alt="A blue crystal sphere beside its material graph in Unreal Engine."></a>
               </figure>
-              <h6>Other procedural materials</h6>
+              <h6 id="beach-other-materials">Other procedural materials</h6>
               <p>I built the sand and tar in Substance 3D Designer. Both sand colors share a normal map, so the same fine ridges catch the light on each surface. The tar has its own tiling controls in Unreal, which let me adjust the scale of the oily streaks independently.</p>
+              <figure class="port-plate port-pair surface-graphs" data-preview-group>
+                <a href="./media/B10.webp" aria-label="Enlarge the sand material graph">
+                  <img src="./media/B10.webp" width="2559" height="1367" loading="lazy" decoding="async" alt="Sand material graph in Substance 3D Designer with a preview of the rippled surface.">
+                </a>
+                <a href="./media/B9.webp" aria-label="Enlarge the tar material graph">
+                  <img src="./media/B9.webp" width="2559" height="1365" loading="lazy" decoding="async" alt="Tar material graph in Substance 3D Designer with iridescent streaks on a dark surface.">
+                </a>
+              </figure>
               <figure class="port-plate" data-preview-group>
                 <a href="./media/beach-materials.gif" data-still="./media/B3.webp?v=b2dbd7e011" aria-label="Enlarge the material comparison">
                   <picture>
@@ -371,6 +382,22 @@
               </figure>
             </section>
           </section>
+        </div>
+      </article>
+      <article role="tabpanel" class="project-panel panel-valley case-panel" id="project-valley" aria-labelledby="tab-valley" tabindex="0" hidden>
+        <div class="project-gallery" role="group" aria-label="PCGS Valley project images">
+          <div class="photo-stack">
+            <a class="photo-card" data-photo-id="V1" href="./media/V1.webp" aria-label="View the full Houdini terrain screenshot">
+              <img src="./media/V1.webp" width="2559" height="1367" loading="lazy" decoding="async" alt="A winding blue river below three mountain ridges in Houdini, with the heightfield nodes on the right.">
+            </a>
+          </div>
+        </div>
+        <header class="project-heading"><h3>PCGS Valley</h3><p class="project-role">Procedural Terrain in Houdini</p></header>
+        <div class="port-reading" id="valley-reading">
+          <div data-overview>
+            <p>I shaped this river valley in Houdini using a heightfield. The river winds along the foot of three ridges, with a wide stretch of low ground on the opposite bank.</p>
+            <div class="port-actions"><a class="port-open" href="./media/V1.webp" data-gallery-id="V1">View full image <span aria-hidden="true">&nearr;</span></a></div>
+          </div>
         </div>
       </article>
     </section>
