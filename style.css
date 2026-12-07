@@ -1129,7 +1129,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
   .panel-beach:has(#beach-breakdown:not([hidden])) { overflow: clip; }
   .panel-beach:has(#beach-breakdown:not([hidden])) .project-gallery {
     position: sticky;
-    top: min(4.5rem, calc(100svh - min(66vw, 68rem)));
+    top: min(4.5rem, calc(100svh - min(78vw, 82rem)));
   }
 }
 #beach-breakdown .port-contents {
@@ -1592,12 +1592,18 @@ html:has(.image-preview[open]) { overflow: hidden; }
 .panel-tetris .photo-card {
   --tilt: -4deg;
   --lift-tilt: -2deg;
-  aspect-ratio: 2559 / 1367;
 }
 .case-panel .port-reading { scroll-margin-top: 5rem; }
 .case-panel .photo-card img { object-position: center; }
-/* Keep all four materials in the landscape preview. */
-.panel-beach [data-photo-id="B3"] { aspect-ratio: 2559 / 1369; }
+.panel-tetris .photo-card img { object-position: left center; }
+/* The four spheres span more than the image height. Fit them inside a square
+   and carry the editor background through the narrow top and bottom margins. */
+.panel-beach [data-photo-id="B3"] img {
+  box-sizing: border-box;
+  padding-block: 5%;
+  background: linear-gradient(#151515 50%, #1d1d1d 50%);
+  object-position: 27% center;
+}
 @media (min-width: 701px) {
   .project-panel.case-panel { grid-template-areas: "art heading" "art detail"; grid-template-rows: auto 1fr; align-content: start; }
   .case-panel .project-heading { align-self: start; }
