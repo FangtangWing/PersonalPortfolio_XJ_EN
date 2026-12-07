@@ -1037,8 +1037,6 @@ html:has(.image-preview[open]) { overflow: hidden; }
 }
 
 .panel-port .project-heading {
-  position: relative;
-  isolation: isolate;
   width: fit-content;
   max-width: 100%;
   padding: .15rem .3rem .6rem 0;
@@ -1193,15 +1191,6 @@ html:has(.image-preview[open]) { overflow: hidden; }
 
 @media (max-width: 980px) {
   .port-pair.surface-graphs { grid-template-columns: 1fr; }
-}
-
-.panel-port .project-heading::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: auto 0 0;
-  height: 2px;
-  background: linear-gradient(to right, #7ee4db 0 2rem, var(--rule) 2rem);
 }
 
 .panel-horror {
