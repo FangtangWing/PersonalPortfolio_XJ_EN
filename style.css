@@ -1132,16 +1132,17 @@ html:has(.image-preview[open]) { overflow: hidden; }
 #elysium-breakdown h5,
 #beach-breakdown h5 { text-wrap: balance; }
 .crystal-steps {
+  --step-gap: clamp(.35rem, .85vw, .85rem);
   display: grid;
-  /* Both recordings are 320:171. Give the square node graph the same height. */
-  grid-template-columns: repeat(2, minmax(0, 320fr)) minmax(0, 171fr);
-  gap: clamp(.35rem, .85vw, .85rem);
+  /* The square spans two 320:171 frames plus their gap. Allow for both grid gaps. */
+  grid-template-columns: calc((100% - 2 * var(--step-gap)) * 160 / 331) minmax(0, 1fr);
+  gap: var(--step-gap);
   scroll-margin-top: 5rem;
 }
 .crystal-steps > a:last-child {
+  grid-area: 1 / 2 / 3 / 3;
   display: grid;
   align-items: center;
-  aspect-ratio: 1;
   background: #252525;
 }
 #beach-materials .crystal-demo {
