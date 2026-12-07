@@ -1561,6 +1561,18 @@ html:has(.image-preview[open]) { overflow: hidden; }
 .panel-elysium { --case-paper: #e7dfcd; }
 .panel-beach { --case-paper: #d8dfcd; }
 .panel-horror { --case-paper: #2b212d; }
+/* Frame the stack in the tab and keep the full editor view in the gallery. */
+#tab-tetris img {
+  object-position: 37.2% 88.8%;
+  transform-origin: 37.2% 88.8%;
+  transform: scale(5.5);
+}
+.panel-tetris { --case-paper: #eceee9; }
+.panel-tetris .photo-card {
+  --tilt: -4deg;
+  --lift-tilt: -2deg;
+  aspect-ratio: 2559 / 1367;
+}
 .case-panel .port-reading { scroll-margin-top: 5rem; }
 .case-panel .photo-card img { object-position: center; }
 /* Keep all four materials in the landscape preview. */
