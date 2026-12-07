@@ -1203,7 +1203,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
 }
 .port-chapter h5 + h6 { margin-top: 0; }
 .port-chapter p { margin: .5rem 0 .9rem; }
-#port-c8-study { scroll-margin-top: 5rem; }
+#port-c8-study, #port-vertex-painting { scroll-margin-top: 5rem; }
 .port-plate:has(source[srcset$="port-c8-variation.gif"]) picture {
   background: #101719;
 }
