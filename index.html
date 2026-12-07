@@ -7,7 +7,7 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=team-tetris-1">
+  <link rel="stylesheet" href="./style.css?v=beach-chapters-1">
   <script src="./site.js?v=work-sections-1" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
@@ -187,24 +187,58 @@
             </figure>
             <div class="port-actions"><a class="port-open" href="?project=beach&amp;view=details#beach-reading">Project details <span aria-hidden="true">&nearr;</span></a></div>
           </div>
-          <section data-breakdown aria-labelledby="beach-breakdown-title" hidden>
+          <section id="beach-breakdown" data-breakdown aria-labelledby="beach-breakdown-title" hidden>
             <header class="port-reading-head"><h4 id="beach-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=beach#beach-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
-            <section class="port-chapter">
-              <h5>Procedural modeling</h5>
-              <h6>Cluster growth and terrain</h6>
-              <p>The Houdini network separates the form of an individual crystal cluster from the distribution of clusters across the wetland. I exposed controls for building dense groups and scattering outlying crystals. Terrain masks let me vary the landform independently.</p>
-              <figure class="port-plate">
-                <a href="./media/B2.webp" data-gallery-id="B2" aria-label="Enlarge B2"><img src="./media/B2.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Blue crystal clusters of different sizes break through the wet ground around the shelter."></a>
-                <figcaption><b>B2</b> Blue crystal clusters of different sizes break through the wet ground around the shelter.</figcaption>
+            <nav class="port-contents" aria-label="Procedural Beach sections">
+              <a href="#beach-generator"><span>01</span> Generator</a>
+              <a href="#beach-materials"><span>02</span> Materials</a>
+              <a href="#beach-other"><span>03</span> Other details</a>
+            </nav>
+            <section class="port-chapter" id="beach-generator">
+              <h5>Houdini crystal generator</h5>
+              <p>I built a Houdini Digital Asset that grows crystal clusters along a spline. I can reshape the path, change the spacing between clusters and vary the number of crystals in each one.</p>
+              <figure class="port-plate" data-preview-group>
+                <a href="./media/beach-generator.webp" aria-label="Enlarge the Houdini generator controls"><img src="./media/beach-generator.webp" width="2559" height="1368" loading="lazy" decoding="async" alt="Crystal clusters spaced along a spline beside the generator controls in Houdini."></a>
+              </figure>
+              <p>In VEX, I divided each cluster into four zones. Tall crystals stand upright at the center, while shorter ones lean outward at the edges. I cast a ray down from each crystal to find the rock surface, then sank its base slightly into the mesh.</p>
+              <figure class="port-plate" data-preview-group>
+                <a href="./media/beach-generator-nodes.webp" aria-label="Enlarge the Houdini node network"><img src="./media/beach-generator-nodes.webp" width="1015" height="841" loading="lazy" decoding="async" alt="The Houdini node network for building a crystal cluster and distributing clusters along the input spline."></a>
               </figure>
             </section>
-            <section class="port-chapter">
-              <h5>Crystal surfaces</h5>
-              <h6>Cracks beneath the surface</h6>
-              <p>I built crack patterns in Substance 3D Designer and layered them in the crystal material. In Unreal, parallax mapping shifts the apparent position of the cracks as the viewing angle changes, while subsurface scattering shapes the response to light.</p>
+            <section class="port-chapter" id="beach-materials">
+              <h5>Materials</h5>
+              <h6>Crystal material</h6>
+              <p>I made the crack patterns in Substance 3D Designer. In Unreal Engine, I used Bump Offset to shift the cracks as the viewing angle changes. That makes them appear to sit beneath the surface. Subsurface scattering softens the light inside the crystal.</p>
+              <figure class="port-plate" data-preview-group>
+                <a href="./media/beach-crystal-shader.webp" aria-label="Enlarge the crystal material graph"><img src="./media/beach-crystal-shader.webp" width="2559" height="1365" loading="lazy" decoding="async" alt="A blue crystal sphere beside its material graph in Unreal Engine."></a>
+              </figure>
               <figure class="port-plate">
-                <a href="./media/B3.webp?v=b2dbd7e011" data-gallery-id="B3" aria-label="Enlarge B3"><img src="./media/B3.webp?v=b2dbd7e011" width="2559" height="1369" loading="lazy" decoding="async" alt="Four spheres show pale, dark, iridescent and translucent blue materials in Unreal Engine."></a>
-                <figcaption><b>B3</b> Four spheres show pale, dark, iridescent and translucent blue materials in Unreal Engine.</figcaption>
+                <video controls playsinline preload="none" width="2560" height="1366" poster="./media/beach-crystal-poster.webp" aria-label="Crystal material rotating in Unreal Engine">
+                  <source src="./media/beach-crystal.mp4" type="video/mp4">
+                  <a href="./media/beach-crystal.mp4">Download the crystal material demonstration</a>
+                </video>
+              </figure>
+              <h6>Other procedural materials</h6>
+              <p>I built the sand and tar in Substance 3D Designer. Both sand colors share a normal map, so the same fine ridges catch the light on each surface. The tar has its own tiling controls in Unreal, which let me adjust the scale of the oily streaks independently.</p>
+              <figure class="port-plate">
+                <video controls playsinline preload="none" width="2560" height="1366" poster="./media/B3.webp?v=b2dbd7e011" aria-label="White sand, dark sand, tar and crystal under the same lighting in Unreal Engine">
+                  <source src="./media/beach-materials.mp4" type="video/mp4">
+                  <a href="./media/beach-materials.mp4">Download the material comparison</a>
+                </video>
+                <figcaption>White sand, dark sand, tar and crystal, from left to right. <a href="./media/B3.webp?v=b2dbd7e011" data-gallery-id="B3">View full-size still</a></figcaption>
+              </figure>
+            </section>
+            <section class="port-chapter" id="beach-other">
+              <h5>Other details</h5>
+              <h6>Wetland terrain</h6>
+              <p>I shaped the wetland with masks in Houdini. Keeping the terrain separate from the crystal generator let me adjust the ridges and shallow depressions without changing the shape of each cluster.</p>
+              <figure class="port-plate">
+                <a href="./media/B2.webp" data-gallery-id="B2" aria-label="Enlarge the shoreline crystals"><img src="./media/B2.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Blue crystal clusters of different sizes break through the wet ground around the shelter."></a>
+              </figure>
+              <h6>Shelter and suspended ring</h6>
+              <p>I modeled the shelter in Maya and textured it in Substance 3D Painter. An emissive map picks out the thin strip of light around the roof. In the distance, a seamless crack mask breaks the ring&rsquo;s glow into irregular streaks.</p>
+              <figure class="port-plate">
+                <a href="./media/B1.webp" data-gallery-id="B1" aria-label="Enlarge the finished beach scene"><img src="./media/B1.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="A shelter frames the misty shoreline, distant mountains and a ring suspended above the coast."></a>
               </figure>
             </section>
           </section>
