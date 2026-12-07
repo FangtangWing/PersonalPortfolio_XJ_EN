@@ -7,7 +7,7 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=elysium-studies-1">
+  <link rel="stylesheet" href="./style.css?v=elysium-studies-2">
   <script src="./site.js?v=work-sections-1" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
@@ -145,12 +145,6 @@
           </div>
           <section id="elysium-breakdown" data-breakdown aria-labelledby="elysium-breakdown-title" hidden>
             <header class="port-reading-head"><h4 id="elysium-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=elysium#elysium-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
-            <nav class="port-contents" aria-label="Elysium contributions">
-              <a href="#elysium-water">Water material</a>
-              <a href="#elysium-rendering">Rendering pipeline</a>
-              <a href="#elysium-buildings">Procedural buildings</a>
-              <a href="#elysium-ai">AI-generated content</a>
-            </nav>
             <section class="port-chapter" id="elysium-water">
               <h5>Water material</h5>
               <p>I wrote an HLSL shader that combines eight layers of waves. The three broadest layers move the mesh through World Position Offset. I calculated surface normals from the slopes of all eight layers so fine ripples break the reflected sky into short strokes of light.</p>
@@ -199,7 +193,7 @@
         <div class="project-gallery" role="group" aria-label="Procedural Beach project images">
           <div class="photo-stack">
             <a class="photo-card" data-photo-id="B1" data-caption="B1 / A shelter frames the misty shoreline, distant mountains and a ring suspended above the coast." href="./media/B1.webp" aria-label="Open B1 at full size"><img src="./media/B1.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="A shelter frames the misty shoreline, distant mountains and a ring suspended above the coast."></a>
-            <a class="photo-card" data-photo-id="B2" data-caption="B2 / Blue crystal clusters of different sizes break through the wet ground around the shelter." href="./media/B2.webp" aria-label="Open B2 at full size"><img src="./media/B2.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Blue crystal clusters of different sizes break through the wet ground around the shelter."></a>
+            <a class="photo-card" data-photo-id="B1.5" data-caption="Five blue crystal clusters generated along a spline with a Houdini asset in Unreal Engine." href="./media/B1.5.webp" aria-label="Open the crystal generator in Unreal Engine at full size"><img src="./media/B1.5.webp" width="2559" height="1369" loading="lazy" decoding="async" alt="Five blue crystal clusters generated along a spline with a Houdini asset in Unreal Engine."></a>
             <a class="photo-card" data-photo-id="B3" data-caption="B3 / Four spheres show pale, dark, iridescent and translucent blue materials in Unreal Engine." href="./media/B3.webp?v=b2dbd7e011" aria-label="Open B3 at full size"><img src="./media/B3.webp?v=b2dbd7e011" width="2559" height="1369" loading="lazy" decoding="async" alt="Four spheres show pale, dark, iridescent and translucent blue materials in Unreal Engine."></a>
           </div>
         </div>
@@ -260,8 +254,8 @@
               <h5>Other details</h5>
               <h6>Wetland terrain</h6>
               <p>I shaped the wetland with masks in Houdini. Keeping the terrain separate from the crystal generator let me adjust the ridges and shallow depressions without changing the shape of each cluster.</p>
-              <figure class="port-plate">
-                <a href="./media/B2.webp" data-gallery-id="B2" aria-label="Enlarge the shoreline crystals"><img src="./media/B2.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Blue crystal clusters of different sizes break through the wet ground around the shelter."></a>
+              <figure class="port-plate" data-preview-group>
+                <a href="./media/B2.webp" data-caption="Blue crystal clusters of different sizes break through the wet ground around the shelter." aria-label="Enlarge the shoreline crystals"><img src="./media/B2.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Blue crystal clusters of different sizes break through the wet ground around the shelter."></a>
               </figure>
               <h6>Shelter and suspended ring</h6>
               <p>I modeled the shelter in Maya and textured it in Substance 3D Painter. An emissive map picks out the thin strip of light around the roof. In the distance, a seamless crack mask breaks the ring&rsquo;s glow into irregular streaks.</p>
