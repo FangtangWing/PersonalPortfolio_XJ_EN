@@ -7,7 +7,7 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=personal-gallery-1">
+  <link rel="stylesheet" href="./style.css?v=elysium-studies-1">
   <script src="./site.js?v=work-sections-1" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
@@ -136,31 +136,60 @@
         <header class="project-heading"><h3>Elysium</h3><p class="project-role">Technical Artist</p><p class="case-dates">Aug–Dec 2026</p></header>
         <div class="port-reading" id="elysium-reading" data-project-reader="elysium">
           <div data-overview>
-            <p>I built a painterly fishing harbor in Unreal Engine 5, inspired by Disco Elysium. I used world-space projection to carry brush textures across buildings and developed procedural water and sky reflections to bring the same painted quality to the harbor.</p>
-            <p>I used MCP to generate modular architectural assets. The PCG tool assembles them into buildings from closed spline footprints and a floor-count parameter.</p>
+            <p>In Elysium, I set out to capture the oil-painted look of Disco Elysium in a real-time fishing harbor. I built a water shader for the shifting bands of light on the waves and a rendering pipeline that carries broad brushstrokes across the buildings.</p>
+            <p>I also built a procedural building tool in Unreal Engine 5 and used AI to generate the sky panorama and a texture atlas for the harbor.</p>
             <figure class="port-plate">
               <video controls playsinline preload="none" width="1440" height="720" poster="./media/10-elysium-procedural-harbor.webp" aria-label="Procedural fishing harbor in Unreal Engine" aria-description="The painted fishing harbor, procedural buildings and animated water."><source src="./media/elysium-procedural-harbor.mp4" type="video/mp4"><a href="./media/elysium-procedural-harbor.mp4">Download video</a></video>
             </figure>
             <div class="port-actions"><a class="port-open" href="?project=elysium&amp;view=details#elysium-reading">Project details <span aria-hidden="true">&nearr;</span></a></div>
           </div>
-          <section data-breakdown aria-labelledby="elysium-breakdown-title" hidden>
+          <section id="elysium-breakdown" data-breakdown aria-labelledby="elysium-breakdown-title" hidden>
             <header class="port-reading-head"><h4 id="elysium-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=elysium#elysium-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
-            <section class="port-chapter">
-              <h5>Architecture</h5>
-              <h6>From a footprint to a building</h6>
-              <p>A closed spline defines the building perimeter. The generator combines that outline with the selected floor count and a set of interchangeable architectural meshes. Changing the footprint or floor count produces another building from the same kit.</p>
+            <nav class="port-contents" aria-label="Elysium contributions">
+              <a href="#elysium-water">Water material</a>
+              <a href="#elysium-rendering">Rendering pipeline</a>
+              <a href="#elysium-buildings">Procedural buildings</a>
+              <a href="#elysium-ai">AI-generated content</a>
+            </nav>
+            <section class="port-chapter" id="elysium-water">
+              <h5>Water material</h5>
+              <p>I wrote an HLSL shader that combines eight layers of waves. The three broadest layers move the mesh through World Position Offset. I calculated surface normals from the slopes of all eight layers so fine ripples break the reflected sky into short strokes of light.</p>
+              <p>I exposed the direction and width of the main highlight so I could place it in the composition without changing the waves.</p>
               <figure class="port-plate">
-                <a href="./media/E2.webp" data-gallery-id="E2" aria-label="Enlarge E2"><img src="./media/E2.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Three buildings generated from different spline footprints and floor counts."></a>
-                <figcaption><b>E2</b> Three buildings generated from different spline footprints and floor counts.</figcaption>
+                <a href="./media/E3.webp?v=87eecd4f70" data-gallery-id="E3" aria-label="Enlarge the water detail">
+                  <img src="./media/E3.webp?v=87eecd4f70" width="454" height="161" loading="lazy" decoding="async" alt="Thin bands of reflected light curl around the reflection of a sail.">
+                </a>
               </figure>
             </section>
-            <section class="port-chapter">
-              <h5>Rendering</h5>
-              <h6>Painted surfaces and water</h6>
-              <p>I used world-position-based UVs and 3D projection to place brush textures on the architecture under PBR lighting. In the water shader, world-position offset displaces the surface, and slope-based normals change how the waves catch the sky reflection. Highlight direction and width can be adjusted independently.</p>
+            <section class="port-chapter" id="elysium-rendering">
+              <h5>Rendering pipeline</h5>
+              <p>I wanted the brushstrokes on the harbor walls to stay in place as the camera moved. I used world-space triplanar projection to blend the paint texture across surfaces facing different directions. Unreal’s PBR lighting still picks out the shapes of the roofs, walls and boats.</p>
               <figure class="port-plate">
-                <a href="./media/E3.webp?v=87eecd4f70" data-gallery-id="E3" aria-label="Enlarge E3"><img src="./media/E3.webp?v=87eecd4f70" width="454" height="161" loading="lazy" decoding="async" alt="Bands of reflected sky break across the wind-driven waves."></a>
-                <figcaption><b>E3</b> Bands of reflected sky break across the wind-driven waves.</figcaption>
+                <a href="./media/E1.webp?v=25f2f85b3f" data-gallery-id="E1" aria-label="Enlarge the harbor scene">
+                  <img src="./media/E1.webp?v=25f2f85b3f" width="1587" height="661" loading="lazy" decoding="async" alt="Painted waterfront buildings and two sailboats frame the sunlit harbor.">
+                </a>
+              </figure>
+            </section>
+            <section class="port-chapter" id="elysium-buildings">
+              <h5>Procedural buildings</h5>
+              <p>I used MCP to generate a batch of modular walls, floors and roofs. I then built a tool in Unreal’s PCG framework that assembles those pieces into buildings. An artist draws a closed spline to define the footprint and sets the number of floors to control the height.</p>
+              <figure class="port-plate">
+                <a href="./media/E2.webp" data-gallery-id="E2" aria-label="Enlarge the procedural building examples">
+                  <img src="./media/E2.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Three buildings with different footprints and floor counts built from the same modular kit.">
+                </a>
+                <figcaption>Two rectangular buildings of three and five stories and a four-story L-shaped building share the same kit.</figcaption>
+              </figure>
+            </section>
+            <section class="port-chapter" id="elysium-ai">
+              <h5>AI-generated content</h5>
+              <p>I used AI image generation to create a sky panorama and an oil-paint texture atlas. I assigned the atlas’s four regions to stone, plaster, wood and roofs, then adjusted the brush size and texture strength in Unreal.</p>
+              <figure class="port-plate port-pair" data-preview-group>
+                <a href="./media/elysium-oil-atlas.webp" aria-label="Enlarge the oil-paint texture atlas">
+                  <img src="./media/elysium-oil-atlas.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Four painted swatches in stone gray, warm ochre, green and indigo.">
+                </a>
+                <a href="./media/elysium-sky.webp" aria-label="Enlarge the sky panorama">
+                  <img src="./media/elysium-sky.webp" width="1774" height="887" loading="lazy" decoding="async" alt="A painted sky panorama with broad blue and orange brushstrokes above a bright horizon.">
+                </a>
               </figure>
             </section>
           </section>

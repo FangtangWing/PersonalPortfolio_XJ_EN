@@ -1125,6 +1125,12 @@ html:has(.image-preview[open]) { overflow: hidden; }
     top: min(4.5rem, calc(100svh - min(60vw, 54rem)));
   }
 }
+#elysium-breakdown .port-contents {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#elysium-ai .port-pair { grid-template-columns: 1fr 2fr; }
+#elysium-breakdown h5,
 #beach-breakdown h5 { text-wrap: balance; }
 #beach-breakdown .port-chapter > :last-child { margin-bottom: 0; }
 .port-chapter + .port-chapter { border-top: 2px solid var(--accent); }
