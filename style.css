@@ -1129,8 +1129,9 @@ html:has(.image-preview[open]) { overflow: hidden; }
 #elysium-breakdown h5,
 #beach-breakdown h5 { text-wrap: balance; }
 #beach-materials .crystal-demo {
-  grid-template-columns: 50% minmax(0, 1fr);
-  align-items: center;
+  /* Match the heights of the 512 x 546 GIF and the 1479 x 1172 graph. */
+  grid-template-columns: minmax(0, 42.63fr) minmax(0, 57.37fr);
+  align-items: start;
 }
 #beach-breakdown .port-chapter > :last-child { margin-bottom: 0; }
 .port-chapter + .port-chapter { border-top: 2px solid var(--accent); }
