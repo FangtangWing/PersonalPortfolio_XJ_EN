@@ -7,7 +7,7 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=port-cables-1">
+  <link rel="stylesheet" href="./style.css?v=personal-order-1">
   <script src="./site.js?v=work-sections-1" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
@@ -79,7 +79,7 @@
           <span class="entry-label"><span class="entry-title">PCGS Valley</span></span>
         </button>
       </div>
-      <article role="tabpanel" class="project-panel panel-renderer" id="project-renderer" aria-labelledby="tab-renderer" tabindex="0">
+      <article role="tabpanel" class="project-panel panel-renderer case-panel" id="project-renderer" aria-labelledby="tab-renderer" tabindex="0">
         <div class="project-gallery" role="group" aria-label="Project images">
           <div class="photo-stack">
             <a class="photo-card render-photo" href="./media/pbr-render-1.png?v=spheres2" aria-label="View full-size render, Lighting A">
@@ -88,28 +88,41 @@
             <a class="photo-card render-photo" href="./media/pbr-render-2.png?v=spheres2" aria-label="View full-size render, Lighting B">
               <img src="./media/pbr-print-2.webp?v=spheres2" width="2559" height="1332" alt="The same spheres with a brighter orange highlight and a second reflection on the metal">
             </a>
-            <a class="photo-card shader-photo" href="./media/pbr-shader.png" aria-label="View full-size Cook–Torrance shader screenshot">
+            <a class="photo-card shader-photo" data-photo-id="renderer-shader" href="./media/pbr-shader.png" aria-label="View full-size Cook–Torrance shader screenshot">
               <img src="./media/pbr-shader.webp" width="2558" height="1271" loading="lazy" decoding="async" alt="Cook–Torrance specular BRDF implementation in Shader.h">
             </a>
           </div>
         </div>
-        <div class="project-copy">
-          <div class="project-summary">
-            <header class="project-heading">
-              <h3><span>C++</span> PBR Renderer</h3>
-            </header>
-            <p class="project-intro">Three spheres share the same lights in this CPU ray tracer. Changing roughness, metallic response and transmission lets me compare how a matte surface, a polished metal and glass respond to the same scene.</p>
+        <header class="project-heading">
+          <h3><span>C++</span> PBR Renderer</h3>
+        </header>
+        <div class="port-reading" id="renderer-reading" data-project-reader="renderer">
+          <div data-overview>
+            <p>Three spheres share the same lights in this CPU ray tracer. Changing roughness, metallic response and transmission lets me compare how a matte surface, a polished metal and glass respond to the same scene.</p>
+            <figure class="port-plate">
+              <video id="renderer-video" class="project-video" controls playsinline preload="none"
+                     width="1920" height="976" poster="./media/renderer-poster.webp?v=clean-frame"
+                     aria-label="C++ PBR Renderer demo">
+                <source src="./media/renderer-demo.mp4?v=clean-frame" type="video/mp4">
+                <a href="./media/renderer-demo.mp4?v=clean-frame">Download the renderer demo</a>
+              </video>
+            </figure>
+            <div class="port-actions"><a class="port-open" href="?project=renderer&amp;view=details#renderer-reading">Project details <span aria-hidden="true">&nearr;</span></a></div>
           </div>
-          <div class="project-detail">
-            <p>I traced rays from a perspective camera and shaded the intersections using Lambert diffuse and Cook–Torrance specular reflection. For glass, I traced both a reflected ray and a refracted ray, then blended their contributions using the Fresnel reflectance at the surface.</p>
-            <p class="project-tools"><b>Tools</b> C++</p>
-          </div>
-          <video id="renderer-video" class="project-video" controls playsinline preload="none"
-                 width="1920" height="976" poster="./media/renderer-poster.webp?v=clean-frame"
-                 aria-label="C++ PBR Renderer demo">
-            <source src="./media/renderer-demo.mp4?v=clean-frame" type="video/mp4">
-            <a href="./media/renderer-demo.mp4?v=clean-frame">Download the renderer demo</a>
-          </video>
+          <section data-breakdown aria-labelledby="renderer-breakdown-title" hidden>
+            <header class="port-reading-head"><h4 id="renderer-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=renderer#renderer-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
+            <section class="port-chapter">
+              <h5>Ray tracing</h5>
+              <h6>Reflection and refraction</h6>
+              <p>I traced rays from a perspective camera and shaded the intersections using Lambert diffuse and Cook–Torrance specular reflection. For glass, I traced both a reflected ray and a refracted ray, then blended their contributions using the Fresnel reflectance at the surface.</p>
+              <p class="project-tools"><b>Tools</b> C++</p>
+              <figure class="port-plate">
+                <a href="./media/pbr-shader.png" data-gallery-id="renderer-shader" aria-label="Enlarge the Cook–Torrance shader code">
+                  <img src="./media/pbr-shader.webp" width="2558" height="1271" loading="lazy" decoding="async" alt="Cook–Torrance specular BRDF implementation in Shader.h">
+                </a>
+              </figure>
+            </section>
+          </section>
         </div>
       </article>
       <article role="tabpanel" class="project-panel panel-elysium case-panel" id="project-elysium" aria-labelledby="tab-elysium" tabindex="0" hidden>
@@ -126,8 +139,7 @@
             <p>I built a painterly fishing harbor in Unreal Engine 5, inspired by Disco Elysium. I used world-space projection to carry brush textures across buildings and developed procedural water and sky reflections to bring the same painted quality to the harbor.</p>
             <p>I used MCP to generate modular architectural assets. The PCG tool assembles them into buildings from closed spline footprints and a floor-count parameter.</p>
             <figure class="port-plate">
-              <video controls playsinline preload="none" width="1440" height="720" poster="./media/10-elysium-procedural-harbor.webp" aria-label="Procedural fishing harbor in Unreal Engine"><source src="./media/elysium-procedural-harbor.mp4" type="video/mp4"><a href="./media/elysium-procedural-harbor.mp4">Download video</a></video>
-              <figcaption><b>10</b> The painted fishing harbor, procedural buildings and animated water.</figcaption>
+              <video controls playsinline preload="none" width="1440" height="720" poster="./media/10-elysium-procedural-harbor.webp" aria-label="Procedural fishing harbor in Unreal Engine" aria-description="The painted fishing harbor, procedural buildings and animated water."><source src="./media/elysium-procedural-harbor.mp4" type="video/mp4"><a href="./media/elysium-procedural-harbor.mp4">Download video</a></video>
             </figure>
             <div class="port-actions"><a class="port-open" href="?project=elysium&amp;view=details#elysium-reading">Project details <span aria-hidden="true">&nearr;</span></a></div>
           </div>
@@ -167,6 +179,12 @@
           <div data-overview>
             <p>I built a Houdini and VEX tool for forming crystal clusters, then used masks to shape the wetland terrain around them. The cluster controls let an artist vary how tightly crystals gather and how they disperse toward the edges.</p>
             <p>I created procedural beach and tar materials in Substance 3D Designer. In Unreal, subsurface scattering and layers of procedural cracks give the crystals a sense of depth.</p>
+            <figure class="port-plate">
+              <video controls playsinline loop preload="none" width="1920" height="1080" poster="./media/beach-sequence.webp" aria-label="Procedural Beach in Unreal Engine with a suspended ring above the misty shore">
+                <source src="./media/beach-sequence.mp4" type="video/mp4">
+                <a href="./media/beach-sequence.mp4">Download the Procedural Beach video</a>
+              </video>
+            </figure>
             <div class="port-actions"><a class="port-open" href="?project=beach&amp;view=details#beach-reading">Project details <span aria-hidden="true">&nearr;</span></a></div>
           </div>
           <section data-breakdown aria-labelledby="beach-breakdown-title" hidden>
@@ -220,15 +238,15 @@
             <p>Cyberpunk Port is a personal project. I created the environment from start to finish, beginning with visual research and a blockout of the harbor layout. I then modeled game-ready assets in Maya and textured them in Substance 3D Painter using a PBR workflow.</p>
             <p>I built a procedural concrete material in Substance 3D Designer and set up material layers in Unreal Engine 5 so artists could use vertex painting to control where wear appeared on the mesh. I also used ComfyUI and Ubisoft La Forge&rsquo;s open-weight CHORD model to turn RGB images into normal maps and ORM textures.</p>
             <p>I lit the scene using Unreal Engine 5&rsquo;s Lumen system. In the final lighting pass, I used light and shadow to draw the viewer&rsquo;s eye to the central building and adjusted volumetric fog to give the scene depth.</p>
-            <div class="port-actions">
-              <a class="port-open" href="?project=port&amp;view=details#port-reading">Project details <span aria-hidden="true">&nearr;</span></a>
-            </div>
             <figure class="port-plate">
               <video controls playsinline preload="none" width="1920" height="1080" poster="./media/cyberpunk-harbor-poster.webp" aria-label="Cyberpunk Port environment and production breakdown in English">
                 <source src="./media/cyberpunk-harbor-en.mp4?v=880b2626e8" type="video/mp4">
                 <a href="./media/cyberpunk-harbor-en.mp4?v=880b2626e8">Download the Cyberpunk Port video</a>
               </video>
             </figure>
+            <div class="port-actions">
+              <a class="port-open" href="?project=port&amp;view=details#port-reading">Project details <span aria-hidden="true">&nearr;</span></a>
+            </div>
           </div>
           <section id="port-breakdown" data-breakdown aria-labelledby="port-breakdown-heading" hidden>
             <header class="port-reading-head">

@@ -937,37 +937,8 @@ html:has(.image-preview[open]) { overflow: hidden; }
   margin: .65rem 0 0;
 }
 
-.project-panel .project-intro,
-.project-panel .project-detail p {
-  margin: 0;
-  max-width: 75ch;
-  text-wrap: pretty;
-}
-
-.project-panel .project-intro {
-  grid-area: intro;
-  align-self: start;
-  font-size: clamp(1rem, 1.45vw, 1.25rem);
-  line-height: 1.48;
-}
-
-.project-panel .project-detail {
-  grid-area: detail;
-  align-self: start;
-  min-width: 0;
-  max-width: 78ch;
-  padding-top: .85rem;
-  border-top: 1px solid var(--rule);
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-.project-panel .project-detail .project-tools {
-  margin-top: .85rem;
-  font-weight: 500;
-}
-
 .panel-renderer {
+  --case-paper: #e1e5df;
   --ink: #181a19;
   --accent: #215d54;
   --rule: #989e93;
@@ -1019,50 +990,13 @@ html:has(.image-preview[open]) { overflow: hidden; }
 }
 
 .panel-renderer .project-heading h3 span { color: var(--red); }
-/* The first paragraph occupies the open space beside the upper print.
-   The lower paragraph sits alongside the second print as the stack grows. */
-.panel-renderer .project-copy,
-.panel-renderer .project-summary { display: contents; }
-.project-video {
-  display: block;
-  place-self: end;
-  width: min(100%, 46rem);
-  height: auto;
-  aspect-ratio: 2560 / 1366;
-  border: 1px solid var(--ink);
-  background: #171918;
-}
+.panel-renderer .project-video { border: 1px solid var(--ink); }
 .project-video:focus-visible {
   outline: 3px solid var(--red);
   outline-offset: 3px;
 }
 @media (min-width: 701px) {
-  .panel-renderer {
-    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-    grid-template-rows: auto;
-    grid-template-areas: "art copy";
-    column-gap: clamp(1.2rem, 2.05vw, 2.4rem);
-  }
   :is(.panel-renderer, .panel-port) .photo-stack { grid-template-columns: 31% 38% 31%; }
-  .panel-renderer .project-copy {
-    grid-area: copy;
-    display: grid;
-    grid-template-rows: minmax(min-content, 45.5%) max-content minmax(min-content, 1fr);
-    row-gap: .75rem;
-  }
-  .panel-renderer:has(.photo-card:nth-child(3)) .project-copy {
-    grid-template-rows: minmax(min-content, 31%) max-content minmax(min-content, 1fr);
-  }
-  .panel-renderer:has(.photo-stack:only-child > .photo-card:only-child) .project-copy {
-    grid-template-rows: min-content max-content minmax(min-content, 1fr);
-  }
-  .panel-renderer .project-summary {
-    display: block;
-    margin-left: clamp(-7.6rem, -8.1vw, -3.1rem);
-  }
-  .panel-renderer .project-heading { margin-bottom: clamp(1.1rem, 1.7vw, 1.8rem); }
-  .panel-renderer .project-detail { grid-area: auto; max-width: none; }
-  .panel-renderer .project-detail p { max-width: none; }
 }
 
 .panel-elysium {
@@ -1283,7 +1217,6 @@ html:has(.image-preview[open]) { overflow: hidden; }
 }
 @media (min-width: 701px) and (max-width: 850px) {
   :is(.panel-renderer, .panel-port) .photo-stack { grid-template-columns: 24% 52% 24%; }
-  .panel-renderer .project-summary { margin-left: -1rem; }
   .panel-renderer .photo-card:nth-child(2),
   .panel-renderer .photo-card:nth-child(3) { margin-top: -5%; }
 }
@@ -1526,8 +1459,6 @@ html:has(.image-preview[open]) { overflow: hidden; }
     grid-template-areas: "heading" "art" "intro" "detail";
     row-gap: .9rem;
   }
-  .panel-renderer { grid-template-areas: "heading" "art" "intro" "detail" "video"; }
-  .panel-renderer .project-video { grid-area: video; }
   .project-gallery {
     max-width: 33rem;
     padding: .95rem .46rem clamp(1.2rem, 4.7vw, 2.1rem);
@@ -1544,12 +1475,6 @@ html:has(.image-preview[open]) { overflow: hidden; }
   .project-panel .project-role {
     margin-top: .35rem;
     font-size: .8rem;
-  }
-  .project-panel .project-intro,
-  .project-panel .project-detail {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.45;
   }
   .panel-port { grid-template-areas: "heading" "art" "detail"; }
   .panel-port .project-heading { padding: .45rem .6rem; }
