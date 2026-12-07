@@ -971,14 +971,14 @@ html:has(.image-preview[open]) { overflow: hidden; }
   transform: translate(-33.5%, -52%);
 }
 
-/* Give each corner overlap the same vertical step. */
-:is(.panel-renderer, .panel-port) .photo-stack:has(> .photo-card:nth-child(3)) > .photo-card {
+/* Keep the three gallery prints aligned across personal projects. */
+#work .photo-stack:has(> .photo-card:nth-child(3)) > .photo-card {
   width: 94%;
 }
-:is(.panel-renderer, .panel-port) .photo-stack:has(> .photo-card:nth-child(3)) > .photo-card:nth-child(2) {
+#work .photo-stack:has(> .photo-card:nth-child(3)) > .photo-card:nth-child(2) {
   justify-self: end;
 }
-:is(.panel-renderer, .panel-port) .photo-stack:has(> .photo-card:nth-child(3)) > .photo-card + .photo-card {
+#work .photo-stack:has(> .photo-card:nth-child(3)) > .photo-card + .photo-card {
   margin-top: -9%;
 }
 
@@ -996,7 +996,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
   outline-offset: 3px;
 }
 @media (min-width: 701px) {
-  :is(.panel-renderer, .panel-port) .photo-stack { grid-template-columns: 31% 38% 31%; }
+  #work .photo-stack { grid-template-columns: 31% 38% 31%; }
 }
 
 .panel-elysium {
@@ -1119,17 +1119,10 @@ html:has(.image-preview[open]) { overflow: hidden; }
 }
 @media (min-width: 1000px) {
   /* Keep the reference photos in view while reading a long breakdown. */
-  .panel-port:has(#port-breakdown:not([hidden])) { overflow: clip; }
-  .panel-port:has(#port-breakdown:not([hidden])) .project-gallery {
+  #work > .project-panel:has([data-breakdown]:not([hidden])) { overflow: clip; }
+  #work > .project-panel:has([data-breakdown]:not([hidden])) .project-gallery {
     position: sticky;
     top: min(4.5rem, calc(100svh - min(60vw, 54rem)));
-  }
-}
-@media (min-width: 701px) {
-  .panel-beach:has(#beach-breakdown:not([hidden])) { overflow: clip; }
-  .panel-beach:has(#beach-breakdown:not([hidden])) .project-gallery {
-    position: sticky;
-    top: min(4.5rem, calc(100svh - min(78vw, 82rem)));
   }
 }
 #beach-breakdown h5 { text-wrap: balance; }
@@ -1225,12 +1218,10 @@ html:has(.image-preview[open]) { overflow: hidden; }
   .panel-elysium .project-detail { margin-left: clamp(1.6rem, 4vw, 4.3rem); margin-top: .8rem; }
 }
 @media (min-width: 701px) and (max-width: 850px) {
-  :is(.panel-renderer, .panel-port) .photo-stack { grid-template-columns: 24% 52% 24%; }
-  .panel-renderer .photo-card:nth-child(2),
-  .panel-renderer .photo-card:nth-child(3) { margin-top: -5%; }
+  #work .photo-stack { grid-template-columns: 24% 52% 24%; }
 }
 @media (min-width: 1120px) {
-  .panel-port {
+  #work > .project-panel {
     grid-template-columns: minmax(0, .79fr) minmax(0, 1.21fr);
     column-gap: clamp(1rem, 2vw, 2.1rem);
   }

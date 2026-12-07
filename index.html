@@ -7,7 +7,7 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=beach-details-2">
+  <link rel="stylesheet" href="./style.css?v=personal-gallery-1">
   <script src="./site.js?v=work-sections-1" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
@@ -207,19 +207,23 @@
               <figure class="port-plate" data-preview-group>
                 <a href="./media/beach-crystal-shader.webp" aria-label="Enlarge the crystal material graph"><img src="./media/beach-crystal-shader.webp" width="2559" height="1365" loading="lazy" decoding="async" alt="A blue crystal sphere beside its material graph in Unreal Engine."></a>
               </figure>
-              <figure class="port-plate">
-                <video controls playsinline preload="none" width="2560" height="1366" poster="./media/beach-crystal-poster.webp" aria-label="Crystal material rotating in Unreal Engine">
-                  <source src="./media/beach-crystal.mp4" type="video/mp4">
-                  <a href="./media/beach-crystal.mp4">Download the crystal material demonstration</a>
-                </video>
+              <figure class="port-plate" data-preview-group>
+                <a href="./media/beach-crystal.gif" data-still="./media/beach-crystal-poster.webp" aria-label="Enlarge the crystal material demonstration">
+                  <picture>
+                    <source media="(prefers-reduced-motion: no-preference)" srcset="./media/beach-crystal.gif" width="1024" height="546">
+                    <img src="./media/beach-crystal-poster.webp" width="1280" height="684" loading="lazy" decoding="async" alt="A blue crystal sphere rotating in Unreal Engine.">
+                  </picture>
+                </a>
               </figure>
               <h6>Other procedural materials</h6>
               <p>I built the sand and tar in Substance 3D Designer. Both sand colors share a normal map, so the same fine ridges catch the light on each surface. The tar has its own tiling controls in Unreal, which let me adjust the scale of the oily streaks independently.</p>
-              <figure class="port-plate">
-                <video controls playsinline preload="none" width="2560" height="1366" poster="./media/B3.webp?v=b2dbd7e011" aria-label="White sand, dark sand, tar and crystal under the same lighting in Unreal Engine">
-                  <source src="./media/beach-materials.mp4" type="video/mp4">
-                  <a href="./media/beach-materials.mp4">Download the material comparison</a>
-                </video>
+              <figure class="port-plate" data-preview-group>
+                <a href="./media/beach-materials.gif" data-still="./media/B3.webp?v=b2dbd7e011" aria-label="Enlarge the material comparison">
+                  <picture>
+                    <source media="(prefers-reduced-motion: no-preference)" srcset="./media/beach-materials.gif" width="1024" height="546">
+                    <img src="./media/B3.webp?v=b2dbd7e011" width="2559" height="1369" loading="lazy" decoding="async" alt="White sand, dark sand, tar and crystal under the same lighting in Unreal Engine.">
+                  </picture>
+                </a>
                 <figcaption>White sand, dark sand, tar and crystal, from left to right. <a href="./media/B3.webp?v=b2dbd7e011" data-gallery-id="B3">View full-size still</a></figcaption>
               </figure>
             </section>
