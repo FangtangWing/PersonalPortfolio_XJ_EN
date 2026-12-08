@@ -1056,6 +1056,19 @@ html:has(.image-preview[open]) { overflow: hidden; }
   margin: .85rem 0 1rem;
   padding-inline-start: 1.25em;
 }
+.project-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: .75rem 1rem;
+  margin: .85rem 0 1rem;
+}
+.project-highlights > .project-keywords {
+  flex: 1 1 16rem;
+  min-width: 0;
+  margin: 0;
+}
 .project-keywords > li::marker {
   content: "\2013\00a0\00a0";
   color: var(--accent);

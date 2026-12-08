@@ -7,7 +7,7 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=portfolio-images-1">
+  <link rel="stylesheet" href="./style.css?v=project-highlights-1">
   <script src="./site.js?v=practice-index-1" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
@@ -103,13 +103,17 @@
         <div class="port-reading" id="renderer-reading" data-project-reader="renderer">
           <div data-overview>
             <p>Three spheres share the same lights in this CPU ray tracer. Changing roughness, metallic response and transmission lets me compare how a matte surface, a polished metal and glass respond to the same scene.</p>
-            <ul class="project-keywords" role="list" aria-label="Project keywords">
-              <li>C++</li>
-              <li>CPU ray tracing</li>
-              <li>Cook&ndash;Torrance shading</li>
-              <li>Glass reflection and refraction</li>
-              <li>Win32 interactive viewer</li>
-            </ul>
+            <div class="project-highlights">
+              <ul class="project-keywords" role="list" aria-label="Project keywords">
+                <li>C++</li>
+                <li>CPU ray tracing</li>
+                <li>Lambertian Diffuse BRDF</li>
+                <li>Cook-Torrance Specular BRDF</li>
+                <li>Cook&ndash;Torrance shading</li>
+                <li>Glass reflection and refraction</li>
+              </ul>
+              <a class="port-open" href="?project=renderer&amp;view=details#renderer-reading">Project details <span aria-hidden="true">&nearr;</span></a>
+            </div>
             <figure class="port-plate">
               <video id="renderer-video" class="project-video" controls playsinline preload="none"
                      width="1920" height="976" poster="./media/renderer-poster.webp?v=clean-frame"
@@ -118,7 +122,6 @@
                 <a href="./media/renderer-demo.mp4?v=clean-frame">Download the renderer demo</a>
               </video>
             </figure>
-            <div class="port-actions"><a class="port-open" href="?project=renderer&amp;view=details#renderer-reading">Project details <span aria-hidden="true">&nearr;</span></a></div>
           </div>
           <section data-breakdown aria-labelledby="renderer-breakdown-title" hidden>
             <header class="port-reading-head"><h4 id="renderer-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=renderer#renderer-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
@@ -149,16 +152,18 @@
           <div data-overview>
             <p>In Elysium, I set out to capture the oil-painted look of Disco Elysium in a real-time fishing harbor. I built a water shader for the shifting bands of light on the waves and a rendering pipeline that carries broad brushstrokes across the buildings.</p>
             <p>I also built a procedural building tool in Unreal Engine 5 and used AI to generate the sky panorama and a texture atlas for the harbor.</p>
-            <ul class="project-keywords" role="list" aria-label="Project keywords">
-              <li>HLSL</li>
-              <li>Ocean wave shader</li>
-              <li>Triplanar oil-paint materials</li>
-              <li>Unreal PCG building generator</li>
-            </ul>
+            <div class="project-highlights">
+              <ul class="project-keywords" role="list" aria-label="Project keywords">
+                <li>HLSL and Blueprint</li>
+                <li>Ocean wave shader</li>
+                <li>Triplanar oil-paint materials</li>
+                <li>Unreal PCG building generator</li>
+              </ul>
+              <a class="port-open" href="?project=elysium&amp;view=details#elysium-reading">Project details <span aria-hidden="true">&nearr;</span></a>
+            </div>
             <figure class="port-plate">
               <video controls playsinline preload="none" width="1440" height="720" poster="./media/10-elysium-procedural-harbor.webp" aria-label="Procedural fishing harbor in Unreal Engine" aria-description="The painted fishing harbor, procedural buildings and animated water."><source src="./media/elysium-procedural-harbor.mp4" type="video/mp4"><a href="./media/elysium-procedural-harbor.mp4">Download video</a></video>
             </figure>
-            <div class="port-actions"><a class="port-open" href="?project=elysium&amp;view=details#elysium-reading">Project details <span aria-hidden="true">&nearr;</span></a></div>
           </div>
           <section id="elysium-breakdown" data-breakdown aria-labelledby="elysium-breakdown-title" hidden>
             <header class="port-reading-head"><h4 id="elysium-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=elysium#elysium-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
@@ -225,21 +230,23 @@
           <div data-overview>
             <p>I built a Houdini and VEX tool for forming crystal clusters, then used masks to shape the wetland terrain around them. The cluster controls let an artist vary how tightly crystals gather and how they disperse toward the edges.</p>
             <p>I created procedural beach and tar materials in Substance 3D Designer. In Unreal, subsurface scattering and layers of procedural cracks give the crystals a sense of depth.</p>
-            <ul class="project-keywords" role="list" aria-label="Project keywords">
-              <li>VEX</li>
-              <li>Houdini crystal cluster generator</li>
-              <li>Wetland heightfields</li>
-              <li>Substance 3D Designer</li>
-              <li>Procedural sand and tar materials</li>
-              <li>Crystal subsurface scattering</li>
-            </ul>
+            <div class="project-highlights">
+              <ul class="project-keywords" role="list" aria-label="Project keywords">
+                <li>Houdini Node Network and VEX</li>
+                <li>Houdini crystal cluster generator</li>
+                <li>Wetland heightfields</li>
+                <li>Substance 3D Designer</li>
+                <li>Procedural sand and tar materials</li>
+                <li>Crystal subsurface scattering</li>
+              </ul>
+              <a class="port-open" href="?project=beach&amp;view=details#beach-reading">Project details <span aria-hidden="true">&nearr;</span></a>
+            </div>
             <figure class="port-plate">
               <video controls playsinline loop preload="none" width="1920" height="1080" poster="./media/beach-sequence.webp" aria-label="Procedural Beach in Unreal Engine with a suspended ring above the misty shore">
                 <source src="./media/beach-sequence.mp4" type="video/mp4">
                 <a href="./media/beach-sequence.mp4">Download the Procedural Beach video</a>
               </video>
             </figure>
-            <div class="port-actions"><a class="port-open" href="?project=beach&amp;view=details#beach-reading">Project details <span aria-hidden="true">&nearr;</span></a></div>
           </div>
           <section id="beach-breakdown" data-breakdown aria-labelledby="beach-breakdown-title" hidden>
             <header class="port-reading-head"><h4 id="beach-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=beach#beach-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
@@ -358,24 +365,22 @@
             <p>Cyberpunk Port is a personal project. I created the environment from start to finish, beginning with visual research and a blockout of the harbor layout. I then modeled game-ready assets in Maya and textured them in Substance 3D Painter using a PBR workflow.</p>
             <p>I built a procedural concrete material in Substance 3D Designer and set up material layers in Unreal Engine 5 so artists could use vertex painting to control where wear appeared on the mesh. I also used ComfyUI and Ubisoft La Forge&rsquo;s open-weight CHORD model to turn RGB images into normal maps and ORM textures.</p>
             <p>I lit the scene using Unreal Engine 5&rsquo;s Lumen system. In the final lighting pass, I used light and shadow to draw the viewer&rsquo;s eye to the central building and adjusted volumetric fog to give the scene depth.</p>
-            <ul class="project-keywords" role="list" aria-label="Project keywords">
-              <li>Maya hard-surface modeling</li>
-              <li>High-to-low normal map baking</li>
-              <li>Unreal Engine Blueprints</li>
-              <li>Geometry Script cable tool</li>
-              <li>Procedural concrete</li>
-              <li>Vertex painting</li>
-              <li>Lumen lighting</li>
-            </ul>
+            <div class="project-highlights">
+              <ul class="project-keywords" role="list" aria-label="Project keywords">
+                <li>Hard surface modeling</li>
+                <li>Texture baking</li>
+                <li>Unreal Engine Blueprints</li>
+                <li>Geometry Script cable tool</li>
+                <li>Procedural concrete material with vertex painting</li>
+              </ul>
+              <a class="port-open" href="?project=port&amp;view=details#port-reading">Project details <span aria-hidden="true">&nearr;</span></a>
+            </div>
             <figure class="port-plate">
               <video controls playsinline preload="none" width="1920" height="1080" poster="./media/cyberpunk-harbor-poster.webp" aria-label="Cyberpunk Port environment and production breakdown in English">
                 <source src="./media/cyberpunk-harbor-en.mp4?v=06e102019a" type="video/mp4">
                 <a href="./media/cyberpunk-harbor-en.mp4?v=06e102019a">Download the Cyberpunk Port video</a>
               </video>
             </figure>
-            <div class="port-actions">
-              <a class="port-open" href="?project=port&amp;view=details#port-reading">Project details <span aria-hidden="true">&nearr;</span></a>
-            </div>
           </div>
           <section id="port-breakdown" data-breakdown aria-labelledby="port-breakdown-heading" hidden>
             <header class="port-reading-head">
@@ -502,13 +507,15 @@
           <div data-overview>
             <p>For our capstone horror game, I developed an HLSL shader that imitates affine texture mapping and a screen-space post-process shader for pixelation. Together they give the team a way to tune the game’s low-resolution look.</p>
             <p>My other contributions include a procedural cable tool built with Unreal Geometry Script, environment materials, and work with artists on flickering lights. I also assisted with particle effects and visual polish.</p>
-            <ul class="project-keywords" role="list" aria-label="Project keywords">
-              <li>HLSL</li>
-              <li>Affine texture mapping</li>
-              <li>Screen-space pixelation</li>
-              <li>Geometry Script cable tool</li>
-            </ul>
-            <div class="port-actions"><a class="port-open" href="?project=horror&amp;view=details#horror-reading">Project details <span aria-hidden="true">&nearr;</span></a></div>
+            <div class="project-highlights">
+              <ul class="project-keywords" role="list" aria-label="Project keywords">
+                <li>HLSL</li>
+                <li>Affine texture mapping</li>
+                <li>Screen-space pixelation</li>
+                <li>Geometry Script cable tool</li>
+              </ul>
+              <a class="port-open" href="?project=horror&amp;view=details#horror-reading">Project details <span aria-hidden="true">&nearr;</span></a>
+            </div>
           </div>
           <section data-breakdown aria-labelledby="horror-breakdown-title" hidden>
             <header class="port-reading-head"><h4 id="horror-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=horror#horror-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
@@ -542,13 +549,15 @@
           <div data-overview>
             <p>I led programming for our team&rsquo;s version of Tetris in Unreal Engine. We built the game with Blueprints and used an orthographic camera to give the 3D blocks the flat look of the original game.</p>
             <p>Players can see the next three pieces as they play, so they can plan where to leave gaps in the stack.</p>
-            <ul class="project-keywords" role="list" aria-label="Project keywords">
-              <li>Unreal Engine Blueprints</li>
-              <li>Line-trace collision checks</li>
-              <li>Piece movement and rotation</li>
-              <li>Row clearing and scoring</li>
-            </ul>
-            <div class="port-actions"><a class="port-open" href="?project=tetris&amp;view=details#tetris-reading">Project details <span aria-hidden="true">&nearr;</span></a></div>
+            <div class="project-highlights">
+              <ul class="project-keywords" role="list" aria-label="Project keywords">
+                <li>Unreal Engine Blueprints</li>
+                <li>Line-trace collision checks</li>
+                <li>Piece movement and rotation</li>
+                <li>Row clearing and scoring</li>
+              </ul>
+              <a class="port-open" href="?project=tetris&amp;view=details#tetris-reading">Project details <span aria-hidden="true">&nearr;</span></a>
+            </div>
           </div>
           <section data-breakdown aria-labelledby="tetris-breakdown-title" hidden>
             <header class="port-reading-head"><h4 id="tetris-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=tetris#tetris-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
