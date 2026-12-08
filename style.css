@@ -1600,6 +1600,10 @@ html:has(.image-preview[open]) { overflow: hidden; }
 }
 .case-panel .port-reading { scroll-margin-top: 5rem; }
 .case-panel .photo-card img { object-position: center; }
+.panel-elysium [data-photo-id="E3"] img {
+  object-fit: contain;
+  background: #222;
+}
 .panel-tetris .photo-card img { object-position: left center; }
 .panel-valley {
   --case-paper: #e0e6d8;
