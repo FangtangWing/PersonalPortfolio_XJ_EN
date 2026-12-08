@@ -1052,6 +1052,15 @@ html:has(.image-preview[open]) { overflow: hidden; }
 #port-overview > p { margin: 0; }
 #port-overview > p + p { margin-top: 1em; }
 
+.project-keywords {
+  margin: .85rem 0 1rem;
+  padding-inline-start: 1.25em;
+}
+.project-keywords > li::marker {
+  content: "\2013\00a0\00a0";
+  color: var(--accent);
+}
+
 .port-reading {
   grid-area: detail;
   min-width: 0;
