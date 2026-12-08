@@ -77,7 +77,7 @@ a:focus-visible, button:focus-visible {
   top: .5rem;
 }
 
-.work, #villa, #port-reading, #project-port {
+.work, #internships, #villa, #port-reading, #project-port {
   scroll-margin-top: 5rem;
 }
 
@@ -1350,31 +1350,6 @@ html:has(.image-preview[open]) { overflow: hidden; }
   .bio-line { max-width: 19ch; }
 }
 
-.bio-figure {
-  grid-area:1/2/3;
-  margin:0;
-  position:relative;
-  align-self:center;
-}
-
-.bio-figure::before {
-  content:"";
-  position:absolute;
-  inset:6% -1% 9% 3%;
-  background: #e2d7c0;
-  clip-path:polygon(23% 0,100% 14%,79% 100%,0 86%);
-  z-index:-1;
-}
-
-.bio-figure img {
-  display:block;
-  width:115%;
-  max-width:none;
-  height:auto;
-  margin-left:-6%;
-  mix-blend-mode:multiply;
-}
-
 .experience {
   background: var(--paper);
   padding: clamp(2rem, 3.2vw, 4rem) var(--gutter) 2rem;
@@ -1435,58 +1410,15 @@ html:has(.image-preview[open]) { overflow: hidden; }
   font:italic 1.08rem/1.35 Georgia,serif;
 }
 
-
-/* Villa study */
-.engagement:has(.villa-study) {
-  grid-template-columns: .44fr .98fr 1.12fr .82fr;
-  grid-template-areas: "date role note art";
-  column-gap: clamp(1rem, 2.2vw, 2.7rem);
+.position .internship-location {
+  margin-top: .3rem;
+  font: 500 .8rem/1.45 var(--mono);
 }
 
-.engagement:has(.villa-study) .date { grid-area: date; }
-.engagement:has(.villa-study) .position { grid-area: role; }
-.engagement:has(.villa-study) .assignment { grid-area: note; }
-
-.engagement .villa-study {
-  grid-area: art;
-  justify-self: center;
-  align-self: center;
-  width: min(100%, 16rem);
-  margin: 0;
-  isolation: isolate;
+.assignment p + p {
+  margin-top: .75em;
 }
 
-.villa-study::before {
-  inset: 7% 2% 12%;
-}
-
-.engagement .villa-study img {
-  width: 100%;
-  height: auto;
-  margin: 0;
-}
-
-@media (min-width: 651px) and (max-width: 1020px) {
-  .engagement:has(.villa-study) {
-    grid-template-columns: .43fr 1.25fr .8fr;
-    grid-template-areas: "date role art" "date note art";
-    row-gap: .6rem;
-  }
-}
-
-@media (max-width: 650px) {
-
-
-  .engagement:has(.villa-study) {
-    grid-template-columns: 4.1rem minmax(0, 1fr);
-    grid-template-areas: "date role" "note note" "art art";
-    gap: .75rem .9rem;
-  }
-
-  .engagement .villa-study {
-    width: min(75%, 15rem);
-  }
-}
 
 /* Responsive layouts */
 @media (max-width: 700px) {
@@ -1520,20 +1452,12 @@ html:has(.image-preview[open]) { overflow: hidden; }
 }
 
 @media(max-width:650px) {
-  .bio-figure {
-    grid-area:1/2;
-    align-self:center;
-  }
-  .bio-figure img {
-    width:114%;
-    margin-left:-10%;
-  }
   .engagement {
     grid-template-columns:4.1rem minmax(0,1fr);
     gap:.6rem .9rem;
   }
   .assignment {
-    grid-column:2;
+    grid-column: 1 / -1;
   }
   .engagement + .engagement {
     margin-left:3%;
@@ -1566,7 +1490,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
     padding-inline: .65rem;
     font-size: .84rem;
   }
-  .work, #villa, #port-reading, #project-port {
+  .work, #internships, #villa, #port-reading, #project-port {
     scroll-margin-top: 3.9rem;
   }
 }
@@ -1575,7 +1499,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
   .masthead {
     position: relative;
   }
-  .work, #villa, #port-reading, #project-port {
+  .work, #internships, #villa, #port-reading, #project-port {
     scroll-margin-top: .5rem;
   }
 }

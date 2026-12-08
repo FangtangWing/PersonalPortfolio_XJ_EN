@@ -7,7 +7,7 @@
   <meta name="description" content="About Xiaolan Ji, a technical artist studying Games at the University of Utah.">
   <title>About Me / Xiaolan Ji</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=work-sections-1">
+  <link rel="stylesheet" href="./style.css?v=internships-1">
 </head>
 <body id="top">
   <a href="#about" class="skip">Skip to About Me</a>
@@ -27,23 +27,34 @@
       </figure>
       <div class="bio-text">
         <p>I’m pursuing a B.S. in Games at the University of Utah. On our capstone horror game, I worked on HLSL shaders for pixelation and affine texture mapping and built a cable-generation tool in Unreal Engine.</p>
-        <div class="bio-actions"><a class="text-link" href="./?project=horror#team">See the capstone project</a><a class="text-link villa-link" href="#villa">See the villa study</a></div>
+        <div class="bio-actions"><a class="text-link" href="./?project=horror#team">See the capstone project</a><a class="text-link" href="#internships">See internships</a></div>
       </div>
     </header>
-    <section class="experience" aria-labelledby="experience-title">
+    <section class="experience" id="internships" aria-labelledby="experience-title">
       <h2 id="experience-title">Internships<span>.</span></h2>
       <article class="engagement" id="villa">
-        <p class="date"><span>Jul–Aug</span><strong>2026</strong></p>
-        <div class="position"><h3>PCG Technical Artist Intern</h3><p>Anke Innovation Technology Co., Ltd.</p></div>
-        <p class="assignment">I turned architectural layout data into splines for a villa generator. In Unreal Engine 5, I used PCG to place wall modules and Geometry Script to shape roofs and lay out their tiles.</p>
-        <figure class="bio-figure villa-study">
-          <img src="./media/villa-axon.png" width="1300" height="850" loading="lazy" alt="Illustrative axonometric drawing of a villa, with its roof, modular walls and L-shaped footprint separated.">
-        </figure>
+        <p class="date"><span>Jul&ndash;Aug</span><strong>2026</strong></p>
+        <div class="position">
+          <h3>PCG Technical Artist Intern</h3>
+          <p>Anker Innovations</p>
+          <p class="internship-location">Changsha, China</p>
+        </div>
+        <div class="assignment">
+          <p>I built a procedural villa generator in Unreal Engine 5. I converted architectural semantic maps into spline points and used PCG to generate modular walls. I implemented spline expansion in C++, using Houdini&rsquo;s PolyExpand2D as a reference, and used Geometry Script to build sloped roofs from footprint centroids and centerlines and lay out roof tiles.</p>
+          <p>I used mesh instancing and dynamic mesh pooling to support repeated generation at scale.</p>
+        </div>
       </article>
       <article class="engagement">
-        <p class="date"><span>Jan–Feb</span><strong>2025</strong></p>
-        <div class="position"><h3>Unreal Engine Environment Design Intern</h3><p>Perfect World Education</p></div>
-        <p class="assignment">I built environments with procedural materials and vertex-shader fog, then captured cinematics in Sequencer and edited the footage in Premiere Pro.</p>
+        <p class="date"><span>Jan&ndash;Feb</span><strong>2026</strong></p>
+        <div class="position">
+          <h3>Unreal Engine Environment Design Intern</h3>
+          <p>Perfect World Education</p>
+          <p class="internship-location">Remote</p>
+        </div>
+        <div class="assignment">
+          <p>I broke down design briefs into scene requirements and asset lists, then assembled narrative environments in Unreal Engine 5 using external assets. I created post-process fog to give the levels an apocalyptic atmosphere.</p>
+          <p>I recorded cinematics in Unreal Sequencer and edited the footage in Premiere Pro for final delivery.</p>
+        </div>
       </article>
     </section>
   </main>
