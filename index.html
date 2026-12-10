@@ -7,7 +7,7 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=renderer-details">
+  <link rel="stylesheet" href="./style.css?v=project-detail-scroll">
   <script src="./site.js?v=practice-index-1" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
@@ -123,7 +123,7 @@
               </video>
             </figure>
           </div>
-          <section data-breakdown aria-labelledby="renderer-breakdown-title" hidden>
+          <section data-breakdown aria-labelledby="renderer-breakdown-title" tabindex="0" hidden>
             <header class="port-reading-head"><h4 id="renderer-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=renderer#renderer-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
             <div id="renderer-breakdown-copy">
               <p>I developed this renderer for my personal portfolio and applications to graduate programs in technical art. This project contains approximately 932 lines of code, excluding comments and blank lines. The core implementation is concentrated in three files: [Geometry.h](Geometry.h), [Renderer.cpp](Renderer.cpp), and [Shader.h](Shader.h). I implemented a Physically Based Rendering (PBR) lighting model and a CPU ray-tracing pipeline in C++, balancing visual quality and computational cost in reflection sampling and shadow processing. These designs and implementations demonstrate my graphics programming skills and understanding of the rendering pipeline. They also show my solid foundation in shading and potential for shader development. This document has five sections explaining the renderer&apos;s key algorithms and design trade-offs.</p>
@@ -240,7 +240,7 @@
               </video>
             </figure>
           </div>
-          <section id="elysium-breakdown" data-breakdown aria-labelledby="elysium-breakdown-title" hidden>
+          <section id="elysium-breakdown" data-breakdown aria-labelledby="elysium-breakdown-title" tabindex="0" hidden>
             <header class="port-reading-head"><h4 id="elysium-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=elysium#elysium-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
             <section class="port-chapter" id="elysium-water">
               <h5>Water material</h5>
@@ -340,7 +340,7 @@
               </video>
             </figure>
           </div>
-          <section id="beach-breakdown" data-breakdown aria-labelledby="beach-breakdown-title" hidden>
+          <section id="beach-breakdown" data-breakdown aria-labelledby="beach-breakdown-title" tabindex="0" hidden>
             <header class="port-reading-head"><h4 id="beach-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=beach#beach-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
             <section class="port-chapter" id="beach-generator">
               <h5>Houdini crystal generator</h5>
@@ -470,7 +470,7 @@
               </video>
             </figure>
           </div>
-          <section id="port-breakdown" data-breakdown aria-labelledby="port-breakdown-heading" hidden>
+          <section id="port-breakdown" data-breakdown aria-labelledby="port-breakdown-heading" tabindex="0" hidden>
             <header class="port-reading-head">
               <h4 id="port-breakdown-heading" tabindex="-1">Project details</h4>
               <a class="port-back" href="?project=port#port-reading"><span aria-hidden="true">&larr;</span> Back to overview</a>
@@ -591,9 +591,8 @@
       <article role="tabpanel" class="project-panel panel-horror case-panel" id="project-horror" aria-labelledby="tab-horror" tabindex="0">
         <div class="project-gallery" role="group" aria-label="“Horror Game” project images">
           <div class="photo-stack">
-            <a class="photo-card" data-photo-id="H1" href="./media/H1.webp" aria-label="Open H1 at full size"><img src="./media/H1.webp" width="1440" height="810" loading="lazy" decoding="async" alt="Dim light picks out a narrow passage between rows of server racks in the office level."></a>
-            <a class="photo-card" data-photo-id="H2" href="./media/H2.webp" aria-label="Open H2 at full size"><img src="./media/H2.webp" width="1440" height="810" loading="lazy" decoding="async" alt="Two blue cable runs bend around corners in the Geometry Script test level."></a>
-            <a class="photo-card" data-photo-id="H3" href="./media/H3.webp" aria-label="Open H3 at full size"><img src="./media/H3.webp" width="1440" height="810" loading="lazy" decoding="async" alt="A single frame from the flicker test shows a pool of light on a curved wall."></a>
+            <a class="photo-card" data-photo-id="H1" href="./media/horror-h1.webp" aria-label="Enlarge H1"><img src="./media/horror-h1.webp" width="2559" height="1317" loading="lazy" decoding="async" alt="Snow falls on a snow-covered test scene in Unreal Engine."></a>
+            <a class="photo-card" data-photo-id="H0" href="./media/horror-h0.webp" aria-label="Enlarge H0"><img src="./media/horror-h0.webp" width="2559" height="1366" loading="lazy" decoding="async" alt="Unreal Engine graph for the pixelation post-process material."></a>
           </div>
         </div>
         <header class="project-heading"><h3>“Horror Game”</h3><p class="project-role">Technical Artist</p></header>
@@ -611,21 +610,36 @@
               <a class="port-open" href="?project=horror&amp;view=details#horror-reading">Project details <span aria-hidden="true">&nearr;</span></a>
             </div>
           </div>
-          <section data-breakdown aria-labelledby="horror-breakdown-title" hidden>
+          <section data-breakdown aria-labelledby="horror-breakdown-title" tabindex="0" hidden>
             <header class="port-reading-head"><h4 id="horror-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=horror#horror-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
             <section class="port-chapter">
-              <h5>Procedural cables</h5>
-              <p>I built a cable tool with Unreal Geometry Script. These two instances follow different bends in the test level.</p>
+              <h5>Snow effects</h5>
+              <figure class="port-plate" data-preview-group>
+                <a href="./media/horror-h2.webp" aria-label="Enlarge H2"><img src="./media/horror-h2.webp" width="2559" height="1367" loading="lazy" decoding="async" alt="Blueprint graph for the snow effect in Unreal Engine."></a>
+              </figure>
               <figure class="port-plate">
-                <a href="./media/H2.webp" data-gallery-id="H2" aria-label="Enlarge H2"><img src="./media/H2.webp" width="1440" height="810" loading="lazy" decoding="async" alt="Two blue cable runs bend around corners in the Geometry Script test level."></a>
+                <video controls playsinline preload="none" width="1920" height="1080" poster="./media/horror-h1.webp" aria-label="Snow effect demonstration in Unreal Engine">
+                  <source src="./media/horror-hv1.mp4" type="video/mp4">
+                  <a href="./media/horror-hv1.mp4">Download the snow effect demonstration</a>
+                </video>
               </figure>
             </section>
             <section class="port-chapter">
-              <h5>Lighting</h5>
-              <p>I worked with the artists to shape the flicker using a light function and a curve. The light is isolated against a curved wall here so its falloff is visible.</p>
-              <figure class="port-plate">
-                <a href="./media/H3.webp" data-gallery-id="H3" aria-label="Enlarge H3"><img src="./media/H3.webp" width="1440" height="810" loading="lazy" decoding="async" alt="A single frame from the flicker test shows a pool of light on a curved wall."></a>
+              <h5>PSX-style texture mapping</h5>
+              <figure class="port-plate" data-preview-group>
+                <a href="./media/horror-h3.webp" aria-label="Enlarge H3"><img src="./media/horror-h3.webp" width="2553" height="1368" loading="lazy" decoding="async" alt="Unreal Engine material graph for PSX-style texture mapping."></a>
               </figure>
+              <figure class="port-plate" data-preview-group>
+                <a href="./media/horror-h4.webp" aria-label="Enlarge H4"><img src="./media/horror-h4.webp" width="2559" height="1367" loading="lazy" decoding="async" alt="Two green checkerboard cubes in an Unreal Engine texture-mapping test."></a>
+              </figure>
+            </section>
+            <section class="port-chapter">
+              <h5>Procedural cables</h5>
+              <p>I built a cable tool with Unreal Geometry Script.</p>
+            </section>
+            <section class="port-chapter">
+              <h5>Lighting</h5>
+              <p>I worked with the artists to shape the flicker using a light function and a curve.</p>
             </section>
           </section>
         </div>
@@ -634,6 +648,7 @@
         <div class="project-gallery" role="group" aria-label="Tetris project images">
           <div class="photo-stack">
             <a class="photo-card" data-photo-id="T1" href="./media/T1.webp" aria-label="View the full Tetris screenshot"><img src="./media/T1.webp" width="2559" height="1367" loading="lazy" decoding="async" alt="A yellow square falls on the Tetris board in Unreal Engine, with keyboard controls on the left and the next three pieces on the right."></a>
+            <a class="photo-card" data-photo-id="T2" href="./media/T2.webp" aria-label="Enlarge T2"><img src="./media/T2.webp" width="2559" height="1368" loading="lazy" decoding="async" alt="Grouped nodes in the BP_Block Blueprint for falling Tetris pieces."></a>
           </div>
         </div>
         <header class="project-heading"><h3>Tetris</h3><p class="project-role">Lead Programmer</p></header>
@@ -651,7 +666,7 @@
               <a class="port-open" href="?project=tetris&amp;view=details#tetris-reading">Project details <span aria-hidden="true">&nearr;</span></a>
             </div>
           </div>
-          <section data-breakdown aria-labelledby="tetris-breakdown-title" hidden>
+          <section data-breakdown aria-labelledby="tetris-breakdown-title" tabindex="0" hidden>
             <header class="port-reading-head"><h4 id="tetris-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=tetris#tetris-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
             <section class="port-chapter">
               <h5>Movement and rotation</h5>
@@ -660,6 +675,9 @@
             <section class="port-chapter">
               <h5>Clearing rows</h5>
               <p>I used a Blueprint Interface to coordinate row clears. When a row fills, the blocks above it move down and the game updates the score and the number of lines cleared.</p>
+              <figure class="port-plate" data-preview-group>
+                <a href="./media/T3.webp" aria-label="Enlarge T3"><img src="./media/T3.webp" width="2559" height="1366" loading="lazy" decoding="async" alt="The BP_LineTrigger Blueprint graph used for clearing rows in Tetris."></a>
+              </figure>
             </section>
           </section>
         </div>

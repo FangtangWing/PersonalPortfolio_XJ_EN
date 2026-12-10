@@ -1080,6 +1080,18 @@ html:has(.image-preview[open]) { overflow: hidden; }
   align-self: start;
   line-height: 1.55;
 }
+.port-reading > [data-breakdown] {
+  max-height: min(70vh, 48rem);
+  max-height: min(70svh, 48rem);
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  padding-inline-end: .65rem;
+}
+.port-reading > [data-breakdown]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 @media (min-width: 701px) {
   .port-reading {
     padding-left: clamp(1rem, 2vw, 2rem);
