@@ -7,7 +7,7 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=9ca078095d">
+  <link rel="stylesheet" href="./style.css?v=a187734e1a">
   <script src="./site.js?v=71d8fa7799" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
@@ -560,7 +560,7 @@
           </span>
         </button>
         <button type="button" role="tab" class="entry" id="tab-news-today" aria-controls="project-news-today" aria-selected="false" tabindex="-1">
-          <span class="entry-image"><img src="./media/news-today-index.webp?v=bc613b7cf2" width="1560" height="585" loading="lazy" decoding="async" alt=""></span>
+          <span class="entry-image"><img src="./media/news-today-title.png" width="2559" height="1439" loading="lazy" decoding="async" alt=""></span>
           <span class="entry-label">
             <span class="entry-title">News Today</span>
             <span class="entry-role"><span>Gameplay Programmer</span></span>
@@ -664,8 +664,8 @@
       <article role="tabpanel" class="project-panel panel-news-today case-panel" id="project-news-today" aria-labelledby="tab-news-today" tabindex="0" hidden>
         <div class="project-gallery" role="group" aria-label="News Today project images">
           <div class="photo-stack">
+            <a class="photo-card" data-photo-id="news-title" href="./media/news-today-title.png" aria-label="Enlarge the News Today title screen"><img src="./media/news-today-title.png" width="2559" height="1439" loading="lazy" decoding="async" alt="The newspaper title hangs above Start and Exit on an illustrated town street."></a>
             <a class="photo-card" data-photo-id="news-desk" href="./media/news-today-cover.png" aria-label="Enlarge the newspaper editing desk"><img src="./media/news-today-cover.png" width="2559" height="1439" loading="lazy" decoding="async" alt="The Day 3 editing desk with a headline and bookstore photo on the front page, alternative clippings on the right, and a rubber stamp."></a>
-            <a class="photo-card" data-photo-id="news-layout" href="./media/news-today-layout.webp" aria-label="Enlarge the headline placement code"><img src="./media/news-today-layout.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="GML code returns the previous headline to its starting position and records the new selection."></a>
           </div>
         </div>
         <header class="project-heading"><h3>News Today</h3><p class="project-role">Gameplay Programmer</p><p class="case-dates" title="First GameMaker project commit through the team’s last update"><time datetime="2026-02-21">Feb. 21</time> &ndash; <time datetime="2026-08-18">Aug. 18, 2026</time> &middot; 178 days</p></header>
@@ -687,16 +687,10 @@
             <section class="port-chapter">
               <h5>Laying out the front page</h5>
               <p>I kept the grab point under the cursor as players dragged a clipping. If they dropped it outside its slot, it returned to the desk. Replacing a headline sent the previous one back and passed the new choice to the team&rsquo;s world-state system.</p>
-              <figure class="port-plate" data-preview-group>
-                <a href="./media/news-today-layout.webp" aria-label="Enlarge the GML excerpt for replacing a headline"><img src="./media/news-today-layout.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Lines 24 to 38 of the headline Step event replace the item in an occupied slot and pass the choice to scr_world_pick."></a>
-              </figure>
             </section>
             <section class="port-chapter">
               <h5>Stamping the edition</h5>
               <p>When the player released the stamp, my code checked whether it landed in the seal area and whether the headline and photo slots were both filled. A valid stamp left a print on the page and triggered the team&rsquo;s end-of-day routine. I added separate sounds for successful and unsuccessful attempts.</p>
-              <figure class="port-plate" data-preview-group>
-                <a href="./media/news-today-publish.webp" aria-label="Enlarge the GML excerpt for stamp validation"><img src="./media/news-today-publish.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Lines 13 to 28 of the stamp Step event check the drop position and both newspaper slots before creating the print."></a>
-              </figure>
             </section>
           </section>
         </div>

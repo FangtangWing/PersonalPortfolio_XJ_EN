@@ -550,6 +550,7 @@ a:focus-visible, button:focus-visible {
 #tab-port img { object-position: 50% 35%; }
 #tab-beach img { object-position: center 85%; }
 #tab-horror img { object-position: center 40%; }
+#tab-news-today img { object-position: left 6%; }
 .entry-label {
   position: relative;
   display: block;

@@ -1,0 +1,20 @@
+name: Portfolio media check
+
+on:
+  push:
+    branches: [main]
+    paths: ['*.html', 'media/**', 'scripts/check_media.py', '.github/workflows/portfolio-media.yml']
+  pull_request:
+    paths: ['*.html', 'media/**', 'scripts/check_media.py', '.github/workflows/portfolio-media.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-media:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check media links and News Today gallery
+        run: python3 scripts/check_media.py
