@@ -102,7 +102,7 @@
         </header>
         <div class="port-reading" id="renderer-reading" data-project-reader="renderer">
           <div data-overview>
-            <p>Three spheres share the same lights in this CPU ray tracer. Changing roughness, metallic response and transmission lets me compare how a matte surface, a polished metal and glass respond to the same scene.</p>
+            <p>This is a C++ Physically Based Rendering (PBR) renderer written by Xiaolan Ji. It performs ray tracing on the CPU and generates 640×360-pixel images. The scene uses three spheres under the same lighting to demonstrate how Base Color, Roughness, Metallic, and Transmission affect material appearance. The project uses the Lambert model to compute the diffuse Bidirectional Reflectance Distribution Function (BRDF) and the Cook-Torrance microfacet model to compute the specular BRDF. To approximately conserve energy, the renderer adjusts the diffuse contribution to direct lighting based on Fresnel reflectance and the material’s metallic value. It also implements roughness-controlled metal reflections, reflection and refraction for transparent materials, light attenuation, and shadow softening to balance visual quality and computational cost. The interactive window is built with Win32. Users can press the number keys 1 to 5 to turn off the spotlight or change its colors, and use the Q/E keys to orbit the camera left or right around the origin and view the lighting on different materials from different angles.</p>
             <div class="project-highlights">
               <ul class="project-keywords" role="list" aria-label="Project keywords">
                 <li>C++</li>
