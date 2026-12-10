@@ -1098,6 +1098,21 @@ html:has(.image-preview[open]) { overflow: hidden; }
     border-left: 1px solid var(--rule);
   }
 }
+@media (min-width: 701px) {
+  #work .port-reading:has(> [data-breakdown]:not([hidden])) {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    align-self: stretch;
+  }
+
+  #work .port-reading > [data-breakdown]:not([hidden]) {
+    /* Let the gallery extend the project row while the details scroll inside it. */
+    contain: size;
+    max-height: none;
+    min-height: min(70vh, 48rem);
+    min-height: min(70svh, 48rem);
+  }
+}
 .port-actions, .port-reading-head {
   display: flex;
   align-items: baseline;
