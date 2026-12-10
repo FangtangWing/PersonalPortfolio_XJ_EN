@@ -7,8 +7,8 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=personal-detail-bottom">
-  <script src="./site.js?v=practice-index-1" defer></script>
+  <link rel="stylesheet" href="./style.css?v=reader-back-to-top">
+  <script src="./site.js?v=reader-back-to-top" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
   <script src="./sphere-motion.js?v=rotating-sphere" defer></script>
@@ -133,13 +133,11 @@
                 <p class="renderer-equation"><span><i>P(t) = O + </i><i>tD</i></span></p>
                 <p>HitSphere() computes ray-sphere intersections. Let C be the sphere&apos;s center and r its radius. An intersection satisfies ||P(t) - C||² = r². Expanding this expression gives a quadratic equation in t: a*t² + b*t + c=0. The discriminant determines whether real roots exist. If there are positive roots, the smallest is selected to give the nearest intersection. For transparent materials, when a ray starts inside the sphere, the function selects the only positive root to find the point where the ray exits the sphere.</p>
                 <p>HitPlane() computes the intersection of a ray with a horizontal plane at a fixed height. When the ray direction&apos;s vertical (z) component is nonzero, the function checks whether t = (plane.height - ray.origin.z) / ray.vector.z is greater than 0. This identifies an intersection ahead of the ray origin. GetPoint() then computes its three-dimensional coordinates. After a hit, the function stores the parameter t, intersection position (position), surface normal (normal), surface material pointer (const Material*material), and a flag indicating whether the ray hits the front of the surface (frontFace) in the HitRecord{} structure. HitSceneCheck() in [Renderer.cpp](Renderer.cpp) then compares the intersections with scene objects and selects the nearest one ahead of the ray origin for shading.</p>
-                <div class="project-footer"><a href="#top">Back to top</a></div>
               </section>
               <section class="port-chapter">
                 <h5>Materials and lighting calculations</h5>
                 <p>[Geometry.h](Geometry.h) defines materials, point lights, and spotlights. The material structure currently contains six member variables: baseColor, roughness, metallic, specularStrength, transmission, and ior. Point lights are defined by position, lightColor, and intensity. Spotlights additionally have direction, innerHalfAngleDegrees, and outerHalfAngleDegrees.</p>
                 <p>[Shader.h](Shader.h) implements uniform ambient lighting. For direct lighting, the project uses the Lambert model to compute the diffuse Bidirectional Reflectance Distribution Function (BRDF) and the Cook-Torrance microfacet model to compute the specular BRDF. Diffuse energy is approximately weighted by (1 - <i>F</i>) * (1 - <i>m</i>). [Renderer.cpp](Renderer.cpp) computes the diffuse and specular contributions of each light separately, then combines them in Shade () for final shading.</p>
-                <div class="project-footer"><a href="#top">Back to top</a></div>
               </section>
               <section class="port-chapter">
                 <h5>Lighting models</h5>
@@ -175,7 +173,6 @@
                 <p><strong>Spotlight</strong></p>
                 <p>Spotlights extend point lights with direction, innerHalfAngleDegrees, and outerHalfAngleDegrees. SpotAngleAttenuation() in [Renderer.cpp](Renderer.cpp) computes the spotlight attenuation factor using the cosine of the angle between the light-to-intersection direction and the spotlight&apos;s direction. The factor is 1 within the inner cone and decreases smoothly to 0 at the outer cone&apos;s edge.</p>
                 <p>To maintain performance and reduce the ray-intersection calculations needed to soften spotlight shadows, RenderFrame() stores the spotlight contribution for ground pixels in a separate buffer. In screen space, BlurSpotShadow() averages the contributions of ground pixels within a 3×3 neighborhood around each ground pixel. RenderFrame() then adds the blurred result to that pixel&apos;s other color contributions. This softens spotlight shadow edges while preserving the other lighting contributions. It reduces the CPU cost by avoiding additional shadow-ray tracing. The trade-off is that the blur width currently cannot vary naturally with the sphere&apos;s distance from the ground.</p>
-                <div class="project-footer"><a href="#top">Back to top</a></div>
               </section>
               <section class="port-chapter">
                 <h5>Reflection and refraction implementation</h5>
@@ -194,7 +191,6 @@
                 <div class="renderer-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>F</mi><mi> </mi><mo>=</mo><mi> </mi><mo>(</mo><msubsup><mrow><mi>r</mi></mrow><mrow><mi>s</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mi> </mi><mo>+</mo><mi> </mi><msubsup><mrow><mi>r</mi></mrow><mrow><mi>p</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>)</mo><mi> </mi><mi>*</mi><mi> </mi><mn>0.5</mn></math></div>
                 <p>Finally, compute the current glass color:</p>
                 <div class="renderer-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mrow><mi>C</mi></mrow><mrow><mi>g</mi><mi>l</mi><mi>a</mi><mi>s</mi><mi>s</mi></mrow></msub><mi> </mi><mo>=</mo><mi> </mi><msub><mrow><mi>C</mi></mrow><mrow><mi>r</mi></mrow></msub><mi>F</mi><mi> </mi><mo>+</mo><mi> </mi><msub><mrow><mi>C</mi></mrow><mrow><mi>t</mi></mrow></msub><mo>(</mo><mn>1</mn><mi> </mi><mo>-</mo><mi> </mi><mi>F</mi><mo>)</mo></math></div>
-                <div class="project-footer"><a href="#top">Back to top</a></div>
               </section>
               <section class="port-chapter">
                 <h5>Combining lighting contributions</h5>
@@ -204,12 +200,11 @@
                 <p>Here, <i>C</i><sub><i>reflection</i></sub> is the scene color reflected by the metal surface, obtained by tracing reflection rays. It corresponds to reflectionColor in the code. The variable <i>w</i> corresponds to glassContribution.refractionWeight and is the blending weight of the glass contribution in the final color. If the hit material is nonmetallic, transmission is greater than 0, and the ray-tracing depth limit has not been reached, w is set to the material&apos;s transmission value, clamped to the range 0 to 1. Otherwise, <i>w</i> is 0. <i>C</i><sub><i>glass</i></sub> blends the glass&apos; s reflected and refracted colors according to Fresnel reflectance and corresponds to glassContribution.refractionColor. For opaque materials with transmission = 0, <i>w</i> = 0, and the formula simplifies to:</p>
                 <div class="renderer-equation"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mrow><mi>C</mi></mrow><mrow><mi>f</mi><mi>i</mi><mi>n</mi><mi>a</mi><mi>l</mi></mrow></msub><mi> </mi><mo>=</mo><mi> </mi><msub><mrow><mi>C</mi></mrow><mrow><mi>a</mi><mi>m</mi><mi>b</mi><mi>i</mi><mi>e</mi><mi>n</mi><mi>t</mi></mrow></msub><mi> </mi><mo>+</mo><mi> </mi><msub><mrow><mi>C</mi></mrow><mrow><mi>d</mi><mi>i</mi><mi>f</mi><mi>f</mi><mi>u</mi><mi>s</mi><mi>e</mi></mrow></msub><mi> </mi><mo>+</mo><mi> </mi><msub><mrow><mi>C</mi></mrow><mrow><mi>s</mi><mi>p</mi><mi>e</mi><mi>c</mi><mi>u</mi><mi>l</mi><mi>a</mi><mi>r</mi></mrow></msub><mi> </mi><mo>+</mo><mi> </mi><msub><mrow><mi>C</mi></mrow><mrow><mi>r</mi><mi>e</mi><mi>f</mi><mi>l</mi><mi>e</mi><mi>c</mi><mi>t</mi><mi>i</mi><mi>o</mi><mi>n</mi></mrow></msub></math></div>
                 <p>The renderer combines lighting, reflected colors, and refracted colors in linear RGB space. After blurring the spotlight contribution on the ground, it calls LinearToDisplayChannel () to convert each channel to an 8-bit sRGB value, then displays the result in the Win32 window.</p>
-                <div class="project-footer"><a href="#top">Back to top</a></div>
               </section>
             </div>
           </section>
+          <button class="reader-back-to-top" type="button">Back to top</button>
         </div>
-        <footer class="project-footer"><a href="#top">Back to top</a></footer>
       </article>
       <article role="tabpanel" class="project-panel panel-elysium case-panel" id="project-elysium" aria-labelledby="tab-elysium" tabindex="0" hidden>
         <div class="project-gallery" role="group" aria-label="Elysium project images">
@@ -304,8 +299,8 @@
               </figure>
             </section>
           </section>
+          <button class="reader-back-to-top" type="button">Back to top</button>
         </div>
-        <footer class="project-footer"><a href="#top">Back to top</a></footer>
       </article>
       <article role="tabpanel" class="project-panel panel-beach case-panel" id="project-beach" aria-labelledby="tab-beach" tabindex="0" hidden>
         <div class="project-gallery" role="group" aria-label="Procedural Beach project images">
@@ -420,8 +415,8 @@
               </figure>
             </section>
           </section>
+          <button class="reader-back-to-top" type="button">Back to top</button>
         </div>
-        <footer class="project-footer"><a href="#top">Back to top</a></footer>
       </article>
       <article role="tabpanel" class="project-panel panel-port" id="project-port" aria-labelledby="tab-port" tabindex="0" hidden>
         <div class="project-gallery" role="group" aria-label="Project images">
@@ -538,8 +533,8 @@
               </figure>
             </section>
           </section>
+          <button class="reader-back-to-top" type="button">Back to top</button>
         </div>
-        <footer class="project-footer"><a href="#top">Back to top</a></footer>
       </article>
       <article role="tabpanel" class="project-panel panel-valley case-panel" id="project-valley" aria-labelledby="tab-valley" tabindex="0" hidden>
         <div class="project-gallery" role="group" aria-label="PCGS Valley project images">

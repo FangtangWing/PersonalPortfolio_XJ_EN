@@ -1101,7 +1101,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
 @media (min-width: 701px) {
   #work .port-reading:has(> [data-breakdown]:not([hidden])) {
     display: grid;
-    grid-template-rows: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
     align-self: stretch;
   }
 
@@ -1212,7 +1212,6 @@ html:has(.image-preview[open]) { overflow: hidden; }
 .port-chapter p { margin: .5rem 0 .9rem; }
 #renderer-breakdown-copy { overflow-wrap: anywhere; }
 #renderer-breakdown-copy h5 { text-wrap: balance; }
-#renderer-breakdown-copy .project-footer { text-align: right; }
 #renderer-breakdown-copy .renderer-equation {
   display: flex;
   justify-content: safe center;
@@ -1558,7 +1557,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
   grid-row: -1;
   justify-self: end;
 }
-.project-footer a {
+.project-footer a, .reader-back-to-top {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
@@ -1567,6 +1566,17 @@ html:has(.image-preview[open]) { overflow: hidden; }
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+
+.reader-back-to-top {
+  display: block;
+  width: max-content;
+  margin: .35rem 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.port-reading > [data-breakdown][hidden] + .reader-back-to-top { display: none; }
 
 .case-panel .case-dates { margin: .35rem 0 0; font: .8rem/1.5 var(--mono); }
 .case-panel [data-overview] > p { margin: 0 0 .85rem; line-height: 1.55; }

@@ -70,6 +70,12 @@ function setReaderView(reader, open) {
 for (const reader of readers) {
   const openLink = reader.querySelector('.port-open');
   const backLink = reader.querySelector('.port-back');
+  reader.querySelector('.reader-back-to-top')?.addEventListener('click', () => {
+    const breakdown = reader.querySelector('[data-breakdown]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    breakdown.focus({ preventScroll: true });
+    breakdown.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+  });
   for (const link of [openLink, backLink]) {
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
