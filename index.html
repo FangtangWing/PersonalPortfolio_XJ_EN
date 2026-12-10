@@ -7,7 +7,7 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=reader-back-to-top">
+  <link rel="stylesheet" href="./style.css?v=reader-back-to-top-news-today">
   <script src="./site.js?v=reader-back-to-top" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
@@ -580,7 +580,13 @@
             <span class="entry-role"><span>Lead Programmer</span></span>
           </span>
         </button>
-        <span class="entry-image reserved" aria-hidden="true"></span>
+        <button type="button" role="tab" class="entry" id="tab-news-today" aria-controls="project-news-today" aria-selected="false" tabindex="-1">
+          <span class="entry-image"><img src="./media/news-today-index.webp" width="1040" height="390" loading="lazy" decoding="async" alt=""></span>
+          <span class="entry-label">
+            <span class="entry-title">News Today</span>
+            <span class="entry-role"><span>Gameplay Programmer</span></span>
+          </span>
+        </button>
         <span class="entry-image reserved" aria-hidden="true"></span>
       </div>
       <article role="tabpanel" class="project-panel panel-horror case-panel" id="project-horror" aria-labelledby="tab-horror" tabindex="0">
@@ -672,6 +678,46 @@
               <p>I used a Blueprint Interface to coordinate row clears. When a row fills, the blocks above it move down and the game updates the score and the number of lines cleared.</p>
               <figure class="port-plate" data-preview-group>
                 <a href="./media/T3.webp" aria-label="Enlarge T3"><img src="./media/T3.webp" width="2559" height="1366" loading="lazy" decoding="async" alt="The BP_LineTrigger Blueprint graph used for clearing rows in Tetris."></a>
+              </figure>
+            </section>
+          </section>
+        </div>
+      </article>
+      <article role="tabpanel" class="project-panel panel-news-today case-panel" id="project-news-today" aria-labelledby="tab-news-today" tabindex="0" hidden>
+        <div class="project-gallery" role="group" aria-label="News Today project images">
+          <div class="photo-stack">
+            <a class="photo-card" data-photo-id="news-desk" href="./media/news-today-cover.webp" aria-label="Enlarge the newspaper editing desk"><img src="./media/news-today-cover.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="The Day 3 editing desk with a headline and bookstore photo on the front page, alternative clippings on the right, and a rubber stamp."></a>
+            <a class="photo-card" data-photo-id="news-layout" href="./media/news-today-layout.webp" aria-label="Enlarge the headline placement code"><img src="./media/news-today-layout.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="GML code returns the previous headline to its starting position and records the new selection."></a>
+          </div>
+        </div>
+        <header class="project-heading"><h3>News Today</h3><p class="project-role">Gameplay Programmer</p><p class="case-dates" title="First GameMaker project commit through the team’s last update"><time datetime="2026-02-21">Feb. 21</time> &ndash; <time datetime="2026-08-18">Aug. 18, 2026</time> &middot; 178 days</p></header>
+        <div class="port-reading" id="news-today-reading" data-project-reader="news-today">
+          <div data-overview>
+            <p>In News Today, you edit a small-town newspaper. Each day you choose a headline and a photo, lay them out on the front page, and stamp the paper to publish it. What you print affects the town.</p>
+            <p>I programmed the editing desk in GameMaker, from dragging a headline into place to checking that the page is ready for the stamp. I built the town tutorial and wrote the next-day messages that tell players how the town is responding to their coverage.</p>
+            <div class="project-highlights">
+              <ul class="project-keywords" role="list" aria-label="Project keywords">
+                <li>GameMaker Language (GML)</li>
+                <li>Drag-and-drop layout</li>
+                <li>Stamp to publish</li>
+              </ul>
+              <a class="port-open" href="?project=news-today&amp;view=details#news-today-reading">Project details <span aria-hidden="true">&nearr;</span></a>
+            </div>
+          </div>
+          <section data-breakdown aria-labelledby="news-today-breakdown-title" tabindex="0" hidden>
+            <header class="port-reading-head"><h4 id="news-today-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=news-today#news-today-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
+            <section class="port-chapter">
+              <h5>Laying out the front page</h5>
+              <p>I kept the grab point under the cursor as players dragged a clipping. If they dropped it outside its slot, it returned to the desk. Replacing a headline sent the previous one back and passed the new choice to the team&rsquo;s world-state system.</p>
+              <figure class="port-plate" data-preview-group>
+                <a href="./media/news-today-layout.webp" aria-label="Enlarge the GML excerpt for replacing a headline"><img src="./media/news-today-layout.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Lines 24 to 38 of the headline Step event replace the item in an occupied slot and pass the choice to scr_world_pick."></a>
+              </figure>
+            </section>
+            <section class="port-chapter">
+              <h5>Stamping the edition</h5>
+              <p>When the player released the stamp, my code checked whether it landed in the seal area and whether the headline and photo slots were both filled. A valid stamp left a print on the page and triggered the team&rsquo;s end-of-day routine. I added separate sounds for successful and unsuccessful attempts.</p>
+              <figure class="port-plate" data-preview-group>
+                <a href="./media/news-today-publish.webp" aria-label="Enlarge the GML excerpt for stamp validation"><img src="./media/news-today-publish.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Lines 13 to 28 of the stamp Step event check the drop position and both newspaper slots before creating the print."></a>
               </figure>
             </section>
           </section>

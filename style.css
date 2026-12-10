@@ -1591,7 +1591,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
   transform-origin: 37.2% 88.8%;
   transform: scale(5.5);
 }
-.panel-tetris { --case-paper: #eceee9; }
+.panel-tetris, .panel-news-today { --case-paper: #eceee9; }
 .panel-tetris .photo-card {
   --tilt: -4deg;
   --lift-tilt: -2deg;
