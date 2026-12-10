@@ -518,33 +518,6 @@ a:focus-visible, button:focus-visible {
   isolation: isolate;
   margin: .45rem 0 1rem;
 }
-#work .work-index { min-width: 0; }
-.work-categories {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(.32rem, .82vw, .95rem);
-  margin: .45rem 0;
-}
-.work-category {
-  min-height: 44px;
-  padding: .35rem .55rem;
-  border: 1px solid var(--ink);
-  color: var(--ink);
-  background: transparent;
-  font: 900 clamp(1rem, 1.4vw, 1.4rem)/1.05 var(--display);
-  text-wrap: balance;
-}
-.work-category:hover,
-.work-category:focus-visible { text-decoration: underline; text-underline-offset: .15em; }
-.work-category[aria-pressed="true"] {
-  color: white;
-  border-color: var(--red);
-  background: var(--red);
-}
-#work .work-project-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#work .work-project-tabs[hidden],
-#work .work-project-tabs > .entry[hidden] { display: none; }
-.work-category-empty { margin: .8rem 0 1rem; }
 .team-entries { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .reserved {
   background: repeating-linear-gradient(-55deg, #ded9ce 0 1px, transparent 1px 7px);
@@ -649,7 +622,8 @@ a:focus-visible, button:focus-visible {
     gap: .48rem .45rem;
     margin-block: .6rem .85rem;
   }
-  .work-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #work .entry { grid-column: span 2; }
+  #work .entry:nth-last-child(-n + 2) { grid-column: span 3; }
   .team-entries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .entry-image { height: clamp(2.4rem, 10.6vw, 3.6rem); }
   .entry-label { margin-top: .16rem; padding: .18rem .12rem .16rem; }
@@ -1712,15 +1686,14 @@ html:has(.image-preview[open]) { overflow: hidden; }
   background: #eceee9;
   box-shadow: inset 0 -1px var(--rule);
 }
-/* Let the tallest pair set the size even when a shorter pair is selected. */
 .practice-panel {
   grid-area: 1 / 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: repeat(2, 1fr);
+  align-content: start;
   gap: clamp(1.2rem, 2vw, 2rem);
 }
-.practice-panel[hidden] { display: grid; visibility: hidden; }
+.practice-panel[hidden] { display: none; }
 .practice-category { display: none; }
 .practice-study {
   display: grid;
@@ -1781,7 +1754,6 @@ html:has(.image-preview[open]) { overflow: hidden; }
   .practice-tab { grid-template-columns: 1fr; text-align: center; padding: 0; min-height: 3.25rem; }
   .practice-tab-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .practice-display { margin-top: 0; padding: clamp(.65rem, 2vw, 1rem); }
-  .practice-panel { grid-template-rows: auto repeat(2, 1fr); }
   .practice-category {
     display: block;
     color: var(--red);
@@ -1790,8 +1762,6 @@ html:has(.image-preview[open]) { overflow: hidden; }
   }
 }
 @media (max-width: 700px) {
-  .practice-display { grid-template-rows: auto auto auto; row-gap: 1.2rem; }
-  .practice-panel { grid-row: 1 / -1; grid-template-rows: subgrid; }
   .practice-study { display: block; }
   .practice-study h3 { margin: .55rem 0 .35rem; font-size: clamp(1.5rem, 5vw, 2rem); }
 }
