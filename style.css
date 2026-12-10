@@ -550,6 +550,7 @@ a:focus-visible, button:focus-visible {
   height: 100%;
   object-fit: cover;
 }
+#tab-port img { object-position: 50% 35%; }
 .entry-label {
   position: relative;
   display: block;
