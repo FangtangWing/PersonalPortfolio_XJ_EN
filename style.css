@@ -1183,6 +1183,15 @@ html:has(.image-preview[open]) { overflow: hidden; }
 }
 .port-chapter h5 + h6 { margin-top: 0; }
 .port-chapter p { margin: .5rem 0 .9rem; }
+#renderer-breakdown-copy { overflow-wrap: anywhere; }
+#renderer-breakdown-copy h5 { text-wrap: balance; }
+#renderer-breakdown-copy .project-footer { text-align: right; }
+#renderer-breakdown-copy .renderer-equation {
+  display: flex;
+  justify-content: safe center;
+  overflow-x: auto;
+  padding-block: .25rem;
+}
 #port-procedural-cables, #port-c8-study, #port-vertex-painting, #beach-other-materials { scroll-margin-top: 5rem; }
 .port-plate:has(source[srcset$="port-c8-variation.gif"]) picture {
   background: #101719;
