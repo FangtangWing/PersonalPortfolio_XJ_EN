@@ -822,7 +822,8 @@ html:has(.image-preview[open]) { overflow: hidden; }
   text-align: center;
   overflow-wrap: anywhere;
 }
-.preview-stage img {
+.preview-stage img,
+.preview-stage video {
   display: block;
   max-width: 100%;
   max-height: 100%;
@@ -1220,10 +1221,10 @@ html:has(.image-preview[open]) { overflow: hidden; }
   padding-block: .25rem;
 }
 #port-procedural-cables, #port-c8-study, #port-vertex-painting, #beach-other-materials { scroll-margin-top: 5rem; }
-.port-plate:has(source[srcset$="port-c8-variation.gif"]) picture {
+.port-plate:has(source[srcset*="port-c8-variation-loop.webp"]) picture {
   background: #101719;
 }
-.port-plate:has(source[srcset$="port-c8-variation.gif"]) img {
+.port-plate:has(source[srcset*="port-c8-variation-loop.webp"]) img {
   max-height: 32rem;
   object-fit: contain;
 }
@@ -1729,3 +1730,18 @@ html:has(.image-preview[open]) { overflow: hidden; }
   .practice-tab-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .practice-display { margin-top: 0; padding: clamp(.65rem, 2vw, 1rem); }
 }
+
+.study-source { margin: 0; }
+.study-source a { text-decoration: underline; text-underline-offset: .16em; }
+.shader-comparison { min-width: 0; margin: 0; }
+.shader-comparison video { display: block; width: 100%; height: auto; background: var(--ink); }
+.shader-labels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: .4rem 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font: 600 clamp(.72rem, 1.12vw, 1rem)/1.25 var(--sans);
+}
+.shader-labels a { display: block; padding: .35rem 0; text-decoration: underline; text-underline-offset: .18em; }

@@ -116,6 +116,34 @@ if (location.hash === '#work' && new URLSearchParams(location.search).get('proje
 selectProjectFromAddress();
 window.addEventListener('popstate', selectProjectFromAddress);
 
+const reducedMediaMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const motionLoops = document.querySelectorAll('video[data-motion-loop]');
+const visibleLoops = new Set();
+
+function syncLoop(video) {
+  if (!visibleLoops.has(video) || reducedMediaMotion.matches || document.hidden) {
+    video.pause();
+    if (reducedMediaMotion.matches && video.hasAttribute('src')) {
+      video.removeAttribute('src');
+      video.load();
+    }
+    return;
+  }
+  if (!video.hasAttribute('src')) video.src = video.closest('a').href;
+  video.play().catch(() => {});
+}
+
+const visibility = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) visibleLoops.add(entry.target);
+    else visibleLoops.delete(entry.target);
+    syncLoop(entry.target);
+  }
+});
+motionLoops.forEach(video => visibility.observe(video));
+reducedMediaMotion.addEventListener('change', () => motionLoops.forEach(syncLoop));
+document.addEventListener('visibilitychange', () => motionLoops.forEach(syncLoop));
+
 const imagePreview = document.querySelector('.image-preview');
 if (imagePreview && typeof imagePreview.showModal === 'function') {
   const frame = imagePreview.querySelector('.preview-frame');
@@ -124,9 +152,20 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
   const next = imagePreview.querySelector('.preview-next');
   const status = imagePreview.querySelector('.preview-status');
   const caption = imagePreview.querySelector('.preview-caption');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const image = new Image();
   image.decoding = 'async';
+  const video = document.createElement('video');
+  video.controls = true;
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+
+  function releaseVideo() {
+    if (!video.hasAttribute('src')) return;
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  }
   let galleryPhotos = [];
   let photoIndex = 0;
   let opener;
@@ -141,8 +180,20 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
     if (focused === next && next.hidden) (previous.hidden ? close : previous).focus();
     const photo = galleryPhotos[photoIndex];
     imagePreview.classList.toggle('preview-renderer', photo.classList.contains('render-photo'));
-    image.alt = photo.querySelector('img').alt;
-    image.src = reducedMotion.matches && photo.dataset.still ? photo.dataset.still : photo.href;
+    const still = photo.dataset.still;
+    const description = photo.querySelector('img')?.alt || photo.querySelector('video')?.getAttribute('aria-label') || '';
+    releaseVideo();
+    if (photo.hasAttribute('data-clip') && !reducedMediaMotion.matches) {
+      video.setAttribute('aria-label', description);
+      video.poster = still || '';
+      video.src = photo.href;
+      frame.replaceChildren(video);
+      video.play().catch(() => {});
+    } else {
+      image.alt = description;
+      image.src = reducedMediaMotion.matches && still ? still : photo.href;
+      frame.replaceChildren(image);
+    }
     const title = opener.closest('#port-breakdown') ? '' : photo.dataset.caption || '';
     if (caption) {
       caption.textContent = title;
@@ -180,7 +231,6 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
         event.preventDefault();
         galleryPhotos = photos;
         opener = link;
-        frame.replaceChildren(image);
         showPhoto(index);
         imagePreview.showModal();
       });
@@ -195,7 +245,7 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
     }
   }
 
-  reducedMotion.addEventListener('change', () => {
+  reducedMediaMotion.addEventListener('change', () => {
     if (imagePreview.open && galleryPhotos[photoIndex]?.dataset.still) showPhoto(photoIndex);
   });
 
@@ -203,6 +253,7 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
   previous.addEventListener('click', () => showPhoto(photoIndex - 1));
   next.addEventListener('click', () => showPhoto(photoIndex + 1));
   imagePreview.addEventListener('keydown', event => {
+    if (event.target === video) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
@@ -214,6 +265,7 @@ if (imagePreview && typeof imagePreview.showModal === 'function') {
   imagePreview.addEventListener('close', () => {
     if (imagePreview.open) return;
     opener?.focus({ preventScroll: true });
+    releaseVideo();
     frame.replaceChildren();
     image.removeAttribute('src');
     status.textContent = '';
