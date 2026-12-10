@@ -2,6 +2,11 @@ const projectGroups = Array.from(document.querySelectorAll('.entries[role="tabli
   Array.from(list.querySelectorAll('[role="tab"]:enabled'))
 );
 
+const personalTabList = document.querySelector('#personal-project-tabs');
+const personalTabs = projectGroups.find(tabs => tabs[0]?.parentElement === personalTabList);
+const workCategories = Array.from(document.querySelectorAll('.work-category'));
+const workEmpty = document.querySelector('#personal-projects-empty');
+
 function selectProject(tabs, tab, updateAddress = true) {
   for (const item of tabs) {
     const selected = item === tab;
@@ -16,6 +21,7 @@ function selectProject(tabs, tab, updateAddress = true) {
   if (updateAddress) {
     const url = new URL(window.location.href);
     url.searchParams.set('project', tab.id.slice(4));
+    url.searchParams.delete('category');
     const breakdown = document.getElementById(tab.getAttribute('aria-controls')).querySelector('[data-breakdown]');
     if (breakdown && !breakdown.hidden) url.searchParams.set('view', 'details');
     else url.searchParams.delete('view');
@@ -29,29 +35,61 @@ function selectProject(tabs, tab, updateAddress = true) {
 }
 
 for (const tabs of projectGroups) {
-  tabs.forEach((tab, index) => {
+  tabs.forEach(tab => {
     tab.addEventListener('click', () => selectProject(tabs, tab));
     if (tabs.length === 1) return;
     tab.addEventListener('keydown', event => {
+      const visibleTabs = tabs.filter(item => !item.hidden);
+      const visibleIndex = visibleTabs.indexOf(tab);
+      if (visibleTabs.length < 2 || visibleIndex < 0) return;
       let next;
       switch (event.key) {
         case 'ArrowRight':
         case 'ArrowDown':
-          next = (index + 1) % tabs.length;
+          next = (visibleIndex + 1) % visibleTabs.length;
           break;
         case 'ArrowLeft':
         case 'ArrowUp':
-          next = (index + tabs.length - 1) % tabs.length;
+          next = (visibleIndex + visibleTabs.length - 1) % visibleTabs.length;
           break;
         case 'Home': next = 0; break;
-        case 'End': next = tabs.length - 1; break;
+        case 'End': next = visibleTabs.length - 1; break;
         default: return;
       }
       event.preventDefault();
-      selectProject(tabs, tabs[next]);
-      tabs[next].focus();
+      selectProject(tabs, visibleTabs[next]);
+      visibleTabs[next].focus();
     });
   });
+}
+
+function showWorkCategory(button, requestedTab, updateAddress = true) {
+  const category = button.dataset.category;
+  for (const item of workCategories) {
+    item.setAttribute('aria-pressed', String(item === button));
+  }
+  for (const tab of personalTabs) {
+    tab.hidden = tab.dataset.category !== category;
+  }
+
+  const visibleTabs = personalTabs.filter(tab => !tab.hidden);
+  const tab = requestedTab ?? visibleTabs.find(item => item.getAttribute('aria-selected') === 'true') ?? visibleTabs[0];
+  personalTabList.hidden = !tab;
+  workEmpty.hidden = Boolean(tab);
+  selectProject(personalTabs, tab, Boolean(tab) && updateAddress);
+
+  if (!tab && updateAddress) {
+    const url = new URL(window.location.href);
+    url.searchParams.delete('project');
+    url.searchParams.delete('view');
+    url.searchParams.set('category', category);
+    url.hash = 'work';
+    history.replaceState(null, '', url);
+  }
+}
+
+for (const button of workCategories) {
+  button.addEventListener('click', () => showWorkCategory(button));
 }
 
 const readers = document.querySelectorAll('[data-project-reader]');
@@ -101,7 +139,15 @@ function selectProjectFromAddress() {
   for (const reader of readers) {
     setReaderView(reader, requested === reader.dataset.projectReader && params.get('view') === 'details');
   }
+  const personalTab = personalTabs.find(tab => tab.id === 'tab-' + requested);
+  if (personalTab || !requested) {
+    const category = personalTab?.dataset.category ?? params.get('category');
+    const button = workCategories.find(item => item.dataset.category === category) ?? workCategories[0];
+    showWorkCategory(button, personalTab, false);
+  }
+
   for (const tabs of projectGroups) {
+    if (tabs === personalTabs) continue;
     const requestedTab = tabs.find(tab => tab.id === 'tab-' + requested);
     if (requestedTab) selectProject(tabs, requestedTab, false);
     else if (!requested && tabs.length) selectProject(tabs, tabs[0], false);

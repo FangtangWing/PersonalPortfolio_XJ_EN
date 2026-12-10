@@ -7,8 +7,8 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=reader-back-to-top-news-today">
-  <script src="./site.js?v=reader-back-to-top" defer></script>
+  <link rel="stylesheet" href="./style.css?v=personal-project-categories">
+  <script src="./site.js?v=personal-project-categories" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
   <script src="./sphere-motion.js?v=rotating-sphere" defer></script>
@@ -45,44 +45,53 @@
         <span class="section-number">01</span>
         <h2 id="work-title">Personal <span>projects</span></h2>
       </div>
-      <div class="entries" role="tablist" aria-labelledby="work-title" aria-orientation="horizontal">
-        <button type="button" role="tab" class="entry" id="tab-renderer" aria-controls="project-renderer" aria-selected="true" tabindex="0">
-          <span class="entry-image"><img src="./media/pbr-print-2.webp?v=spheres2" width="2559" height="1332" alt=""></span>
-          <span class="entry-label">
-            <span class="entry-title">C++ PBR Renderer</span>
-            <span class="entry-role"><span>Graphics programming</span></span>
-          </span>
-        </button>
-        <button type="button" role="tab" class="entry" id="tab-elysium" aria-controls="project-elysium" aria-selected="false" tabindex="-1">
-          <span class="entry-image"><img src="./media/elysium-index.webp?v=d3d415f245" width="624" height="260" alt=""></span>
-          <span class="entry-label">
-            <span class="entry-title">Elysium</span>
-            <span class="entry-role"><span>Technical Artist</span></span>
-          </span>
-        </button>
-        <button type="button" role="tab" class="entry" id="tab-beach" aria-controls="project-beach" aria-selected="false" tabindex="-1">
-          <span class="entry-image"><img src="./media/beach-index.webp" width="624" height="260" alt=""></span>
-          <span class="entry-label">
-            <span class="entry-title">Procedural Beach</span>
-            <span class="entry-role"><span>Technical Artist</span></span>
-          </span>
-        </button>
-        <button type="button" role="tab" class="entry" id="tab-port" aria-controls="project-port" aria-selected="false" tabindex="-1">
-          <span class="entry-image"><img src="./media/port-c1-index.webp" width="624" height="260" alt=""></span>
-          <span class="entry-label">
-            <span class="entry-title">Cyberpunk Port</span>
-            <span class="entry-role"><span>Environment Artist</span></span>
-          </span>
-        </button>
-        <button type="button" role="tab" class="entry" id="tab-valley" aria-controls="project-valley" aria-selected="false" tabindex="-1">
-          <span class="entry-image"><img src="./media/V1.webp" width="2559" height="1367" loading="lazy" decoding="async" alt=""></span>
-          <span class="entry-label">
-            <span class="entry-title">PCGS Valley</span>
-            <span class="entry-role"><span>Procedural Terrain</span></span>
-          </span>
-        </button>
+      <div class="work-index">
+        <div class="work-categories" role="group" aria-label="Personal project categories">
+          <button type="button" class="work-category" data-category="assets" aria-pressed="true">3D Assets</button>
+          <button type="button" class="work-category" data-category="shaders" aria-pressed="false">Shader Development</button>
+          <button type="button" class="work-category" data-category="procedural" aria-pressed="false">Procedural Studies</button>
+          <button type="button" class="work-category" data-category="game-mechanics-replay" aria-pressed="false">Game Mechanics Replay</button>
+        </div>
+        <div id="personal-project-tabs" class="entries work-project-tabs" role="tablist" aria-label="Projects in this category" aria-orientation="horizontal">
+          <button type="button" role="tab" class="entry" id="tab-port" aria-controls="project-port" aria-selected="true" tabindex="0" data-category="assets">
+            <span class="entry-image"><img src="./media/port-c1-index.webp" width="624" height="260" alt=""></span>
+            <span class="entry-label">
+              <span class="entry-title">Cyberpunk Port</span>
+              <span class="entry-role"><span>Environment Artist</span></span>
+            </span>
+          </button>
+          <button type="button" role="tab" class="entry" id="tab-renderer" aria-controls="project-renderer" aria-selected="false" tabindex="-1" data-category="shaders" hidden>
+            <span class="entry-image"><img src="./media/pbr-print-2.webp?v=spheres2" width="2559" height="1332" alt=""></span>
+            <span class="entry-label">
+              <span class="entry-title">C++ PBR Renderer</span>
+              <span class="entry-role"><span>Graphics programming</span></span>
+            </span>
+          </button>
+          <button type="button" role="tab" class="entry" id="tab-elysium" aria-controls="project-elysium" aria-selected="false" tabindex="-1" data-category="shaders" hidden>
+            <span class="entry-image"><img src="./media/elysium-index.webp?v=d3d415f245" width="624" height="260" alt=""></span>
+            <span class="entry-label">
+              <span class="entry-title">Elysium</span>
+              <span class="entry-role"><span>Technical Artist</span></span>
+            </span>
+          </button>
+          <button type="button" role="tab" class="entry" id="tab-beach" aria-controls="project-beach" aria-selected="false" tabindex="-1" data-category="procedural" hidden>
+            <span class="entry-image"><img src="./media/beach-index.webp" width="624" height="260" alt=""></span>
+            <span class="entry-label">
+              <span class="entry-title">Procedural Beach</span>
+              <span class="entry-role"><span>Technical Artist</span></span>
+            </span>
+          </button>
+          <button type="button" role="tab" class="entry" id="tab-valley" aria-controls="project-valley" aria-selected="false" tabindex="-1" data-category="procedural" hidden>
+            <span class="entry-image"><img src="./media/V1.webp" width="2559" height="1367" loading="lazy" decoding="async" alt=""></span>
+            <span class="entry-label">
+              <span class="entry-title">PCGS Valley</span>
+              <span class="entry-role"><span>Procedural Terrain</span></span>
+            </span>
+          </button>
+        </div>
+        <p id="personal-projects-empty" class="work-category-empty" role="status" hidden>No projects listed yet.</p>
       </div>
-      <article role="tabpanel" class="project-panel panel-renderer case-panel" id="project-renderer" aria-labelledby="tab-renderer" tabindex="0">
+      <article role="tabpanel" class="project-panel panel-renderer case-panel" id="project-renderer" aria-labelledby="tab-renderer" tabindex="0" hidden>
         <div class="project-gallery" role="group" aria-label="Project images">
           <div class="photo-stack">
             <a class="photo-card render-photo" href="./media/pbr-render-1.png?v=spheres2" aria-label="View full-size render, Lighting A">
@@ -418,7 +427,7 @@
           <button class="reader-back-to-top" type="button">Back to top</button>
         </div>
       </article>
-      <article role="tabpanel" class="project-panel panel-port" id="project-port" aria-labelledby="tab-port" tabindex="0" hidden>
+      <article role="tabpanel" class="project-panel panel-port" id="project-port" aria-labelledby="tab-port" tabindex="0">
         <div class="project-gallery" role="group" aria-label="Project images">
           <div class="photo-stack">
             <a class="photo-card" data-photo-id="C1" href="./media/port-c1.png" aria-label="Open C1, Finished harbor courtyard"><img src="./media/port-c1.webp" width="1595" height="1030" loading="lazy" decoding="async" alt="Neon signs and the central doorway light the dock courtyard."></a>
