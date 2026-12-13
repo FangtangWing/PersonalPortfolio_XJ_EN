@@ -239,8 +239,7 @@
             <header class="port-reading-head"><h4 id="elysium-breakdown-title" tabindex="-1">Project details</h4><a class="port-back" href="?project=elysium#elysium-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
             <section class="port-chapter" id="elysium-water">
               <h5>Water material</h5>
-              <p>I wrote an HLSL shader that combines eight layers of waves. The three broadest layers move the mesh through World Position Offset. I calculated surface normals from the slopes of all eight layers so fine ripples break the reflected sky into short strokes of light.</p>
-              <p>I exposed the direction and width of the main highlight so I could place it in the composition without changing the waves.</p>
+              <p>I implemented procedural water materials, combined WPO vertex displacement with procedural wave functions and layered normal maps to create dynamic waves, and developed real-time render-target water reflections and screen-space refraction.</p>
               <figure class="port-plate">
                 <a href="./media/E3.png?v=937ac88033" data-gallery-id="E3" aria-label="Enlarge the Unreal Engine water material graph">
                   <img src="./media/E3.png?v=937ac88033" width="2559" height="1367" loading="lazy" decoding="async" alt="The M_Water material graph in Unreal Engine with a preview of the water surface.">
