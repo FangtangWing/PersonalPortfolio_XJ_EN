@@ -526,7 +526,8 @@ a:focus-visible, button:focus-visible {
   display: grid;
   position: relative;
   align-content: start;
-  grid-template-rows: auto 1fr;
+  /* Keep half a label's height below it as text wraps. */
+  grid-template-rows: auto repeat(3, 1fr);
   min-width: 0;
   min-height: 100%;
   padding: 0;
@@ -539,7 +540,7 @@ a:focus-visible, button:focus-visible {
 }
 .entry-image {
   display: block;
-  height: clamp(3.45rem, 5.4vw, 6.15rem);
+  height: clamp(5.175rem, 8.1vw, 9.225rem);
   overflow: hidden;
   clip-path: polygon(.78rem 0, 100% 0, calc(100% - .78rem) 100%, 0 100%);
 }
@@ -554,17 +555,24 @@ a:focus-visible, button:focus-visible {
 #tab-horror img { object-position: center 40%; }
 #tab-news-today img { object-position: left 6%; }
 .entry-label {
+  grid-row: 2 / span 2;
   position: relative;
   display: block;
   min-width: 0;
   margin-top: .32rem;
   padding: .25rem .35rem .32rem;
   border-top: 2px solid currentColor;
+  background: var(--entry-label-background, transparent);
 }
+.entry::after {
+  content: "";
+  grid-row: 4;
+  background: var(--entry-label-background, transparent);
+}
+.entry[aria-selected="true"] { --entry-label-background: var(--red); }
 .entry[aria-selected="true"] .entry-label {
   color: white;
   border-color: var(--red);
-  background: var(--red);
 }
 .entry-title {
   font: 900 clamp(1.03rem, 1.48vw, 1.75rem)/1.02 var(--display);
@@ -597,12 +605,12 @@ a:focus-visible, button:focus-visible {
 }
 @media (hover: hover) {
   .entry:enabled:hover {
+    --entry-label-background: var(--ink);
     z-index: 2;
     transform: translateY(-2px) scale(1.045);
   }
   .entry:enabled:hover .entry-label {
     color: white;
-    background: var(--ink);
     border-color: var(--ink);
   }
   .entry:enabled:hover .entry-role {
@@ -628,7 +636,7 @@ a:focus-visible, button:focus-visible {
   #work .entry { grid-column: span 2; }
   #work .entry:nth-last-child(-n + 2) { grid-column: span 3; }
   .team-entries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .entry-image { height: clamp(2.4rem, 10.6vw, 3.6rem); }
+  .entry-image { height: clamp(3.6rem, 15.9vw, 5.4rem); }
   .entry-label { margin-top: .16rem; padding: .18rem .12rem .16rem; }
   .entry-title { display: block; font-size: clamp(.95rem, 3.75vw, 1.2rem); }
   .entry-status { font-size: .65rem; }
@@ -957,7 +965,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
 #tab-renderer img {
   width: auto;
   min-width: 100%;
-  height: 225%;
+  height: 150%;
   transform: translate(-50.7%, -54.5%);
 }
 .panel-renderer .render-photo img {
@@ -1156,14 +1164,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
   text-underline-offset: .2em;
 }
 .port-back:hover { color: var(--accent); }
-.port-contents {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: .5rem 1.4rem;
-  padding: .8rem 0;
-}
-.port-contents a, .port-plate figcaption a {
+.port-plate figcaption a {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: .2em;
