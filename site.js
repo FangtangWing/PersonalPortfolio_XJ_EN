@@ -151,6 +151,39 @@ const scrollCueVisibility = new IntersectionObserver(entries => {
 });
 document.querySelectorAll('.project-scroll, .practice-scroll').forEach(cue => scrollCueVisibility.observe(cue));
 
+const practiceIndex = document.querySelector('.practice-index');
+if (practiceIndex) {
+  const practiceTabs = projectGroups.find(tabs => tabs[0]?.closest('#practice'));
+
+  function scrollToPracticeItem(hash, moveFocus = false) {
+    const target = document.getElementById(hash.slice(1));
+    const panel = target?.closest('.practice-panel');
+    if (!panel || panel.hidden) return;
+
+    panel.scrollTop += target.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+    panel.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (moveFocus) target.focus({ preventScroll: true });
+  }
+
+  practiceIndex.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+    const destination = new URL(link.href);
+    const tab = practiceTabs.find(item => item.id === 'tab-' + destination.searchParams.get('project'));
+    if (!tab) return;
+
+    event.preventDefault();
+    selectProject(practiceTabs, tab, false);
+    if (destination.href !== location.href) history.pushState(null, '', destination);
+    scrollToPracticeItem(destination.hash, true);
+  });
+
+  const restorePracticeItem = () => requestAnimationFrame(() => scrollToPracticeItem(location.hash));
+  restorePracticeItem();
+  window.addEventListener('popstate', restorePracticeItem);
+}
+
 const practiceScroll = document.querySelector('.practice-scroll');
 if (practiceScroll) {
   const display = practiceScroll.closest('.practice-display');

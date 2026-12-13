@@ -7,8 +7,8 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=52aec73d62">
-  <script src="./site.js?v=62f661cbdc" defer></script>
+  <link rel="stylesheet" href="./style.css?v=84e06cba57">
+  <script src="./site.js?v=4f9fe8fe26" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
   <script src="./sphere-motion.js?v=rotating-sphere" defer></script>
@@ -772,6 +772,18 @@
         <span class="section-number">03</span>
         <h2 id="practice-title">Personal <span>practice</span></h2>
       </div>
+      <nav class="practice-index" aria-label="Personal Practice index">
+        <a href="?project=assets#practice-hydrant">Fire Hydrant</a>
+        <a href="?project=assets#practice-combat-knife">Combat Knife</a>
+        <a href="?project=shaders#practice-shader-comparison">Shader Development</a>
+        <a href="?project=procedural#practice-stairs">Procedural Stairs HDA</a>
+        <a href="?project=procedural#practice-terrain">Procedural Terrain</a>
+        <a href="?project=procedural#practice-fire">Fire</a>
+        <a href="?project=procedural#practice-flag">Flag</a>
+        <a href="?project=procedural#practice-flow-map">Flow Map</a>
+        <a href="?project=procedural#practice-glass">Glass</a>
+        <a href="?project=designer-material#practice-designer">Substance 3D Designer Material</a>
+      </nav>
       <div class="entries practice-entries" role="tablist" aria-labelledby="practice-title" aria-orientation="vertical">
         <button type="button" role="tab" class="practice-tab" id="tab-assets" aria-controls="project-assets" aria-selected="true" tabindex="0" title="3D Assets">
           <span class="practice-number" aria-hidden="true">01</span>
@@ -792,11 +804,11 @@
       </div>
       <div class="practice-display">
         <div role="tabpanel" class="practice-panel" id="project-assets" aria-labelledby="tab-assets" tabindex="0" data-preview-group>
-          <a class="practice-study" href="./media/practice-hydrant-model.png" aria-label="Enlarge the fire hydrant model sheet"><img src="./media/practice-hydrant-model.png" width="1914" height="951" loading="lazy" decoding="async" alt="Wireframe, front and side views of the fire hydrant model."></a>
-          <a class="practice-study" href="./media/practice-combat-knife.png" aria-label="Enlarge the combat knife model sheet"><img src="./media/practice-combat-knife.png" width="2658" height="1298" loading="lazy" decoding="async" alt="Shaded and wireframe views of the curved knife model."></a>
+          <a id="practice-hydrant" class="practice-study" href="./media/practice-hydrant-model.png" aria-label="Enlarge the fire hydrant model sheet"><img src="./media/practice-hydrant-model.png" width="1914" height="951" loading="lazy" decoding="async" alt="Wireframe, front and side views of the fire hydrant model."></a>
+          <a id="practice-combat-knife" class="practice-study" href="./media/practice-combat-knife.png" aria-label="Enlarge the combat knife model sheet"><img src="./media/practice-combat-knife.png" width="2658" height="1298" loading="lazy" decoding="async" alt="Shaded and wireframe views of the curved knife model."></a>
         </div>
         <div role="tabpanel" class="practice-panel" id="project-shaders" aria-labelledby="tab-shaders" tabindex="0" hidden>
-          <figure class="shader-comparison">
+          <figure class="shader-comparison" id="practice-shader-comparison" tabindex="-1">
             <video controls playsinline loop preload="none" width="3072" height="864" poster="./media/hydrant-shader-strip.webp" aria-label="Fire hydrant shader comparison" aria-describedby="hydrant-shader-labels">
               <source src="./media/hydrant-shader-strip.mp4" type="video/mp4">
               <a href="./media/hydrant-shader-strip.mp4">Download the shader comparison</a>
@@ -810,19 +822,44 @@
           </figure>
         </div>
         <div role="tabpanel" class="practice-panel" id="project-procedural" aria-labelledby="tab-procedural" tabindex="0" data-preview-group hidden>
-          <h3 class="practice-study-heading">Procedural Stairs HDA</h3>
+          <h3 class="practice-study-heading" id="practice-stairs" tabindex="-1">Procedural Stairs HDA</h3>
           <a class="practice-study" href="./media/practice-stairs.png" aria-label="Enlarge stair generator"><img src="./media/practice-stairs.png" width="2559" height="1363" loading="lazy" decoding="async" alt="Blue and red stair variants with different landings and railings in the Unreal Editor."></a>
           <a class="practice-study" href="./media/practice-stairs-houdini.png" aria-label="Enlarge the Houdini stair HDA"><img src="./media/practice-stairs-houdini.png" width="2558" height="1352" loading="lazy" decoding="async" alt="Houdini viewport showing the procedural staircase beside its UV Layout settings and node network."></a>
-          <h3 class="practice-study-heading">Procedural Terrain</h3>
+          <h3 class="practice-study-heading" id="practice-terrain" tabindex="-1">Procedural Terrain</h3>
           <a class="practice-study" href="./media/practice-terrain.png" aria-label="Enlarge forested terrain"><img src="./media/practice-terrain.png" width="2559" height="1354" loading="lazy" decoding="async" alt="A Houdini viewport showing a branching blue river, wooded slopes and low clouds beside the node network."></a>
-          <h3 class="practice-study-heading">Fire</h3>
+          <h3 class="practice-study-heading" id="practice-fire" tabindex="-1">Fire</h3>
           <a class="practice-study" href="./media/practice-fire-houdini.png" aria-label="Enlarge the Houdini fire setup"><img src="./media/practice-fire-houdini.png" width="2558" height="1352" loading="lazy" decoding="async" alt="Houdini viewport and node network for a fire simulation around a log."></a>
-          <video controls muted playsinline preload="metadata" width="1920" height="1080" aria-label="Houdini fire simulation demonstration">
-            <source src="./media/practice-fire.mp4?v=b80b5a0bad" type="video/mp4">
-          </video>
+          <a class="practice-study" href="./media/practice-fire.gif" data-still="./media/practice-fire-still.webp" aria-label="Enlarge the Fire animation">
+            <picture>
+              <source media="(prefers-reduced-motion: no-preference)" type="image/gif" srcset="./media/practice-fire.gif">
+              <img src="./media/practice-fire-still.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Houdini fire simulation animation.">
+            </picture>
+          </a>
+          <h3 class="practice-study-heading" id="practice-flag" tabindex="-1">Flag</h3>
+          <a class="practice-study" href="./media/practice-flag.gif" data-still="./media/practice-flag-still.webp" aria-label="Enlarge the Flag animation">
+            <picture>
+              <source media="(prefers-reduced-motion: no-preference)" type="image/gif" srcset="./media/practice-flag.gif">
+              <img src="./media/practice-flag-still.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Flag study animation.">
+            </picture>
+          </a>
+          <h3 class="practice-study-heading" id="practice-flow-map" tabindex="-1">Flow Map</h3>
+          <a class="practice-study" href="./media/practice-flowmap-houdini.png" aria-label="Enlarge the Houdini flow map setup"><img src="./media/practice-flowmap-houdini.png" width="3000" height="1586" loading="lazy" decoding="async" alt="Houdini viewport and node network for baking the flow map."></a>
+          <a class="practice-study" href="./media/practice-flowmap.gif" data-still="./media/practice-flowmap-still.webp" aria-label="Enlarge the Flow Map animation">
+            <picture>
+              <source media="(prefers-reduced-motion: no-preference)" type="image/gif" srcset="./media/practice-flowmap.gif">
+              <img src="./media/practice-flowmap-still.webp" width="1600" height="857" loading="lazy" decoding="async" alt="Flow Map study animation.">
+            </picture>
+          </a>
+          <h3 class="practice-study-heading" id="practice-glass" tabindex="-1">Glass</h3>
+          <a class="practice-study" href="./media/practice-glass.gif" data-still="./media/practice-glass-still.webp" aria-label="Enlarge the Glass animation">
+            <picture>
+              <source media="(prefers-reduced-motion: no-preference)" type="image/gif" srcset="./media/practice-glass.gif">
+              <img src="./media/practice-glass-still.webp" width="1600" height="854" loading="lazy" decoding="async" alt="Glass study animation.">
+            </picture>
+          </a>
         </div>
         <div role="tabpanel" class="practice-panel" id="project-designer-material" aria-labelledby="tab-designer-material" tabindex="0" data-preview-group hidden>
-          <a class="practice-study" href="./media/practice-wood.png" aria-label="Enlarge wood planks"><img src="./media/practice-wood.png" width="2559" height="1355" loading="lazy" decoding="async" alt="A Substance 3D Designer graph above a wood plank preview and its ambient occlusion map."></a>
+          <a id="practice-designer" class="practice-study" href="./media/practice-wood.png" aria-label="Enlarge wood planks"><img src="./media/practice-wood.png" width="2559" height="1355" loading="lazy" decoding="async" alt="A Substance 3D Designer graph above a wood plank preview and its ambient occlusion map."></a>
         </div>
         <button class="practice-scroll" type="button" hidden>
           <span class="practice-scroll-label">Scroll down</span>
