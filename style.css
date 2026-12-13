@@ -1397,7 +1397,6 @@ html:has(.image-preview[open]) { overflow: hidden; }
 .text-link { font-weight: 700; }
 .text-link:hover { color: var(--red); }
 .bio-actions { margin-top: .6rem; }
-.engagement .date span { font: 600 .85rem/1.4 var(--mono); }
 @media (max-width: 880px) {
   .bio-cover {
     grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr);
@@ -1462,14 +1461,8 @@ html:has(.image-preview[open]) { overflow: hidden; }
 }
 
 .engagement .date {
-  display:flex;
-  flex-direction:column;
-  color:var(--red);
-}
-
-.engagement .date strong {
-  font:900 clamp(2.2rem,4.3vw,4.7rem)/.9 var(--display);
-  letter-spacing:-.035em;
+  color: var(--red);
+  font: 600 .85rem/1.4 var(--mono);
 }
 
 .position h3 {
@@ -1486,8 +1479,13 @@ html:has(.image-preview[open]) { overflow: hidden; }
   font: 500 .8rem/1.45 var(--mono);
 }
 
-.assignment p + p {
-  margin-top: .75em;
+.assignment {
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+
+.assignment li + li {
+  margin-block-start: .75em;
 }
 
 
@@ -1524,7 +1522,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
 
 @media(max-width:650px) {
   .engagement {
-    grid-template-columns:4.1rem minmax(0,1fr);
+    grid-template-columns:5.25rem minmax(0,1fr);
     gap:.6rem .9rem;
   }
   .assignment {
