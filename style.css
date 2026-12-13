@@ -1751,7 +1751,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
 }
 .practice-study { display: block; cursor: zoom-in; }
 .practice-study:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
-.practice-study img { display: block; width: 100%; height: auto; }
+.practice-study img, .practice-panel > video { display: block; width: 100%; height: auto; }
 .practice-scroll {
   position: absolute;
   /* Use the existing padding and page margin beside the native scrollbar. */
