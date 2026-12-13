@@ -657,17 +657,21 @@
             <section class="port-chapter">
               <h5>Blood effect</h5>
               <p>I used vertex displacement to simulate how blood droplets flatten against the wall. A render target records the droplets’ paths, and the wall material samples it to display the resulting blood trails.</p>
-              <figure class="port-plate">
-                <video controls playsinline preload="metadata" width="2558" height="1360" aria-label="Blood effect demonstration in Unreal Engine">
-                  <source src="./media/horror-hv4.mp4" type="video/mp4">
-                  <a href="./media/horror-hv4.mp4">Download the first blood effect video</a>
-                </video>
+              <figure class="port-plate" data-preview-group>
+                <a href="./media/horror-hv4-loop.webp" data-still="./media/horror-hv4-still.webp" aria-label="Enlarge the blood trail animation">
+                  <picture>
+                    <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="./media/horror-hv4-loop.webp">
+                    <img src="./media/horror-hv4-still.webp" width="2558" height="1360" loading="lazy" decoding="async" alt="Red blood droplets run down a wall and leave visible trails in Unreal Engine.">
+                  </picture>
+                </a>
               </figure>
-              <figure class="port-plate">
-                <video controls playsinline preload="metadata" width="2558" height="1366" aria-label="Second blood effect demonstration in Unreal Engine">
-                  <source src="./media/horror-hv3.mp4" type="video/mp4">
-                  <a href="./media/horror-hv3.mp4">Download the second blood effect video</a>
-                </video>
+              <figure class="port-plate" data-preview-group>
+                <a href="./media/horror-hv3-loop.webp" data-still="./media/horror-hv3-still.webp" aria-label="Enlarge the blood droplet deformation animation">
+                  <picture>
+                    <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="./media/horror-hv3-loop.webp">
+                    <img src="./media/horror-hv3-still.webp" width="2558" height="1366" loading="lazy" decoding="async" alt="A close-up in Unreal Engine shows a blood droplet flattening against a wall.">
+                  </picture>
+                </a>
               </figure>
               <figure class="port-plate" data-preview-group>
                 <a href="./media/horror-h7.png" aria-label="Enlarge the blood material graph"><img src="./media/horror-h7.png" width="2559" height="1369" loading="lazy" decoding="async" alt="Unreal Engine MM_Blood material graph and its blood droplet preview."></a>
