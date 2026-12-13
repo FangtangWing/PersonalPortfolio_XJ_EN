@@ -618,6 +618,10 @@
             <header class="port-reading-head"><h4 id="horror-breakdown-title" tabindex="-1">Personal Contribution</h4><a class="port-back" href="?project=horror#horror-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
             <section class="port-chapter">
               <h5>Pixelation Shader</h5>
+              <p>I implemented a post-process shader that uses screen-space UVs to create a pixel grid, applies box filtering to reduce aliasing and shimmering, and blends colors sampled at two pixel block sizes based on scene depth to keep distant details visible.</p>
+              <figure class="port-plate" data-preview-group>
+                <a href="./media/horror-pixelation-comparison.webp" aria-label="Enlarge the pixelation and filtering comparison"><img src="./media/horror-pixelation-comparison.webp" width="2093" height="3379" loading="lazy" decoding="async" alt="The same scene shown in three vertically stacked comparisons, from top to bottom: Pixelation Off, Box Filtering Off, and Filtering On."></a>
+              </figure>
               <figure class="port-plate" data-preview-group>
                 <a href="./media/horror-h0.png" aria-label="Enlarge the Pixelation Shader graph"><img src="./media/horror-h0.png" width="2559" height="1366" loading="lazy" decoding="async" alt="Unreal Engine pixelation post-process material graph and a preview of the pixelated sphere."></a>
               </figure>
