@@ -7,7 +7,7 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=2543322008">
+  <link rel="stylesheet" href="./style.css?v=46f177e8f2">
   <script src="./site.js?v=62f661cbdc" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
@@ -77,8 +77,8 @@
         <button type="button" role="tab" class="entry" id="tab-valley" aria-controls="project-valley" aria-selected="false" tabindex="-1">
           <span class="entry-image"><img src="./media/V1.png" width="2559" height="1367" loading="lazy" decoding="async" alt=""></span>
           <span class="entry-label">
-            <span class="entry-title">PCGS Valley</span>
-            <span class="entry-role"><span>Procedural Terrain</span></span>
+            <span class="entry-title">PCG Valley</span>
+            <span class="entry-role"><span>Technical Artist</span></span>
           </span>
         </button>
       </div>
@@ -531,21 +531,26 @@
         </div>
       </article>
       <article role="tabpanel" class="project-panel panel-valley case-panel" id="project-valley" aria-labelledby="tab-valley" tabindex="0" hidden>
-        <div class="project-gallery" role="group" aria-label="PCGS Valley project images">
+        <div class="project-gallery" role="group" aria-label="PCG Valley project images">
           <div class="photo-stack">
             <a class="photo-card" data-photo-id="V1" href="./media/V1.png" aria-label="View the full Houdini terrain screenshot">
               <img src="./media/V1.png" width="2559" height="1367" loading="lazy" decoding="async" alt="A winding blue river below three mountain ridges in Houdini, with the heightfield nodes on the right.">
             </a>
+            <a class="photo-card" data-photo-id="V2" href="./media/V2.png" aria-label="View the Unreal Engine soil material graph at full size">
+              <img src="./media/V2.png" width="2559" height="1366" loading="lazy" decoding="async" alt="The MF_Soil material function graph in Unreal Engine alongside a soil material preview sphere.">
+            </a>
           </div>
         </div>
-        <header class="project-heading"><h3>PCGS Valley</h3><p class="project-role">Procedural Terrain in Houdini</p><p class="case-dates"><time datetime="2026">2026</time></p></header>
+        <header class="project-heading"><h3>PCG Valley</h3><p class="project-role">Technical Artist</p><p class="case-dates"><time datetime="2026">2026</time></p></header>
         <div class="port-reading" id="valley-reading">
           <div data-overview>
-            <p>I shaped this river valley in Houdini using a heightfield. The river winds along the foot of three ridges, with a wide stretch of low ground on the opposite bank.</p>
+            <p>I created procedural terrain in Houdini and used landscape material blending to texture it in Unreal Engine. In 2027, I plan to write the character’s movement trail into a render target. The grass material will sample that texture and use World Position Offset to bend the grass where the character has passed.</p>
             <ul class="project-keywords" role="list" aria-label="Project keywords">
-              <li>Houdini HeightFields</li>
-              <li>Procedural river valley</li>
-              <li>Terrain masks</li>
+              <li>Houdini network and VEX</li>
+              <li>C++ and Blueprint</li>
+              <li>HLSL</li>
+              <li>Procedural Terrain</li>
+              <li>Material Blending</li>
             </ul>
             <div class="port-actions"><a class="port-open" href="./media/V1.png" data-gallery-id="V1">View full image <span aria-hidden="true">&nearr;</span></a></div>
           </div>

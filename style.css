@@ -1650,6 +1650,11 @@ html:has(.image-preview[open]) { overflow: hidden; }
   transform-origin: left center;
 }
 .panel-valley .photo-card img { object-position: 17% center; }
+.panel-valley [data-photo-id="V2"] { aspect-ratio: 2559 / 1366; }
+.panel-valley [data-photo-id="V2"] img {
+  object-fit: contain;
+  object-position: center;
+}
 /* The four spheres span more than the image height. Fit them inside a square
    and carry the editor background through the narrow top and bottom margins. */
 .panel-beach [data-photo-id="B3"] img {
