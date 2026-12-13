@@ -1728,16 +1728,13 @@ html:has(.image-preview[open]) { overflow: hidden; }
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
-  max-height: min(70vh, 48rem);
-  max-height: min(70svh, 48rem, 135cqi);
+  /* Use the same height for every tab and leave room for the top of the knife sheet. */
+  block-size: min(70vh, 48rem);
+  block-size: max(min(70svh, 48rem, 135cqi), calc(56cqi + var(--practice-study-gap) + 3rem));
   overflow: auto;
   overscroll-behavior-y: contain;
   scrollbar-gutter: stable;
   gap: var(--practice-study-gap);
-}
-/* Include the hydrant and enough of the knife sheet to show past its top border. */
-#project-assets {
-  max-height: max(min(70svh, 48rem, 135cqi), calc(56cqi + var(--practice-study-gap) + 3rem));
 }
 .practice-panel[hidden] { display: none; }
 .practice-study { display: block; cursor: zoom-in; }
