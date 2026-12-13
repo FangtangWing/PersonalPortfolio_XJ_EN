@@ -1694,6 +1694,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
 }
 .practice-display {
   --practice-padding: clamp(1rem, 1.8vw, 2rem);
+  --practice-scroll-width: clamp(2.25rem, 3.25vw, 3rem);
   grid-area: display;
   position: relative;
   container-type: inline-size;
@@ -1703,6 +1704,8 @@ html:has(.image-preview[open]) { overflow: hidden; }
   min-width: 0;
   margin-top: .45rem;
   padding: var(--practice-padding);
+  /* Keep the artwork and native scrollbar still when the cue disappears. */
+  padding-inline-end: calc(var(--practice-scroll-width) + .4rem);
   background: #eceee9;
   box-shadow: inset 0 -1px var(--rule);
 }
@@ -1724,29 +1727,42 @@ html:has(.image-preview[open]) { overflow: hidden; }
 .practice-study img { display: block; width: 100%; height: auto; }
 .practice-scroll {
   position: absolute;
-  inset-inline-end: calc(var(--practice-padding) + 1.15rem);
-  inset-block-end: calc(var(--practice-padding) + .35rem);
+  inset-inline-end: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--practice-scroll-width);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: .55rem;
-  min-height: 2.75rem;
-  padding: .55rem .7rem;
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: var(--paper);
-  font: 600 .76rem/1.2 var(--mono);
+  gap: .9rem;
+  padding: 1.1rem 0 1.25rem;
+  border: 0;
+  background: var(--red);
+  color: white;
+  font: 900 clamp(1rem, 1.35vw, 1.35rem)/1 var(--display);
+  text-transform: uppercase;
+  letter-spacing: .12em;
 }
 .practice-scroll[hidden] { display: none; }
-.practice-scroll:is(:hover, :focus-visible) { background: var(--red); }
-.practice-scroll-arrow { font-size: 1rem; }
+.practice-scroll:is(:hover, :focus-visible) { background: var(--ink); }
+.practice-scroll-label { writing-mode: vertical-rl; white-space: nowrap; }
+.practice-scroll-arrows { display: block; width: 56%; }
+@media (max-width: 600px), (max-height: 400px) {
+  .practice-display { --practice-scroll-width: 2rem; }
+  .practice-scroll { font-size: .94rem; gap: .55rem; padding-block: .65rem .8rem; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .practice-scroll.is-in-view .practice-scroll-arrow {
-    animation: practice-scroll-arrow .9s ease-in-out 3;
+  .practice-scroll.is-in-view .practice-scroll-arrows path {
+    animation: practice-scroll-arrow 1.5s ease-in-out infinite;
   }
+  .practice-scroll.is-in-view .practice-scroll-arrows path:nth-child(2) { animation-delay: .18s; }
+  .practice-scroll.is-in-view .practice-scroll-arrows path:nth-child(3) { animation-delay: .36s; }
   .practice-study.is-revealed { animation: practice-study-reveal .38s ease-out; }
 }
 @keyframes practice-scroll-arrow {
-  50% { transform: translateY(.26rem); }
+  0%, 75%, 100% { opacity: .32; transform: translateY(-1px); }
+  25% { opacity: 1; }
+  45% { opacity: .55; transform: translateY(4px); }
 }
 @keyframes practice-study-reveal {
   from { opacity: .72; transform: translateY(.65rem); }
