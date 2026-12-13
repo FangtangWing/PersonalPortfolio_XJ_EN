@@ -13,6 +13,9 @@ function selectProject(tabs, tab, updateAddress = true) {
     }
     panel.hidden = !selected;
   }
+  const section = tab.closest('.work');
+  const scrollCue = section.querySelector(':scope > .project-scroll');
+  if (scrollCue) scrollCue.hash = '#' + tab.getAttribute('aria-controls');
   if (updateAddress) {
     const url = new URL(window.location.href);
     url.searchParams.set('project', tab.id.slice(4));
@@ -20,7 +23,6 @@ function selectProject(tabs, tab, updateAddress = true) {
     if (breakdown && !breakdown.hidden) url.searchParams.set('view', 'details');
     else url.searchParams.delete('view');
     const anchor = document.getElementById(url.hash.slice(1));
-    const section = tab.closest('.work');
     const linkedPanel = anchor?.closest('.project-panel');
     if (section.id === 'practice' || (anchor?.closest('.work') && !section.contains(anchor))) url.hash = section.id;
     else if (linkedPanel && linkedPanel.id !== tab.getAttribute('aria-controls')) url.hash = '';
@@ -144,6 +146,11 @@ motionLoops.forEach(video => visibility.observe(video));
 reducedMediaMotion.addEventListener('change', () => motionLoops.forEach(syncLoop));
 document.addEventListener('visibilitychange', () => motionLoops.forEach(syncLoop));
 
+const scrollCueVisibility = new IntersectionObserver(entries => {
+  for (const entry of entries) entry.target.classList.toggle('is-in-view', entry.isIntersecting);
+});
+document.querySelectorAll('.project-scroll, .practice-scroll').forEach(cue => scrollCueVisibility.observe(cue));
+
 const practiceScroll = document.querySelector('.practice-scroll');
 if (practiceScroll) {
   const display = practiceScroll.closest('.practice-display');
@@ -182,10 +189,6 @@ if (practiceScroll) {
     }, { root: panel, threshold: .15 });
     panel.querySelectorAll('.practice-study ~ .practice-study').forEach(study => reveal.observe(study));
   }
-  const cueVisibility = new IntersectionObserver(([entry]) => {
-    practiceScroll.classList.toggle('is-in-view', entry.isIntersecting);
-  });
-  cueVisibility.observe(practiceScroll);
   syncPracticeScroll();
 }
 
