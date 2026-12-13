@@ -144,6 +144,51 @@ motionLoops.forEach(video => visibility.observe(video));
 reducedMediaMotion.addEventListener('change', () => motionLoops.forEach(syncLoop));
 document.addEventListener('visibilitychange', () => motionLoops.forEach(syncLoop));
 
+const practiceScroll = document.querySelector('.practice-scroll');
+if (practiceScroll) {
+  const display = practiceScroll.closest('.practice-display');
+  const activePanel = () => display.querySelector('.practice-panel:not([hidden])');
+
+  function syncPracticeScroll() {
+    const panel = activePanel();
+    if (!panel) return;
+    const hasMore = panel.scrollHeight - panel.clientHeight - panel.scrollTop > 2;
+    if (!hasMore && document.activeElement === practiceScroll) panel.focus({ preventScroll: true });
+    practiceScroll.hidden = !hasMore;
+    practiceScroll.setAttribute('aria-controls', panel.id);
+  }
+
+  practiceScroll.addEventListener('click', () => {
+    const panel = activePanel();
+    if (!panel) return;
+    panel.focus({ preventScroll: true });
+    panel.scrollBy({
+      top: panel.clientHeight * .82,
+      behavior: reducedMediaMotion.matches ? 'instant' : 'smooth',
+    });
+  });
+  display.addEventListener('scroll', syncPracticeScroll, { capture: true, passive: true });
+
+  const sizeObserver = new ResizeObserver(syncPracticeScroll);
+  for (const panel of display.querySelectorAll('.practice-panel')) {
+    sizeObserver.observe(panel);
+    for (const child of panel.children) sizeObserver.observe(child);
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-revealed');
+        reveal.unobserve(entry.target);
+      }
+    }, { root: panel, threshold: .15 });
+    panel.querySelectorAll('.practice-study ~ .practice-study').forEach(study => reveal.observe(study));
+  }
+  const cueVisibility = new IntersectionObserver(([entry]) => {
+    practiceScroll.classList.toggle('is-in-view', entry.isIntersecting);
+  });
+  cueVisibility.observe(practiceScroll);
+  syncPracticeScroll();
+}
+
 const imagePreview = document.querySelector('.image-preview');
 if (imagePreview && typeof imagePreview.showModal === 'function') {
   const frame = imagePreview.querySelector('.preview-frame');
