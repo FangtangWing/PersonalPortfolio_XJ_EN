@@ -1440,9 +1440,9 @@ html:has(.image-preview[open]) { overflow: hidden; }
 .engagement {
   position:relative;
   display:grid;
-  grid-template-columns:.52fr 1fr 1.15fr;
-  align-items:start;
-  gap:clamp(1.1rem,3vw,3.7rem);
+  grid-template-columns: minmax(8.5rem, .52fr) minmax(0, 2.15fr);
+  align-items: start;
+  gap: .9rem clamp(1.1rem, 3vw, 3.7rem);
   padding:clamp(1.65rem,3vw,3rem) 0 1.2rem;
   margin-top:.8rem;
 }
@@ -1480,8 +1480,11 @@ html:has(.image-preview[open]) { overflow: hidden; }
 }
 
 .assignment {
+  grid-column: 2;
+  max-inline-size: 86ch;
   margin: 0;
   padding-inline-start: 1.2em;
+  text-wrap: pretty;
 }
 
 .assignment li + li {
@@ -1522,11 +1525,11 @@ html:has(.image-preview[open]) { overflow: hidden; }
 
 @media(max-width:650px) {
   .engagement {
-    grid-template-columns:5.25rem minmax(0,1fr);
-    gap:.6rem .9rem;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: .6rem;
   }
   .assignment {
-    grid-column: 1 / -1;
+    grid-column: 1;
   }
   .engagement + .engagement {
     margin-left:3%;
