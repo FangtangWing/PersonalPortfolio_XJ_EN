@@ -253,7 +253,7 @@
             </section>
             <section class="port-chapter" id="elysium-rendering">
               <h5>Surface shader</h5>
-              <p>I wanted the brushstrokes on the harbor walls to stay in place as the camera moved. I used world-space triplanar projection to blend the paint texture across surfaces facing different directions. Unreal’s PBR lighting still picks out the shapes of the roofs, walls and boats.</p>
+              <p>To simulate oil-painted brushstrokes, I developed a custom surface-shading pipeline with a UE5 master material for a harbor environment. I implemented world-space tri-planar mapping, procedural pigment color variation and custom Lambertian shading using HLSL to preserve the visual continuity of stylized brushstrokes.</p>
               <figure class="port-plate">
                 <a href="./media/E1.png" data-gallery-id="E1" aria-label="Enlarge the harbor scene">
                   <img src="./media/E1.png" width="1587" height="661" loading="lazy" decoding="async" alt="Painted waterfront buildings and two sailboats frame the sunlit harbor.">
@@ -276,6 +276,14 @@
               <figure class="port-plate">
                 <a href="./media/E2.png" data-gallery-id="E2" aria-label="Enlarge the procedural building examples">
                   <img src="./media/E2.png" width="1920" height="1080" loading="lazy" decoding="async" alt="Three buildings with different footprints and floor counts built from the same modular kit.">
+                </a>
+              </figure>
+              <figure class="port-plate port-pair" data-preview-group>
+                <a href="./media/EV3.mp4?v=b24789ad33" data-clip data-still="./media/EV3-still.webp?v=9e2b7ab5a1" aria-label="Enlarge the procedural building footprint demonstration">
+                  <video data-motion-loop muted loop playsinline preload="none" width="1760" height="990" poster="./media/EV3-still.webp?v=9e2b7ab5a1" aria-label="Editing the spline footprint updates a procedural building in Unreal Engine."></video>
+                </a>
+                <a href="./media/EV4.mp4?v=2dae5b3c63" data-clip data-still="./media/EV4-still.webp?v=6ea91c78a9" aria-label="Enlarge the procedural building placement demonstration">
+                  <video data-motion-loop muted loop playsinline preload="none" width="1760" height="990" poster="./media/EV4-still.webp?v=6ea91c78a9" aria-label="Repositioning a procedural building beside two other variants in Unreal Engine."></video>
                 </a>
               </figure>
             </section>
