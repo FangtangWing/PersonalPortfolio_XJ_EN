@@ -1745,6 +1745,10 @@ html:has(.image-preview[open]) { overflow: hidden; }
   gap: var(--practice-study-gap);
 }
 .practice-panel[hidden] { display: none; }
+.practice-study-heading {
+  margin: 0;
+  font: 900 clamp(1.15rem, 2.2vw, 1.75rem)/1.12 var(--display);
+}
 .practice-study { display: block; cursor: zoom-in; }
 .practice-study:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
 .practice-study img { display: block; width: 100%; height: auto; }
