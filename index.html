@@ -217,8 +217,8 @@
         <header class="project-heading"><h3>Elysium</h3><p class="project-role">Technical Artist</p><p class="case-dates"><time datetime="2026-08">Aug. 2026</time> &ndash; <time datetime="2026-12">Dec. 2026</time></p></header>
         <div class="port-reading" id="elysium-reading" data-project-reader="elysium">
           <div data-overview>
-            <p>In Elysium, I set out to capture the oil-painted look of Disco Elysium in a real-time fishing harbor. I built a water shader for the shifting bands of light on the waves and a rendering pipeline that carries broad brushstrokes across the buildings.</p>
-            <p>I also built a procedural building tool in Unreal Engine 5 and used AI to generate the sky panorama and a texture atlas for the harbor.</p>
+            <p>Inspired by the art style of <em>Disco Elysium</em>, I created a harbor scene with an oil-painted look in Unreal Engine 5. My main technical contributions were an oil-painting-style surface shader that implements custom lighting and uses world-space triplanar mapping to keep brushstrokes continuous across assets, a stylized water material that uses vertex displacement to reduce fine edge artifacts from tiled normal maps, and a procedural building generator.</p>
+            <p>I used AI to generate the sky panorama and a texture atlas for the harbor.</p>
             <div class="project-highlights">
               <ul class="project-keywords" role="list" aria-label="Project keywords">
                 <li>HLSL and Blueprint</li>
@@ -253,7 +253,7 @@
               </figure>
             </section>
             <section class="port-chapter" id="elysium-rendering">
-              <h5>Rendering pipeline</h5>
+              <h5>Surface shader</h5>
               <p>I wanted the brushstrokes on the harbor walls to stay in place as the camera moved. I used world-space triplanar projection to blend the paint texture across surfaces facing different directions. Unreal’s PBR lighting still picks out the shapes of the roofs, walls and boats.</p>
               <figure class="port-plate">
                 <a href="./media/E1.png" data-gallery-id="E1" aria-label="Enlarge the harbor scene">
