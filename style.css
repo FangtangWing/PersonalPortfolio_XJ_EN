@@ -9,6 +9,7 @@
 :root {
   --paper: #f4f0e5;
   --gutter: max(5%, calc((100% - 1520px) / 2));
+  --nav-padding: .35rem;
   --ink: #181818;
   --red: #b92b1d;
   --rule: #a29e94;
@@ -126,7 +127,7 @@ a:focus-visible, button:focus-visible {
 
 .masthead nav {
   gap: .4rem;
-  padding-inline: .35rem;
+  padding-inline: var(--nav-padding);
 }
 
 .masthead nav a {
@@ -398,7 +399,8 @@ a:focus-visible, button:focus-visible {
   gap: .55rem;
 }
 .cover-intro p {
-  max-width: 46ch;
+  justify-self: stretch;
+  margin-inline-end: var(--nav-padding);
   font-size: clamp(1.1rem, 1.4vw, 1.5rem);
   line-height: 1.43;
 }
