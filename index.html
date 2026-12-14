@@ -698,7 +698,7 @@
         <div class="port-reading" id="news-today-reading" data-project-reader="news-today">
           <div data-overview>
             <p>You play as the editor of a small-town newspaper. Each day, you choose a headline and a photo, then publish the newspaper. Your choices influence how the entire town changes.</p>
-            <p>I implemented the core newspaper editing and publishing mechanics in GML, including drag-and-drop interactions, headline selection, image placement, and stamp-based submission. I also developed the interactive tutorial system, camera animations, scene transitions, and visual feedback based on the player's choices and the current world state.</p>
+            <p>I implemented the newspaper editing and publishing mechanics in GML, including drag-and-drop interactions, headline selection, image placement, and stamp-based submission. I also developed the interactive tutorial system, camera animations, scene transitions, and visual feedback based on the player's choices and the current world state. I set up sound effects for the scenes as well.</p>
             <div class="project-highlights">
               <ul class="project-keywords" role="list" aria-label="Project keywords">
                 <li>GameMaker Language (GML)</li>
@@ -710,24 +710,18 @@
           </div>
           <section data-breakdown aria-labelledby="news-today-breakdown-title" tabindex="0" hidden>
             <header class="port-reading-head"><h4 id="news-today-breakdown-title" tabindex="-1">Personal Contribution</h4><a class="port-back" href="?project=news-today#news-today-reading"><span aria-hidden="true">&larr;</span> Back to overview</a></header>
-            <section class="port-chapter">
-              <h5>Laying out the front page</h5>
-              <p>I kept the grab point under the cursor as players dragged a clipping. If they dropped it outside its slot, it returned to the desk. Replacing a headline sent the previous one back and passed the new choice to the team&rsquo;s world-state system.</p>
-            </section>
-            <section class="port-chapter">
-              <h5>Stamping the edition</h5>
-              <p>When the player released the stamp, my code checked whether it landed in the seal area and whether the headline and photo slots were both filled. A valid stamp left a print on the page and triggered the team&rsquo;s end-of-day routine. I added separate sounds for successful and unsuccessful attempts.</p>
-            </section>
             <figure class="port-plate">
-              <video controls playsinline preload="metadata" width="1920" height="1080" aria-label="News Today newspaper editing tutorial">
-                <source src="./media/news-today-gameplay-1.mp4" type="video/mp4">
-                <a href="./media/news-today-gameplay-1.mp4">Download the newspaper editing tutorial</a>
-              </video>
-            </figure>
-            <figure class="port-plate">
+              <figcaption>Opening Animation</figcaption>
               <video controls playsinline preload="metadata" width="1920" height="1080" aria-label="News Today opening and scene transitions">
                 <source src="./media/news-today-gameplay-2.mp4" type="video/mp4">
                 <a href="./media/news-today-gameplay-2.mp4">Download the opening and scene transitions</a>
+              </video>
+            </figure>
+            <figure class="port-plate">
+              <figcaption>Gameplay Video</figcaption>
+              <video controls playsinline preload="metadata" width="1920" height="1080" aria-label="News Today newspaper editing tutorial">
+                <source src="./media/news-today-gameplay-1.mp4" type="video/mp4">
+                <a href="./media/news-today-gameplay-1.mp4">Download the newspaper editing tutorial</a>
               </video>
             </figure>
             <p><small>(The textures shown in both videos were contributed by other team members.)</small></p>
