@@ -1813,16 +1813,3 @@ a.practice-study { cursor: zoom-in; }
 @media (max-width: 600px) {
   .practice-entries, .practice-display { margin-inline: -.5rem .5rem; }
 }
-
-.shader-comparison { min-width: 0; margin: 0; }
-.shader-comparison video { display: block; width: 100%; height: auto; background: var(--ink); }
-.shader-labels {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: .4rem 0 0;
-  padding: 0;
-  list-style: none;
-  text-align: center;
-  font: 600 clamp(.72rem, 1.12vw, 1rem)/1.25 var(--sans);
-}
-.shader-labels a { display: block; padding: .35rem 0; text-decoration: underline; text-underline-offset: .18em; }
