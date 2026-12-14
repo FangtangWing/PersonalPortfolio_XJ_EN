@@ -1763,9 +1763,10 @@ html:has(.image-preview[open]) { overflow: hidden; }
   margin: 0;
   font: 900 clamp(1.15rem, 2.2vw, 1.75rem)/1.12 var(--display);
 }
-.practice-study { display: block; cursor: zoom-in; }
+.practice-study { display: block; }
+a.practice-study { cursor: zoom-in; }
 .practice-study:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
-.practice-study img { display: block; width: 100%; height: auto; }
+.practice-study img, video.practice-study { display: block; width: 100%; height: auto; }
 .practice-scroll {
   position: absolute;
   /* Use the existing padding and page margin beside the native scrollbar. */

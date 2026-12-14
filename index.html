@@ -7,7 +7,7 @@
   <meta name="description" content="Xiaolan Ji is a technical artist studying Games at the University of Utah in Salt Lake City. Explore rendering, procedural environments and real-time effects.">
   <title>Xiaolan Ji / Technical Artist</title>
   <link rel="preload" href="./type/barlow-condensed-black.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=84e06cba57">
+  <link rel="stylesheet" href="./style.css?v=1eaf36056d">
   <script src="./site.js?v=4f9fe8fe26" defer></script>
   <script src="./title-motion.js?v=weighted-picks" defer></script>
   <script src="./sphere-render.js?v=rotating-sphere" defer></script>
@@ -776,12 +776,12 @@
         <a href="?project=assets#practice-hydrant">Fire Hydrant</a>
         <a href="?project=assets#practice-combat-knife">Combat Knife</a>
         <a href="?project=shaders#practice-shader-comparison">Shader Development</a>
+        <a href="?project=procedural#practice-vine">Houdini Vine</a>
         <a href="?project=procedural#practice-stairs">Procedural Stairs HDA</a>
         <a href="?project=procedural#practice-terrain">Procedural Terrain</a>
-        <a href="?project=procedural#practice-fire">Fire</a>
-        <a href="?project=procedural#practice-flag">Flag</a>
+        <a href="?project=procedural#practice-fire">Geometry Fire</a>
+        <a href="?project=procedural#practice-flag">Houdini Vertex Animation Flag</a>
         <a href="?project=procedural#practice-flow-map">Flow Map</a>
-        <a href="?project=procedural#practice-glass">Glass</a>
         <a href="?project=designer-material#practice-designer">Substance 3D Designer Material</a>
       </nav>
       <div class="entries practice-entries" role="tablist" aria-labelledby="practice-title" aria-orientation="vertical">
@@ -822,20 +822,29 @@
           </figure>
         </div>
         <div role="tabpanel" class="practice-panel" id="project-procedural" aria-labelledby="tab-procedural" tabindex="0" data-preview-group hidden>
+          <h3 class="practice-study-heading" id="practice-vine" tabindex="-1">Houdini Vine</h3>
+          <video class="practice-study" controls playsinline loop preload="none" width="2558" height="1366" poster="./media/practice-houdini-vine-still.webp" aria-labelledby="practice-vine">
+            <source src="./media/practice-houdini-vine.mp4" type="video/mp4">
+            <a href="./media/practice-houdini-vine.mp4">Download the Houdini Vine video</a>
+          </video>
           <h3 class="practice-study-heading" id="practice-stairs" tabindex="-1">Procedural Stairs HDA</h3>
           <a class="practice-study" href="./media/practice-stairs.png" aria-label="Enlarge stair generator"><img src="./media/practice-stairs.png" width="2559" height="1363" loading="lazy" decoding="async" alt="Blue and red stair variants with different landings and railings in the Unreal Editor."></a>
           <a class="practice-study" href="./media/practice-stairs-houdini.png" aria-label="Enlarge the Houdini stair HDA"><img src="./media/practice-stairs-houdini.png" width="2558" height="1352" loading="lazy" decoding="async" alt="Houdini viewport showing the procedural staircase beside its UV Layout settings and node network."></a>
           <h3 class="practice-study-heading" id="practice-terrain" tabindex="-1">Procedural Terrain</h3>
           <a class="practice-study" href="./media/practice-terrain.png" aria-label="Enlarge forested terrain"><img src="./media/practice-terrain.png" width="2559" height="1354" loading="lazy" decoding="async" alt="A Houdini viewport showing a branching blue river, wooded slopes and low clouds beside the node network."></a>
-          <h3 class="practice-study-heading" id="practice-fire" tabindex="-1">Fire</h3>
+          <h3 class="practice-study-heading" id="practice-fire" tabindex="-1">Geometry Fire</h3>
           <a class="practice-study" href="./media/practice-fire-houdini.png" aria-label="Enlarge the Houdini fire setup"><img src="./media/practice-fire-houdini.png" width="2558" height="1352" loading="lazy" decoding="async" alt="Houdini viewport and node network for a fire simulation around a log."></a>
-          <a class="practice-study" href="./media/practice-fire.gif" data-still="./media/practice-fire-still.webp" aria-label="Enlarge the Fire animation">
+          <a class="practice-study" href="./media/practice-fire.gif" data-still="./media/practice-fire-still.webp" aria-label="Enlarge the Geometry Fire animation">
             <picture>
               <source media="(prefers-reduced-motion: no-preference)" type="image/gif" srcset="./media/practice-fire.gif">
               <img src="./media/practice-fire-still.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Houdini fire simulation animation.">
             </picture>
           </a>
-          <h3 class="practice-study-heading" id="practice-flag" tabindex="-1">Flag</h3>
+          <h3 class="practice-study-heading" id="practice-flag" tabindex="-1">Houdini Vertex Animation Flag</h3>
+          <video class="practice-study" controls playsinline loop preload="none" width="2558" height="1368" poster="./media/practice-flag-houdini-still.webp" aria-label="Houdini Vertex Animation Flag setup">
+            <source src="./media/practice-flag-houdini.mp4" type="video/mp4">
+            <a href="./media/practice-flag-houdini.mp4">Download the Houdini flag video</a>
+          </video>
           <a class="practice-study" href="./media/practice-flag.gif" data-still="./media/practice-flag-still.webp" aria-label="Enlarge the Flag animation">
             <picture>
               <source media="(prefers-reduced-motion: no-preference)" type="image/gif" srcset="./media/practice-flag.gif">
@@ -848,13 +857,6 @@
             <picture>
               <source media="(prefers-reduced-motion: no-preference)" type="image/gif" srcset="./media/practice-flowmap.gif">
               <img src="./media/practice-flowmap-still.webp" width="1600" height="857" loading="lazy" decoding="async" alt="Flow Map study animation.">
-            </picture>
-          </a>
-          <h3 class="practice-study-heading" id="practice-glass" tabindex="-1">Glass</h3>
-          <a class="practice-study" href="./media/practice-glass.gif" data-still="./media/practice-glass-still.webp" aria-label="Enlarge the Glass animation">
-            <picture>
-              <source media="(prefers-reduced-motion: no-preference)" type="image/gif" srcset="./media/practice-glass.gif">
-              <img src="./media/practice-glass-still.webp" width="1600" height="854" loading="lazy" decoding="async" alt="Glass study animation.">
             </picture>
           </a>
         </div>
