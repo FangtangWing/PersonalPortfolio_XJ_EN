@@ -521,6 +521,7 @@ a:focus-visible, button:focus-visible {
   margin: .45rem 0 1rem;
 }
 .team-entries { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.project-scroll, .practice-scroll { pointer-events: none; }
 .project-scroll {
   grid-column: 1 / -1;
   justify-self: center;
@@ -534,10 +535,6 @@ a:focus-visible, button:focus-visible {
   font: 600 .8rem/1.2 var(--mono);
   letter-spacing: .08em;
   text-transform: uppercase;
-}
-.project-scroll:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: .22em;
 }
 .project-scroll-arrows { width: 1.2rem; height: 1.3rem; }
 :is(#work, #team) > .project-panel { scroll-margin-top: 5rem; }
@@ -1779,7 +1776,6 @@ a.practice-study { cursor: zoom-in; }
   align-items: center;
   gap: .9rem;
   padding: 1.1rem 0 1.25rem;
-  border: 0;
   background: var(--red);
   color: white;
   font: 900 clamp(1rem, 1.35vw, 1.35rem)/1 var(--display);
@@ -1787,7 +1783,6 @@ a.practice-study { cursor: zoom-in; }
   letter-spacing: .12em;
 }
 .practice-scroll[hidden] { display: none; }
-.practice-scroll:is(:hover, :focus-visible) { background: var(--ink); }
 .practice-scroll-label { writing-mode: vertical-rl; white-space: nowrap; }
 .practice-scroll-arrows { display: block; width: 56%; }
 @media (max-width: 600px), (max-height: 400px) {

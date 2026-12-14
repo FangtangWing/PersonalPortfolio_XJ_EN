@@ -14,8 +14,6 @@ function selectProject(tabs, tab, updateAddress = true) {
     panel.hidden = !selected;
   }
   const section = tab.closest('.work');
-  const scrollCue = section.querySelector(':scope > .project-scroll');
-  if (scrollCue) scrollCue.hash = '#' + tab.getAttribute('aria-controls');
   if (updateAddress) {
     const url = new URL(window.location.href);
     url.searchParams.set('project', tab.id.slice(4));
@@ -193,20 +191,9 @@ if (practiceScroll) {
     const panel = activePanel();
     if (!panel) return;
     const hasMore = panel.scrollHeight - panel.clientHeight - panel.scrollTop > 2;
-    if (!hasMore && document.activeElement === practiceScroll) panel.focus({ preventScroll: true });
     practiceScroll.hidden = !hasMore;
-    practiceScroll.setAttribute('aria-controls', panel.id);
   }
 
-  practiceScroll.addEventListener('click', () => {
-    const panel = activePanel();
-    if (!panel) return;
-    panel.focus({ preventScroll: true });
-    panel.scrollBy({
-      top: panel.clientHeight * .82,
-      behavior: reducedMediaMotion.matches ? 'instant' : 'smooth',
-    });
-  });
   display.addEventListener('scroll', syncPracticeScroll, { capture: true, passive: true });
 
   const sizeObserver = new ResizeObserver(syncPracticeScroll);
